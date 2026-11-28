@@ -1,0 +1,97 @@
+[INFO] 2026-11-27 23:38:11,696 Starting MH Automation
+[INFO] 2026-11-27 23:38:11,697 Mode: DOWNLOAD MATCH PDFs
+[INFO] 2026-11-27 23:38:11,733 Database ready: data/mh_firs.db
+[INFO] 2026-11-27 23:38:11,756 ============================================================
+[INFO] 2026-11-27 23:38:11,756 MH-Automation  -  DOWNLOAD MATCH PDFs
+[INFO] 2026-11-27 23:38:11,756 Total MATCH in DB: 396 | Pending to download: 1
+[INFO] 2026-11-27 23:38:11,756 ============================================================
+[INFO] 2026-11-27 23:38:11,756 Starting Playwright Chromium browser
+[INFO] 2026-11-27 23:38:23,007 Browser launched successfully
+[INFO] 2026-11-27 23:38:23,007 Opening Maharashtra Police homepage: https://citizen.mahapolice.gov.in/Citizen/MH/index.aspx
+[INFO] 2026-11-27 23:38:27,682 Homepage loaded: 'Government of Maharashtra'
+[INFO] 2026-11-27 23:38:27,682 Locating Published FIR tile on homepage
+[INFO] 2026-11-27 23:38:27,744 Clicking Published FIR tile (opens in new tab)
+[INFO] 2026-11-27 23:38:32,786 Published FIR page opened: https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx
+[INFO] 2026-11-27 23:38:32,787 Published FIR search page verified ✓
+[INFO] 2026-11-27 23:38:32,821 FIR page verified: URL and District dropdown present ✓
+[INFO] 2026-11-27 23:38:32,821 Loading district (Unit) options
+[INFO] 2026-11-27 23:38:33,255 Districts available: 50
+[INFO] 2026-11-27 23:38:33,255 Resetting search form (reloading FIR page)
+[INFO] 2026-11-27 23:38:37,114 Form reset complete
+[INFO] 2026-11-27 23:38:38,621 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-27 23:38:47,687 District selected: AHILYANAGAR
+[INFO] 2026-11-27 23:38:47,688 Loading Police Station options
+[INFO] 2026-11-27 23:38:48,036 Police Stations available: 33
+[INFO] 2026-11-27 23:38:48,036 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-27 23:38:49,058 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-27 23:38:49,096 Setting Date From: 01/08/2024
+[INFO] 2026-11-27 23:38:49,432 Setting Date To: 31/08/2024
+[INFO] 2026-11-27 23:38:49,767 Date From confirmed: '01/08/2024'
+[INFO] 2026-11-27 23:38:49,768 Date To   confirmed: '31/08/2024'
+[INFO] 2026-11-27 23:38:49,768 Setting View Record to: 50
+[INFO] 2026-11-27 23:38:50,799 Executing FIR search
+[INFO] 2026-11-27 23:39:03,252 Search executed successfully
+[INFO] 2026-11-27 23:39:03,277 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-27 23:39:03,289 Total tbody rows (including header row): 47
+[INFO] 2026-11-27 23:39:09,997 Records extracted from page: 46
+[INFO] 2026-11-27 23:39:10,043 [INFO] FIR 660: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_8)
+[INFO] 2026-11-27 23:39:10,044 [INFO] FIR 660: Waiting for server response (timeout 180s)
+[ERROR] 2026-11-27 23:42:10,058 [ERROR] FIR 660: Download failed to start after 180014ms: Timeout 180000ms exceeded while waiting for event "download"
+=========================== logs ===========================
+waiting for event "download"
+============================================================
+[WARNING] 2026-11-27 23:42:10,059 [RETRY] FIR 0660/2024: Attempt 2/3 after 5s backoff...
+[INFO] 2026-11-27 23:42:15,065 Resetting search form (reloading FIR page)
+[INFO] 2026-11-27 23:42:18,833 Form reset complete
+[INFO] 2026-11-27 23:42:20,342 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-27 23:42:29,408 District selected: AHILYANAGAR
+[INFO] 2026-11-27 23:42:29,408 Loading Police Station options
+[INFO] 2026-11-27 23:42:29,897 Police Stations available: 33
+[INFO] 2026-11-27 23:42:29,897 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-27 23:42:30,913 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-27 23:42:30,914 Setting Date From: 01/08/2024
+[INFO] 2026-11-27 23:42:31,256 Setting Date To: 31/08/2024
+[INFO] 2026-11-27 23:42:31,589 Date From confirmed: '01/08/2024'
+[INFO] 2026-11-27 23:42:31,589 Date To   confirmed: '31/08/2024'
+[INFO] 2026-11-27 23:42:31,590 Setting View Record to: 50
+[INFO] 2026-11-27 23:42:32,616 Executing FIR search
+[INFO] 2026-11-27 23:42:44,112 Search executed successfully
+[INFO] 2026-11-27 23:42:44,119 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-27 23:42:44,127 Total tbody rows (including header row): 47
+[INFO] 2026-11-27 23:42:51,204 Records extracted from page: 46
+[INFO] 2026-11-27 23:42:51,204 [RETRY] FIR 0660/2024: Re-verified row index data_idx=8
+[INFO] 2026-11-27 23:42:51,209 [INFO] FIR 660: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_8)
+[INFO] 2026-11-27 23:42:51,209 [INFO] FIR 660: Waiting for server response (timeout 180s)
+[ERROR] 2026-11-27 23:45:51,230 [ERROR] FIR 660: Download failed to start after 180020ms: Timeout 180000ms exceeded while waiting for event "download"
+=========================== logs ===========================
+waiting for event "download"
+============================================================
+[WARNING] 2026-11-27 23:45:51,230 [RETRY] FIR 0660/2024: Attempt 3/3 after 10s backoff...
+[INFO] 2026-11-27 23:46:01,241 Resetting search form (reloading FIR page)
+[INFO] 2026-11-27 23:46:05,044 Form reset complete
+[INFO] 2026-11-27 23:46:06,546 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-27 23:46:15,676 District selected: AHILYANAGAR
+[INFO] 2026-11-27 23:46:15,677 Loading Police Station options
+[INFO] 2026-11-27 23:46:16,070 Police Stations available: 33
+[INFO] 2026-11-27 23:46:16,070 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-27 23:46:17,095 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-27 23:46:17,095 Setting Date From: 01/08/2024
+[INFO] 2026-11-27 23:46:17,425 Setting Date To: 31/08/2024
+[INFO] 2026-11-27 23:46:17,746 Date From confirmed: '01/08/2024'
+[INFO] 2026-11-27 23:46:17,746 Date To   confirmed: '31/08/2024'
+[INFO] 2026-11-27 23:46:17,746 Setting View Record to: 50
+[INFO] 2026-11-27 23:46:18,772 Executing FIR search
+[INFO] 2026-11-27 23:46:30,421 Search executed successfully
+[INFO] 2026-11-27 23:46:30,429 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-27 23:46:30,442 Total tbody rows (including header row): 47
+[INFO] 2026-11-27 23:46:37,205 Records extracted from page: 46
+[INFO] 2026-11-27 23:46:37,205 [RETRY] FIR 0660/2024: Re-verified row index data_idx=8
+[INFO] 2026-11-27 23:46:37,212 [INFO] FIR 660: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_8)
+[INFO] 2026-11-27 23:46:37,212 [INFO] FIR 660: Waiting for server response (timeout 180s)
+[ERROR] 2026-11-27 23:49:37,226 [ERROR] FIR 660: Download failed to start after 180014ms: Timeout 180000ms exceeded while waiting for event "download"
+=========================== logs ===========================
+waiting for event "download"
+============================================================
+[INFO] 2026-11-27 23:49:37,260 Shutting down browser
+[INFO] 2026-11-27 23:49:37,979 Browser closed
+[INFO] 2026-11-27 23:49:37,979 Download stage complete: completed=0 | failed=1

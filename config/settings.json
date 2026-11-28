@@ -1,0 +1,77 @@
+{
+  "homepage_url": "https://citizen.mahapolice.gov.in/Citizen/MH/index.aspx",
+  "fir_page_url": "https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx",
+
+  "selectors": {
+    "published_fir_link": "a[href='PublishedFIRs.aspx']",
+    "district_dropdown": "#ContentPlaceHolder1_ddlDistrict",
+    "police_station_dropdown": "#ContentPlaceHolder1_ddlPoliceStation",
+    "date_from": "#ContentPlaceHolder1_txtDateOfRegistrationFrom",
+    "date_to": "#ContentPlaceHolder1_txtDateOfRegistrationTo",
+    "fir_number": "#ContentPlaceHolder1_txtFirno",
+    "view_record_dropdown": "#ContentPlaceHolder1_ucRecordView_ddlPageSize",
+    "search_button": "#ContentPlaceHolder1_btnSearch",
+    "close_button": "#ContentPlaceHolder1_btnClose",
+    "page_number_input": "#ContentPlaceHolder1_ucGridRecordView_txtPageNumber",
+    "go_button": "#ContentPlaceHolder1_ucGridRecordView_btnPageNumber",
+    "search_more_button": "#ContentPlaceHolder1_btnSearchMore"
+  },
+
+  "form_constraints": {
+    "date_format": "DD/MM/YYYY",
+    "date_min": "01/01/2017",
+    "max_date_range_days": 60,
+    "view_record_options": [10, 20, 30, 40, 50],
+    "view_record_max": 50
+  },
+
+  "browser": {
+    "headless": false,
+    "slow_mo_ms": 0,
+    "keep_open_after_completion": false,
+    "viewport_width": 1366,
+    "viewport_height": 900,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "page_load_timeout_ms": 60000,
+    "ajax_wait_ms": 7000,
+    "search_wait_ms": 10000
+  },
+
+  "download": {
+    "start_timeout_ms": 180000,
+    "completion_timeout_ms": 300000,
+    "pdf_min_size_bytes": 1024,
+    "save_dir": "downloads",
+    "max_retries": 2,
+    "retry_backoff_seconds": 5
+  },
+
+  "validation": {
+    "validation_mode": "bns",
+    "target_bns_sections": ["281", "125(a)", "106(1)", "324"],
+    "legacy_keyword_validation_enabled": false,
+    "required_keywords": ["FIR", "Police Station", "thana", "Date", "Section"],
+    "criteria_path": "config/section_criteria.json"
+  },
+
+  "output": {
+    "excel_report": "output/MH_FIR_Master_Report.xlsx",
+    "validation_summary_csv": "output/validation_summary.csv"
+  },
+
+  "paths": {
+    "database": "data/mh_firs.db",
+    "progress": "data/scraper_progress.json",
+    "logs_dir": "logs",
+    "screenshots_dir": "screenshots"
+  },
+
+  "scraping": {
+    "search_date_from": "01/01/2024",
+    "search_date_to": "31/01/2024",
+    "results_table": "#ContentPlaceHolder1_gdvDeadBody",
+    "records_per_page": 50,
+    "retry_attempts": 3,
+    "retry_delay_seconds": 5
+  }
+}

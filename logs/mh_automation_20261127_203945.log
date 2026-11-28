@@ -1,0 +1,61 @@
+[INFO] 2026-11-27 20:39:45,113 Starting MH Automation
+[INFO] 2026-11-27 20:39:45,114 Mode: DOWNLOAD TEST (single MATCH FIR, one PDF)
+[INFO] 2026-11-27 20:39:45,116 ============================================================
+[INFO] 2026-11-27 20:39:45,116 MH-Automation  -  DOWNLOAD TEST MODE
+[INFO] 2026-11-27 20:39:45,116 ============================================================
+[INFO] 2026-11-27 20:39:45,122 Database ready: data/mh_firs.db
+[INFO] 2026-11-27 20:39:45,128 Starting Playwright Chromium browser
+[INFO] 2026-11-27 20:39:48,942 Browser launched successfully
+[INFO] 2026-11-27 20:39:48,947 Opening Maharashtra Police homepage: https://citizen.mahapolice.gov.in/Citizen/MH/index.aspx
+[INFO] 2026-11-27 20:40:01,161 Homepage loaded: 'Government of Maharashtra'
+[INFO] 2026-11-27 20:40:01,162 Locating Published FIR tile on homepage
+[INFO] 2026-11-27 20:40:01,255 Clicking Published FIR tile (opens in new tab)
+[INFO] 2026-11-27 20:40:06,419 Published FIR page opened: https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx
+[INFO] 2026-11-27 20:40:06,419 Published FIR search page verified ✓
+[INFO] 2026-11-27 20:40:06,472 FIR page verified: URL and District dropdown present ✓
+[INFO] 2026-11-27 20:40:06,472 Loading district (Unit) options
+[INFO] 2026-11-27 20:40:07,105 Districts available: 50
+[INFO] 2026-11-27 20:40:07,105 Using district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-27 20:40:07,105 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-27 20:40:16,154 District selected: AHILYANAGAR
+[INFO] 2026-11-27 20:40:16,155 Loading Police Station options
+[INFO] 2026-11-27 20:40:16,667 Police Stations available: 33
+[INFO] 2026-11-27 20:40:16,667 Using PS: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-27 20:40:16,667 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-27 20:40:17,685 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-27 20:40:17,724 Setting Date From: 01/01/2024
+[INFO] 2026-11-27 20:40:18,056 Setting Date To: 31/01/2024
+[INFO] 2026-11-27 20:40:18,378 Date From confirmed: '01/01/2024'
+[INFO] 2026-11-27 20:40:18,378 Date To   confirmed: '31/01/2024'
+[INFO] 2026-11-27 20:40:18,378 Setting View Record to: 50
+[INFO] 2026-11-27 20:40:19,402 Executing FIR search
+[INFO] 2026-11-27 20:40:33,523 Search executed successfully
+[INFO] 2026-11-27 20:40:33,539 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-27 20:40:33,545 Total tbody rows (including header row): 53
+[INFO] 2026-11-27 20:40:41,813 Records extracted from page: 50
+[INFO] 2026-11-27 20:40:41,813 Records extracted: 50
+[INFO] 2026-11-27 20:40:41,822 Section classification - MATCH: 6 | NO_MATCH: 44 | REVIEW_REQUIRED: 0
+[INFO] 2026-11-27 20:40:41,823 First MATCH record: FIR 0069/2024 at table data_idx=16 (sections: भारतीय दंड संहिता १८६० - ३२३,३२४,३४,५०४,५०६ ;)
+[INFO] 2026-11-27 20:40:41,834 [INFO] FIR 0069/2024: Prior DB status=PENDING - proceeding with fresh download attempt
+[INFO] 2026-11-27 20:40:41,884 [INFO] FIR 69: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_16)
+[INFO] 2026-11-27 20:40:41,884 [INFO] FIR 69: Waiting for server response (timeout 180s)
+[INFO] 2026-11-27 20:42:03,111 [INFO] FIR 69: Download started — filename='0069 Publish FIR.pdf', initiation=81226ms
+[INFO] 2026-11-27 20:42:03,111 [INFO] FIR 69: Saving PDF to downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_69.pdf
+[INFO] 2026-11-27 20:42:07,663 [INFO] FIR 69: Download completed — total elapsed=85779ms
+[INFO] 2026-11-27 20:42:07,664 [INFO] FIR 69: Validating PDF
+[INFO] 2026-11-27 20:42:07,708 [INFO] FIR 69: PDF verified successfully (166060 bytes, elapsed=85779ms)
+[INFO] 2026-11-27 20:42:07,762 ============================================================
+[INFO] 2026-11-27 20:42:07,762 DOWNLOAD TEST RESULT
+[INFO] 2026-11-27 20:42:07,762   FIR              : 0069/2024
+[INFO] 2026-11-27 20:42:07,763   FIR UID          : AHILYANAGAR|AHILYANAGAR_CAMP_POLICE_STATION|2024|69
+[INFO] 2026-11-27 20:42:07,763   Download status  : COMPLETED
+[INFO] 2026-11-27 20:42:07,763   File path        : downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_69.pdf
+[INFO] 2026-11-27 20:42:07,763   File size        : 166060 bytes
+[INFO] 2026-11-27 20:42:07,764   Elapsed (ms)     : 85779
+[INFO] 2026-11-27 20:42:07,764   Notes            : PDF verified | initiation=81226ms | total=85779ms
+[INFO] 2026-11-27 20:42:07,764   Mechanism        : ASP.NET GridView postback -> playwright_download_event
+[INFO] 2026-11-27 20:42:07,764   Button clicks    : 1 (single click enforced)
+[INFO] 2026-11-27 20:42:07,764 ============================================================
+[INFO] 2026-11-27 20:42:07,765 DOWNLOAD TEST: PASSED
+[INFO] 2026-11-27 20:42:07,765 Shutting down browser
+[INFO] 2026-11-27 20:42:08,922 Browser closed

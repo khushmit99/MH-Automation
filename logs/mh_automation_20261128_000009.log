@@ -1,0 +1,8 @@
+[INFO] 2026-11-28 00:00:09,112 Starting MH Automation
+[INFO] 2026-11-28 00:00:09,113 Mode: DOWNLOAD MATCH PDFs
+[INFO] 2026-11-28 00:00:09,136 Database ready: data/mh_firs.db
+[INFO] 2026-11-28 00:00:09,185 ============================================================
+[INFO] 2026-11-28 00:00:09,187 MH-Automation  -  DOWNLOAD MATCH PDFs
+[INFO] 2026-11-28 00:00:09,187 Total MATCH in DB: 396 | Pending to download: 0
+[INFO] 2026-11-28 00:00:09,187 ============================================================
+[INFO] 2026-11-28 00:00:09,189 No pending MATCH records to download.

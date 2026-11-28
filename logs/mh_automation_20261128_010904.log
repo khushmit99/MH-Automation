@@ -1,0 +1,62 @@
+[INFO] 2026-11-28 01:09:04,451 Starting MH Automation
+[INFO] 2026-11-28 01:09:04,451 Mode: MP PDF EXTRACTOR & EXCEL
+[INFO] 2026-11-28 01:09:04,458 Database ready: data/mh_firs.db
+[INFO] 2026-11-28 01:09:06,860 ============================================================
+[INFO] 2026-11-28 01:09:06,860 MH-Automation  -  MP PDF EXTRACTOR & EXCEL REPORT
+[INFO] 2026-11-28 01:09:06,860 VALID PDFs queued for extraction: 3
+[INFO] 2026-11-28 01:09:06,860 Excel output: output\MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-28 01:09:06,861 ============================================================
+[INFO] 2026-11-28 01:09:06,899 [LIVE EXCEL] Created new workbook: C:\Users\Dell\Documents\GitHub\MH-Automation\output\MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-28 01:09:06,900 Starting hybrid extraction on: downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_660.pdf
+[INFO] 2026-11-28 01:09:06,921 PROBE_SOURCE: pymupdf
+[INFO] 2026-11-28 01:09:06,922 CID_COUNT: 0
+[INFO] 2026-11-28 01:09:06,922 PDF_TYPE: NORMAL
+[INFO] 2026-11-28 01:09:08,725 Year from filename (AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_660.pdf): '2024'
+[INFO] 2026-11-28 01:09:08,735 IPC candidates: ['125(a)', '281']
+[INFO] 2026-11-28 01:09:08,735 IPC final: 125(a), 281
+[INFO] 2026-11-28 01:09:08,762 Accident Time From: 13:53 | Accident Time To: 13:53
+[INFO] 2026-11-28 01:09:08,798 All vehicle numbers found: []
+[INFO] 2026-11-28 01:09:08,821 [VEHICLE CHECK] FIR=0660/2024 | S1='' | S2='' | After_S1_S2=''
+[INFO] 2026-11-28 01:09:08,866 Dynamically generating full-page OCR for page 5...
+[INFO] 2026-11-28 01:09:13,833 Dynamically generating full-page OCR for page 1...
+[INFO] 2026-11-28 01:09:19,266 Dynamically generating full-page OCR for page 2...
+[INFO] 2026-11-28 01:09:24,021 Dynamically generating full-page OCR for page 3...
+[INFO] 2026-11-28 01:09:28,065 Dynamically generating full-page OCR for page 4...
+[INFO] 2026-11-28 01:09:35,334 Dynamically generating full-page OCR for page 6...
+[INFO] 2026-11-28 01:09:44,129 Found vehicle numbers: ['MH16P4034']
+[INFO] 2026-11-28 01:09:44,129 Hybrid extraction complete for downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_660.pdf
+[INFO] 2026-11-28 01:09:44,131 Generated PDF Auto Name: MH_Ahilyanagar_Ahilyanagar_Camp_0660_2024
+[INFO] 2026-11-28 01:09:44,179 [LIVE EXCEL] Saved FIR 0660/2024 | Auto Name: ? | Rows: 1 | 0.05s
+[INFO] 2026-11-28 01:09:44,198 [EXTRACTED] FIR 0660/2024 -> added to MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-28 01:09:44,198 Starting hybrid extraction on: downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_658.pdf
+[INFO] 2026-11-28 01:09:44,219 PROBE_SOURCE: pymupdf
+[INFO] 2026-11-28 01:09:44,219 CID_COUNT: 0
+[INFO] 2026-11-28 01:09:44,219 PDF_TYPE: NORMAL
+[INFO] 2026-11-28 01:09:46,352 Year from filename (AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_658.pdf): '2024'
+[INFO] 2026-11-28 01:09:46,358 IPC candidates: ['125(a)', '281', '324']
+[INFO] 2026-11-28 01:09:46,358 IPC final: 125(a), 281, 324
+[INFO] 2026-11-28 01:09:46,402 Accident Time From: 20:00 | Accident Time To: 20:00
+[INFO] 2026-11-28 01:09:46,442 All vehicle numbers found: []
+[INFO] 2026-11-28 01:09:46,470 [VEHICLE CHECK] FIR=0658/2024 | S1='' | S2='' | After_S1_S2=''
+[WARNING] 2026-11-28 01:09:46,505 _extract_new_fields failed: object of type 'NoneType' has no len()
+[INFO] 2026-11-28 01:09:49,456 Hybrid extraction complete for downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_658.pdf
+[INFO] 2026-11-28 01:09:49,457 Generated PDF Auto Name: MH_Ahilyanagar_Ahilyanagar_Camp_0658_2024
+[INFO] 2026-11-28 01:09:49,507 [LIVE EXCEL] Saved FIR 0658/2024 | Auto Name: ? | Rows: 2 | 0.05s
+[INFO] 2026-11-28 01:09:49,527 [EXTRACTED] FIR 0658/2024 -> added to MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-28 01:09:49,528 Starting hybrid extraction on: downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_644.pdf
+[INFO] 2026-11-28 01:09:49,549 PROBE_SOURCE: pymupdf
+[INFO] 2026-11-28 01:09:49,549 CID_COUNT: 0
+[INFO] 2026-11-28 01:09:49,549 PDF_TYPE: NORMAL
+[INFO] 2026-11-28 01:09:51,459 Year from filename (AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_644.pdf): '2024'
+[INFO] 2026-11-28 01:09:51,462 IPC candidates: ['106(1)', '125(a)', '281', '324']
+[INFO] 2026-11-28 01:09:51,462 IPC final: 106(1), 125(a), 281, 324
+[INFO] 2026-11-28 01:09:51,518 All vehicle numbers found: []
+[INFO] 2026-11-28 01:09:51,561 [VEHICLE CHECK] FIR=0644/2024 | S1='' | S2='' | After_S1_S2=''
+[WARNING] 2026-11-28 01:09:51,602 _extract_new_fields failed: object of type 'NoneType' has no len()
+[INFO] 2026-11-28 01:09:54,742 Hybrid extraction complete for downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_644.pdf
+[INFO] 2026-11-28 01:09:54,743 Generated PDF Auto Name: MH_Ahilyanagar_Ahilyanagar_Camp_0644_2024
+[INFO] 2026-11-28 01:09:54,781 [LIVE EXCEL] Saved FIR 0644/2024 | Auto Name: ? | Rows: 3 | 0.04s
+[INFO] 2026-11-28 01:09:54,817 [EXTRACTED] FIR 0644/2024 -> added to MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-28 01:09:54,817 ============================================================
+[INFO] 2026-11-28 01:09:54,817 EXTRACTION COMPLETE: ok=3 | failed=0
+[INFO] 2026-11-28 01:09:54,817 ============================================================

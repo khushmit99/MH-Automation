@@ -1,0 +1,49 @@
+[INFO] 2026-11-28 00:23:05,598 Database ready: data/mh_firs.db
+[INFO] 2026-11-28 00:23:05,631 Existing progress loaded: data/scraper_progress.json (154 completed searches)
+[INFO] 2026-11-28 00:23:05,639 Starting Playwright Chromium browser
+[INFO] 2026-11-28 00:23:07,520 Browser launched successfully
+[INFO] 2026-11-28 00:23:07,520 Opening Maharashtra Police homepage: https://citizen.mahapolice.gov.in/Citizen/MH/index.aspx
+[INFO] 2026-11-28 00:23:12,050 Homepage loaded: 'Government of Maharashtra'
+[INFO] 2026-11-28 00:23:12,050 Locating Published FIR tile on homepage
+[INFO] 2026-11-28 00:23:12,096 Clicking Published FIR tile (opens in new tab)
+[INFO] 2026-11-28 00:23:17,196 Published FIR page opened: https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx
+[INFO] 2026-11-28 00:23:17,197 Published FIR search page verified ✓
+[INFO] 2026-11-28 00:23:17,236 FIR page verified: URL and District dropdown present ✓
+[INFO] 2026-11-28 00:23:17,236 Loading district (Unit) options
+[INFO] 2026-11-28 00:23:18,416 Districts available: 50
+[INFO] 2026-11-28 00:23:18,416 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-28 00:23:27,448 District selected: AHILYANAGAR
+[INFO] 2026-11-28 00:23:27,449 Loading Police Station options
+[INFO] 2026-11-28 00:23:27,818 Police Stations available: 33
+[INFO] 2026-11-28 00:23:27,840 Search: AHILYANAGAR / AHILYANAGAR TALUKA  POLICE STATION  01/01/2024 – 31/01/2024
+[INFO] 2026-11-28 00:23:27,840 Resetting search form (reloading FIR page)
+[INFO] 2026-11-28 00:23:31,556 Form reset complete
+[INFO] 2026-11-28 00:23:33,564 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-28 00:23:42,613 District selected: AHILYANAGAR
+[INFO] 2026-11-28 00:23:42,614 Selecting Police Station: AHILYANAGAR TALUKA  POLICE STATION (value=19372003)
+[INFO] 2026-11-28 00:23:43,653 Police Station selected: AHILYANAGAR TALUKA  POLICE STATION
+[INFO] 2026-11-28 00:23:43,663 Setting Date From: 01/01/2024
+[INFO] 2026-11-28 00:23:43,977 Setting Date To: 31/01/2024
+[INFO] 2026-11-28 00:23:44,308 Date From confirmed: '01/01/2024'
+[INFO] 2026-11-28 00:23:44,308 Date To   confirmed: '31/01/2024'
+[INFO] 2026-11-28 00:23:44,308 Setting View Record to: 50
+[INFO] 2026-11-28 00:23:45,338 Executing FIR search
+[INFO] 2026-11-28 00:23:56,473 Search executed successfully
+[INFO] 2026-11-28 00:23:56,481 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-28 00:23:56,491 Total tbody rows (including header row): 53
+[INFO] 2026-11-28 00:24:05,318 Records extracted from page: 50
+[INFO] 2026-11-28 00:24:05,318 Records on page 1: 50
+[INFO] 2026-11-28 00:24:06,589 Page 1 saved – MATCH: 0 | NO_MATCH: 50 | REVIEW_REQUIRED: 0 | New: 50 | Dup: 0
+[INFO] 2026-11-28 00:24:06,589 Navigating to page 2
+[INFO] 2026-11-28 00:24:10,261 Navigated to page 2 (active pager='2')
+[INFO] 2026-11-28 00:24:10,267 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-28 00:24:10,274 Total tbody rows (including header row): 27
+[INFO] 2026-11-28 00:24:14,223 Records extracted from page: 24
+[INFO] 2026-11-28 00:24:14,223 Records on page 2: 24
+[INFO] 2026-11-28 00:24:14,751 Page 2 saved – MATCH: 0 | NO_MATCH: 24 | REVIEW_REQUIRED: 0 | New: 24 | Dup: 0
+[INFO] 2026-11-28 00:24:14,751 Section classification total – MATCH: 0 | NO_MATCH: 74 | REVIEW_REQUIRED: 0
+[INFO] 2026-11-28 00:24:14,751 Records discovered: 74 | New: 74 | Duplicates skipped: 0
+[INFO] 2026-11-28 00:24:14,779 Progress: completed AHILYANAGAR/AHILYANAGAR TALUKA  POLICE STATION 01/01/2024–31/01/2024  new=74
+[INFO] 2026-11-28 00:24:14,780 TALUKA PAGINATION RESULT: {'status': 'completed', 'total': 74, 'new': 74, 'duplicates': 0, 'match': 0, 'no_match': 74, 'review_required': 0}
+[INFO] 2026-11-28 00:24:14,780 Shutting down browser
+[INFO] 2026-11-28 00:24:15,335 Browser closed

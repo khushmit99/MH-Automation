@@ -1,0 +1,46 @@
+[INFO] 2026-11-28 00:20:13,142 Starting MH Automation
+[INFO] 2026-11-28 00:20:13,142 Mode: DOWNLOAD MATCH PDFs
+[INFO] 2026-11-28 00:20:13,155 Database ready: data/mh_firs.db
+[INFO] 2026-11-28 00:20:13,215 ============================================================
+[INFO] 2026-11-28 00:20:13,216 MH-Automation  -  DOWNLOAD MATCH PDFs
+[INFO] 2026-11-28 00:20:13,216 Total MATCH in DB: 396 | Pending to download: 1
+[INFO] 2026-11-28 00:20:13,216 ============================================================
+[INFO] 2026-11-28 00:20:13,216 Starting Playwright Chromium browser
+[INFO] 2026-11-28 00:20:15,243 Browser launched successfully
+[INFO] 2026-11-28 00:20:15,243 Opening Maharashtra Police homepage: https://citizen.mahapolice.gov.in/Citizen/MH/index.aspx
+[INFO] 2026-11-28 00:20:26,790 Homepage loaded: 'Government of Maharashtra'
+[INFO] 2026-11-28 00:20:26,790 Locating Published FIR tile on homepage
+[INFO] 2026-11-28 00:20:26,825 Clicking Published FIR tile (opens in new tab)
+[INFO] 2026-11-28 00:20:31,604 Published FIR page opened: https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx
+[INFO] 2026-11-28 00:20:31,604 Published FIR search page verified ✓
+[INFO] 2026-11-28 00:20:31,642 FIR page verified: URL and District dropdown present ✓
+[INFO] 2026-11-28 00:20:31,642 Loading district (Unit) options
+[INFO] 2026-11-28 00:20:32,212 Districts available: 50
+[INFO] 2026-11-28 00:20:32,212 Resetting search form (reloading FIR page)
+[INFO] 2026-11-28 00:20:35,943 Form reset complete
+[INFO] 2026-11-28 00:20:37,446 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-28 00:20:46,497 District selected: AHILYANAGAR
+[INFO] 2026-11-28 00:20:46,497 Loading Police Station options
+[INFO] 2026-11-28 00:20:46,950 Police Stations available: 33
+[INFO] 2026-11-28 00:20:46,950 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-28 00:20:47,962 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-28 00:20:47,982 Setting Date From: 01/08/2024
+[INFO] 2026-11-28 00:20:48,313 Setting Date To: 31/08/2024
+[INFO] 2026-11-28 00:20:48,629 Date From confirmed: '01/08/2024'
+[INFO] 2026-11-28 00:20:48,629 Date To   confirmed: '31/08/2024'
+[INFO] 2026-11-28 00:20:48,630 Setting View Record to: 50
+[INFO] 2026-11-28 00:20:49,646 Executing FIR search
+[INFO] 2026-11-28 00:21:01,144 Search executed successfully
+[INFO] 2026-11-28 00:21:01,155 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-28 00:21:01,170 Total tbody rows (including header row): 47
+[INFO] 2026-11-28 00:21:09,072 Records extracted from page: 46
+[INFO] 2026-11-28 00:21:09,118 [INFO] FIR 660: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_8)
+[INFO] 2026-11-28 00:21:09,121 [INFO] FIR 660: Waiting for server response (timeout 180s)
+[INFO] 2026-11-28 00:22:10,460 [INFO] FIR 660: Download started — filename='0660 Publish FIR.pdf', initiation=61341ms
+[INFO] 2026-11-28 00:22:10,496 [INFO] FIR 660: Saving PDF to downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_660.pdf
+[INFO] 2026-11-28 00:22:11,187 [INFO] FIR 660: Download completed — total elapsed=62069ms
+[INFO] 2026-11-28 00:22:11,188 [INFO] FIR 660: Validating PDF
+[INFO] 2026-11-28 00:22:11,211 [INFO] FIR 660: PDF verified successfully (162489 bytes, elapsed=62069ms)
+[INFO] 2026-11-28 00:22:11,226 Shutting down browser
+[INFO] 2026-11-28 00:22:11,777 Browser closed
+[INFO] 2026-11-28 00:22:11,777 Download stage complete: completed=1 | failed=0

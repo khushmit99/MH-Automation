@@ -1,0 +1,32 @@
+{
+  "description": "Independent BNS section matching criteria for MH-Automation. Positive BNS Act identification required; IPC is never accepted as BNS.",
+  "validation_mode": "bns",
+  "match_rule": "ANY_TARGET_SECTION",
+  "target_bns_sections": ["281", "125(a)", "106(1)", "324"],
+  "target_sections": [
+    {
+      "canonical": "281",
+      "name": "Rash Driving",
+      "require_subsection": false,
+      "pattern": "\\b281\\b"
+    },
+    {
+      "canonical": "125(a)",
+      "name": "Injuries",
+      "require_subsection": true,
+      "pattern": "\\b125\\s*(?:\\(\\s*[aअए]\\s*\\)|[aअए])(?=\\W|$)"
+    },
+    {
+      "canonical": "106(1)",
+      "name": "Death",
+      "require_subsection": true,
+      "pattern": "\\b106\\s*(?:\\(\\s*1\\s*\\)|[/\\-]\\s*1|\\(\\s*[il]\\s*\\)|[/\\-]\\s*[il]|\\s+1(?=\\s*(?:B\\.?N\\.?S\\.?|I\\.?P\\.?C\\.?|\\b)))(?=\\W|$)"
+    },
+    {
+      "canonical": "324",
+      "name": "Property Damage",
+      "require_subsection": false,
+      "pattern": "\\b324\\b"
+    }
+  ]
+}

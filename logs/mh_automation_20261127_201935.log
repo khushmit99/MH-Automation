@@ -1,0 +1,93 @@
+[INFO] 2026-11-27 20:19:35,452 Starting MH Automation
+[INFO] 2026-11-27 20:19:35,455 Mode: DOWNLOAD TEST (single MATCH FIR, one PDF)
+[INFO] 2026-11-27 20:19:35,465 ============================================================
+[INFO] 2026-11-27 20:19:35,465 MH-Automation  -  DOWNLOAD TEST MODE
+[INFO] 2026-11-27 20:19:35,466 ============================================================
+[INFO] 2026-11-27 20:19:35,527 Database ready: data/mh_firs.db
+[INFO] 2026-11-27 20:19:35,540 Starting Playwright Chromium browser
+[INFO] 2026-11-27 20:19:49,972 Browser launched successfully
+[INFO] 2026-11-27 20:19:49,973 Opening Maharashtra Police homepage: https://citizen.mahapolice.gov.in/Citizen/MH/index.aspx
+[INFO] 2026-11-27 20:19:55,756 Homepage loaded: 'Government of Maharashtra'
+[INFO] 2026-11-27 20:19:55,757 Locating Published FIR tile on homepage
+[INFO] 2026-11-27 20:19:55,840 Clicking Published FIR tile (opens in new tab)
+[INFO] 2026-11-27 20:20:01,199 Published FIR page opened: https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx
+[INFO] 2026-11-27 20:20:01,199 Published FIR search page verified ✓
+[INFO] 2026-11-27 20:20:01,260 FIR page verified: URL and District dropdown present ✓
+[INFO] 2026-11-27 20:20:01,261 Loading district (Unit) options
+[INFO] 2026-11-27 20:20:01,956 Districts available: 50
+[INFO] 2026-11-27 20:20:01,956 Using district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-27 20:20:01,956 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-27 20:20:11,018 District selected: AHILYANAGAR
+[INFO] 2026-11-27 20:20:11,018 Loading Police Station options
+[INFO] 2026-11-27 20:20:11,495 Police Stations available: 33
+[INFO] 2026-11-27 20:20:11,495 Using PS: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-27 20:20:11,495 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-27 20:20:12,510 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-27 20:20:12,538 Setting Date From: 01/01/2024
+[INFO] 2026-11-27 20:20:12,865 Setting Date To: 31/01/2024
+[INFO] 2026-11-27 20:20:13,216 Date From confirmed: '01/01/2024'
+[INFO] 2026-11-27 20:20:13,216 Date To   confirmed: '31/01/2024'
+[INFO] 2026-11-27 20:20:13,216 Setting View Record to: 50
+[INFO] 2026-11-27 20:20:14,241 Executing FIR search
+[INFO] 2026-11-27 20:20:26,229 Search executed successfully
+[INFO] 2026-11-27 20:20:26,233 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-27 20:20:26,240 Total tbody rows (including header row): 53
+[INFO] 2026-11-27 20:20:33,804 Records extracted from page: 50
+[INFO] 2026-11-27 20:20:33,805 Records extracted: 50
+[INFO] 2026-11-27 20:20:33,814 Section classification - MATCH: 6 | NO_MATCH: 44 | REVIEW_REQUIRED: 0
+[INFO] 2026-11-27 20:20:33,814 First MATCH record: FIR 0069/2024 at table data_idx=16 (sections: भारतीय दंड संहिता १८६० - ३२३,३२४,३४,५०४,५०६ ;)
+[INFO] 2026-11-27 20:20:33,836 [INFO] FIR 0069/2024: Prior DB status=PENDING - proceeding with fresh download attempt
+[INFO] 2026-11-27 20:20:33,860 [INFO] FIR 69: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_16)
+[INFO] 2026-11-27 20:20:33,860 [INFO] FIR 69: Waiting for server response (timeout 180s)
+[ERROR] 2026-11-27 20:21:03,889 [ERROR] FIR 69: Download failed to start after 30028ms: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#ContentPlaceHolder1_gdvDeadBody_btnDownload_16")
+    - locator resolved to <input type="submit" value="Download" id="ContentPlaceHolder1_gdvDeadBody_btnDownload_16" name="ctl00$ContentPlaceHolder1$gdvDeadBody$ctl18$btnDownload"/>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+    - click action done
+    - waiting for scheduled navigations to finish
+
+[INFO] 2026-11-27 20:21:03,928 ============================================================
+[INFO] 2026-11-27 20:21:03,928 DOWNLOAD TEST RESULT
+[INFO] 2026-11-27 20:21:03,929   FIR              : 0069/2024
+[INFO] 2026-11-27 20:21:03,929   FIR UID          : AHILYANAGAR|AHILYANAGAR_CAMP_POLICE_STATION|2024|69
+[INFO] 2026-11-27 20:21:03,929   Download status  : FAILED
+[INFO] 2026-11-27 20:21:03,929   File path        : N/A
+[INFO] 2026-11-27 20:21:03,929   File size        : N/A bytes
+[INFO] 2026-11-27 20:21:03,929   Elapsed (ms)     : 30028
+[INFO] 2026-11-27 20:21:03,929   Notes            : Download failed to start after 30028ms: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#ContentPlaceHolder1_gdvDeadBody_btnDownload_16")
+    - locator resolved to <input type="submit" value="Download" id="ContentPlaceHolder1_gdvDeadBody_btnDownload_16" name="ctl00$ContentPlaceHolder1$gdvDeadBody$ctl18$btnDownload"/>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+    - click action done
+    - waiting for scheduled navigations to finish
+
+[INFO] 2026-11-27 20:21:03,930   Mechanism        : ASP.NET GridView postback -> playwright_download_event
+[INFO] 2026-11-27 20:21:03,930   Button clicks    : 1 (single click enforced)
+[INFO] 2026-11-27 20:21:03,930 ============================================================
+[ERROR] 2026-11-27 20:21:03,930 DOWNLOAD TEST: FAILED - Download failed to start after 30028ms: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#ContentPlaceHolder1_gdvDeadBody_btnDownload_16")
+    - locator resolved to <input type="submit" value="Download" id="ContentPlaceHolder1_gdvDeadBody_btnDownload_16" name="ctl00$ContentPlaceHolder1$gdvDeadBody$ctl18$btnDownload"/>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+    - click action done
+    - waiting for scheduled navigations to finish
+
+[INFO] 2026-11-27 20:21:03,930 Shutting down browser
+[INFO] 2026-11-27 20:21:04,580 Browser closed

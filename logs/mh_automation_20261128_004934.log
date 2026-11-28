@@ -1,0 +1,19 @@
+[INFO] 2026-11-28 00:49:34,449 Starting MH Automation
+[INFO] 2026-11-28 00:49:34,450 Mode: BNS PDF VALIDATION
+[INFO] 2026-11-28 00:49:34,485 Database ready: data/mh_firs.db
+[INFO] 2026-11-28 00:49:34,547 ============================================================
+[INFO] 2026-11-28 00:49:34,548 MH-Automation  -  BNS PDF VALIDATION
+[INFO] 2026-11-28 00:49:34,548 Eligible downloaded MATCH records to check: 2
+[INFO] 2026-11-28 00:49:34,548 ============================================================
+[INFO] 2026-11-28 00:49:35,283 [VALID] FIR 0660/2024: Contains target BNS sections: 125(a), 281 | Act=BNS
+[INFO] 2026-11-28 00:49:35,345 [VALID] FIR 0644/2024: Contains target BNS sections: 106(1), 125(a), 281 | Act=MIXED (BNS, OTHER)
+[INFO] 2026-11-28 00:49:35,648 ============================================================
+[INFO] 2026-11-28 00:49:35,648 BNS PDF VALIDATION SUMMARY
+[INFO] 2026-11-28 00:49:35,648   PDFs checked    : 2
+[INFO] 2026-11-28 00:49:35,649   VALID           : 2
+[INFO] 2026-11-28 00:49:35,649   INVALID         : 0
+[INFO] 2026-11-28 00:49:35,649   REVIEW_REQUIRED : 0
+[INFO] 2026-11-28 00:49:35,649   FAILED          : 0
+[INFO] 2026-11-28 00:49:35,649   Target sections : {'125(a)': 2, '281': 2, '106(1)': 1}
+[INFO] 2026-11-28 00:49:35,649   Summary CSV     : output/validation_summary.csv
+[INFO] 2026-11-28 00:49:35,650 ============================================================

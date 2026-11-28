@@ -1,0 +1,73 @@
+[INFO] 2026-11-28 01:12:18,509 Starting MH Automation
+[INFO] 2026-11-28 01:12:18,509 Mode: MP PDF EXTRACTOR & EXCEL
+[INFO] 2026-11-28 01:12:18,515 Database ready: data/mh_firs.db
+[INFO] 2026-11-28 01:12:20,995 ============================================================
+[INFO] 2026-11-28 01:12:20,995 MH-Automation  -  MP PDF EXTRACTOR & EXCEL REPORT
+[INFO] 2026-11-28 01:12:20,996 VALID PDFs queued for extraction: 3
+[INFO] 2026-11-28 01:12:20,996 Excel output: output\MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-28 01:12:20,996 ============================================================
+[INFO] 2026-11-28 01:12:21,030 [LIVE EXCEL] Created new workbook: C:\Users\Dell\Documents\GitHub\MH-Automation\output\MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-28 01:12:21,030 Starting hybrid extraction on: downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_660.pdf
+[INFO] 2026-11-28 01:12:21,050 PROBE_SOURCE: pymupdf
+[INFO] 2026-11-28 01:12:21,051 CID_COUNT: 0
+[INFO] 2026-11-28 01:12:21,051 PDF_TYPE: NORMAL
+[INFO] 2026-11-28 01:12:22,659 Year from filename (AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_660.pdf): '2024'
+[INFO] 2026-11-28 01:12:22,665 IPC candidates: ['125(a)', '281']
+[INFO] 2026-11-28 01:12:22,665 IPC final: 125(a), 281
+[INFO] 2026-11-28 01:12:22,703 Accident Time From: 13:53 | Accident Time To: 13:53
+[INFO] 2026-11-28 01:12:22,747 All vehicle numbers found: []
+[INFO] 2026-11-28 01:12:22,776 [VEHICLE CHECK] FIR=0660/2024 | S1='' | S2='' | After_S1_S2=''
+[INFO] 2026-11-28 01:12:22,826 Dynamically generating full-page OCR for page 5...
+[INFO] 2026-11-28 01:12:27,920 Dynamically generating full-page OCR for page 1...
+[INFO] 2026-11-28 01:12:32,911 Dynamically generating full-page OCR for page 2...
+[INFO] 2026-11-28 01:12:37,956 Dynamically generating full-page OCR for page 3...
+[INFO] 2026-11-28 01:12:41,939 Dynamically generating full-page OCR for page 4...
+[INFO] 2026-11-28 01:12:48,967 Dynamically generating full-page OCR for page 6...
+[INFO] 2026-11-28 01:12:54,963 Found vehicle numbers: ['MH16P4034']
+[INFO] 2026-11-28 01:12:54,963 Hybrid extraction complete for downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_660.pdf
+[INFO] 2026-11-28 01:12:54,965 Generated PDF Auto Name: MH_Ahilyanagar_Ahilyanagar_Camp_0660_2024
+[INFO] 2026-11-28 01:12:55,003 [LIVE EXCEL] Saved FIR 0660/2024 | Auto Name: ? | Rows: 1 | 0.04s
+[INFO] 2026-11-28 01:12:55,023 [EXTRACTED] FIR 0660/2024 -> added to MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-28 01:12:55,023 Starting hybrid extraction on: downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_658.pdf
+[INFO] 2026-11-28 01:12:55,037 PROBE_SOURCE: pymupdf
+[INFO] 2026-11-28 01:12:55,037 CID_COUNT: 0
+[INFO] 2026-11-28 01:12:55,037 PDF_TYPE: NORMAL
+[INFO] 2026-11-28 01:12:56,471 Year from filename (AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_658.pdf): '2024'
+[INFO] 2026-11-28 01:12:56,474 IPC candidates: ['125(a)', '281', '324']
+[INFO] 2026-11-28 01:12:56,475 IPC final: 125(a), 281, 324
+[INFO] 2026-11-28 01:12:56,498 Accident Time From: 20:00 | Accident Time To: 20:00
+[INFO] 2026-11-28 01:12:56,524 All vehicle numbers found: []
+[INFO] 2026-11-28 01:12:56,553 [VEHICLE CHECK] FIR=0658/2024 | S1='' | S2='' | After_S1_S2=''
+[INFO] 2026-11-28 01:12:56,600 Dynamically generating full-page OCR for page 5...
+[INFO] 2026-11-28 01:13:01,376 Dynamically generating full-page OCR for page 1...
+[INFO] 2026-11-28 01:13:05,472 Dynamically generating full-page OCR for page 2...
+[INFO] 2026-11-28 01:13:09,846 Dynamically generating full-page OCR for page 3...
+[INFO] 2026-11-28 01:13:14,126 Dynamically generating full-page OCR for page 4...
+[INFO] 2026-11-28 01:13:21,037 Dynamically generating full-page OCR for page 6...
+[INFO] 2026-11-28 01:13:27,363 Hybrid extraction complete for downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_658.pdf
+[INFO] 2026-11-28 01:13:27,365 Generated PDF Auto Name: MH_Ahilyanagar_Ahilyanagar_Camp_0658_2024
+[INFO] 2026-11-28 01:13:27,411 [LIVE EXCEL] Saved FIR 0658/2024 | Auto Name: ? | Rows: 2 | 0.05s
+[INFO] 2026-11-28 01:13:27,432 [EXTRACTED] FIR 0658/2024 -> added to MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-28 01:13:27,432 Starting hybrid extraction on: downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_644.pdf
+[INFO] 2026-11-28 01:13:27,447 PROBE_SOURCE: pymupdf
+[INFO] 2026-11-28 01:13:27,447 CID_COUNT: 0
+[INFO] 2026-11-28 01:13:27,447 PDF_TYPE: NORMAL
+[INFO] 2026-11-28 01:13:29,132 Year from filename (AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_644.pdf): '2024'
+[INFO] 2026-11-28 01:13:29,136 IPC candidates: ['106(1)', '125(a)', '281', '324']
+[INFO] 2026-11-28 01:13:29,137 IPC final: 106(1), 125(a), 281, 324
+[INFO] 2026-11-28 01:13:29,185 All vehicle numbers found: []
+[INFO] 2026-11-28 01:13:29,205 [VEHICLE CHECK] FIR=0644/2024 | S1='' | S2='' | After_S1_S2=''
+[INFO] 2026-11-28 01:13:29,235 Dynamically generating full-page OCR for page 5...
+[INFO] 2026-11-28 01:13:34,443 Dynamically generating full-page OCR for page 1...
+[INFO] 2026-11-28 01:13:38,385 Dynamically generating full-page OCR for page 2...
+[INFO] 2026-11-28 01:13:42,822 Dynamically generating full-page OCR for page 3...
+[INFO] 2026-11-28 01:13:47,051 Dynamically generating full-page OCR for page 4...
+[INFO] 2026-11-28 01:13:55,304 Dynamically generating full-page OCR for page 6...
+[INFO] 2026-11-28 01:13:57,093 Dynamically generating full-page OCR for page 7...
+[INFO] 2026-11-28 01:14:03,281 Hybrid extraction complete for downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_644.pdf
+[INFO] 2026-11-28 01:14:03,283 Generated PDF Auto Name: MH_Ahilyanagar_Ahilyanagar_Camp_0644_2024
+[INFO] 2026-11-28 01:14:03,318 [LIVE EXCEL] Saved FIR 0644/2024 | Auto Name: ? | Rows: 3 | 0.04s
+[INFO] 2026-11-28 01:14:03,347 [EXTRACTED] FIR 0644/2024 -> added to MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-28 01:14:03,347 ============================================================
+[INFO] 2026-11-28 01:14:03,347 EXTRACTION COMPLETE: ok=3 | failed=0
+[INFO] 2026-11-28 01:14:03,347 ============================================================

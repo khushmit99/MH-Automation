@@ -1,0 +1,27 @@
+[INFO] 2026-11-27 23:59:41,518 Starting MH Automation
+[INFO] 2026-11-27 23:59:41,518 Mode: MP PDF EXTRACTOR & EXCEL
+[INFO] 2026-11-27 23:59:41,533 Database ready: data/mh_firs.db
+[INFO] 2026-11-27 23:59:45,064 ============================================================
+[INFO] 2026-11-27 23:59:45,064 MH-Automation  -  MP PDF EXTRACTOR & EXCEL REPORT
+[INFO] 2026-11-27 23:59:45,064 VALID PDFs queued for extraction: 1
+[INFO] 2026-11-27 23:59:45,064 Excel output: output\MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-27 23:59:45,065 ============================================================
+[INFO] 2026-11-27 23:59:45,162 [LIVE EXCEL] Created new workbook: C:\Users\Dell\Documents\GitHub\MH-Automation\output\MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-27 23:59:45,163 Starting hybrid extraction on: downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_658.pdf
+[INFO] 2026-11-27 23:59:45,201 PROBE_SOURCE: pymupdf
+[INFO] 2026-11-27 23:59:45,201 CID_COUNT: 0
+[INFO] 2026-11-27 23:59:45,201 PDF_TYPE: NORMAL
+[INFO] 2026-11-27 23:59:47,111 Year from filename (AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_658.pdf): '2024'
+[INFO] 2026-11-27 23:59:47,123 IPC candidates: ['125(a)', '281', '324']
+[INFO] 2026-11-27 23:59:47,123 IPC final: 125(a), 281, 324
+[INFO] 2026-11-27 23:59:47,153 Accident Time From: 20:00 | Accident Time To: 20:00
+[INFO] 2026-11-27 23:59:47,165 All vehicle numbers found: []
+[INFO] 2026-11-27 23:59:47,170 [VEHICLE CHECK] FIR=0658/2024 | S1='' | S2='' | After_S1_S2=''
+[WARNING] 2026-11-27 23:59:47,212 _extract_new_fields failed: object of type 'NoneType' has no len()
+[INFO] 2026-11-27 23:59:50,746 Hybrid extraction complete for downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_658.pdf
+[INFO] 2026-11-27 23:59:50,748 Generated PDF Auto Name: MP_अहिल्यानगर_अहिल्यानगर_0658_2024
+[INFO] 2026-11-27 23:59:50,811 [LIVE EXCEL] Saved FIR 0658/2024 | Auto Name: ? | Rows: 1 | 0.07s
+[INFO] 2026-11-27 23:59:50,836 [EXTRACTED] FIR 0658/2024 -> added to MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-27 23:59:50,837 ============================================================
+[INFO] 2026-11-27 23:59:50,837 EXTRACTION COMPLETE: ok=1 | failed=0
+[INFO] 2026-11-27 23:59:50,838 ============================================================

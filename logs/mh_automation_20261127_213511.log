@@ -1,0 +1,82 @@
+[INFO] 2026-11-27 21:35:11,952 Database ready: data/mh_firs.db
+[INFO] 2026-11-27 21:35:11,954 Starting Playwright Chromium browser
+[INFO] 2026-11-27 21:35:17,260 Browser launched successfully
+[INFO] 2026-11-27 21:35:17,271 Opening Maharashtra Police homepage: https://citizen.mahapolice.gov.in/Citizen/MH/index.aspx
+[INFO] 2026-11-27 21:35:29,063 Homepage loaded: 'Government of Maharashtra'
+[INFO] 2026-11-27 21:35:29,064 Locating Published FIR tile on homepage
+[INFO] 2026-11-27 21:35:29,127 Clicking Published FIR tile (opens in new tab)
+[INFO] 2026-11-27 21:35:34,761 Published FIR page opened: https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx
+[INFO] 2026-11-27 21:35:34,766 Published FIR search page verified ✓
+[INFO] 2026-11-27 21:35:34,819 FIR page verified: URL and District dropdown present ✓
+[INFO] 2026-11-27 21:35:34,819 Loading district (Unit) options
+[INFO] 2026-11-27 21:35:35,518 Districts available: 50
+[INFO] 2026-11-27 21:35:35,519 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-27 21:35:44,584 District selected: AHILYANAGAR
+[INFO] 2026-11-27 21:35:44,584 Loading Police Station options
+[INFO] 2026-11-27 21:35:44,983 Police Stations available: 33
+[INFO] 2026-11-27 21:35:44,983 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-27 21:35:46,000 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-27 21:35:46,027 Setting Date From: 01/08/2024
+[INFO] 2026-11-27 21:35:46,371 Setting Date To: 31/08/2024
+[INFO] 2026-11-27 21:35:46,692 Date From confirmed: '01/08/2024'
+[INFO] 2026-11-27 21:35:46,692 Date To   confirmed: '31/08/2024'
+[INFO] 2026-11-27 21:35:46,692 Setting View Record to: 50
+[INFO] 2026-11-27 21:35:47,706 Executing FIR search
+[INFO] 2026-11-27 21:36:00,719 Search executed successfully
+[INFO] 2026-11-27 21:36:00,728 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-27 21:36:00,743 Total tbody rows (including header row): 47
+[INFO] 2026-11-27 21:36:07,885 Records extracted from page: 46
+[INFO] 2026-11-27 21:36:07,922 ======================================================================
+[INFO] 2026-11-27 21:36:07,923 CONTROLLED WEBSITE TEST (AHILYANAGAR / AHILYANAGAR CAMP POLICE STATION, 01/08/2024 - 31/08/2024)
+[INFO] 2026-11-27 21:36:07,923 Extracted: 46 | MATCH: 8 | NO_MATCH: 37 | REVIEW_REQUIRED: 1
+[INFO] 2026-11-27 21:36:07,923 ======================================================================
+[INFO] 2026-11-27 21:36:07,923 Row idx=0 | FIR=0672/2024 | Act=BNS | Status=NO_MATCH | Eligible=False | Matched=[] | Raw='भारतीय न्याय संहिता (बी एन एस), 2023 - 303(2) ;'
+[INFO] 2026-11-27 21:36:07,923 Row idx=1 | FIR=0670/2024 | Act=BNS | Status=NO_MATCH | Eligible=False | Matched=[] | Raw='भारतीय न्याय संहिता (बी एन एस), 2023 - 3(5),309(4),351(2),351(3),352 ;'
+[INFO] 2026-11-27 21:36:07,923 Row idx=2 | FIR=0669/2024 | Act=OTHER | Status=NO_MATCH | Eligible=False | Matched=[] | Raw='प्राण्\u200dयांचा छळ प्रतिबंधक अधिनियम, १९६० - 11 ; महाराष्ट्र पशु संरक्षण अधिनियम, १९७६ - 5,9 ;'
+[INFO] 2026-11-27 21:36:07,923 Row idx=3 | FIR=0668/2024 | Act=OTHER | Status=NO_MATCH | Eligible=False | Matched=[] | Raw='महाराष्ट्र दारूबंदी अधिनियम,१९४९ - 65(e) ;'
+[INFO] 2026-11-27 21:36:07,923 Row idx=4 | FIR=0667/2024 | Act=BNS | Status=MATCH | Eligible=True | Matched=['106(1)'] | Raw='भारतीय न्याय संहिता (बी एन एस), 2023 - 106(1) ;'
+[INFO] 2026-11-27 21:36:07,923 Row idx=5 | FIR=0666/2024 | Act=BNS | Status=NO_MATCH | Eligible=False | Matched=[] | Raw='भारतीय न्याय संहिता (बी एन एस), 2023 - 316,318 ;'
+[INFO] 2026-11-27 21:36:07,923 Row idx=6 | FIR=0664/2024 | Act=IPC | Status=NO_MATCH | Eligible=False | Matched=[] | Raw='भारतीय दंड संहिता १८६० - 171-A,३४,४१७,४२०,४६५,४६८,४७५ ;'
+[INFO] 2026-11-27 21:36:07,924 Row idx=7 | FIR=0661/2024 | Act=BNS | Status=NO_MATCH | Eligible=False | Matched=[] | Raw='भारतीय न्याय संहिता (बी एन एस), 2023 - 305(b) ;'
+[INFO] 2026-11-27 21:36:07,924 Row idx=8 | FIR=0660/2024 | Act=BNS | Status=MATCH | Eligible=True | Matched=['125(a)', '281'] | Raw='भारतीय न्याय संहिता (बी एन एस), 2023 - 125(a),125(b),281,285 ;'
+[INFO] 2026-11-27 21:36:07,924 Row idx=9 | FIR=0659/2024 | Act=BNS | Status=NO_MATCH | Eligible=False | Matched=[] | Raw='भारतीय न्याय संहिता (बी एन एस), 2023 - 324(4),324(5),326(f) ;'
+[INFO] 2026-11-27 21:36:07,924 Row idx=10 | FIR=0658/2024 | Act=PARTIAL (BNS, UNKNOWN) | Status=MATCH | Eligible=True | Matched=['125(a)', '281'] | Raw='महाराष्ट्र मोटार वाहन नियम, 1989 - 177,184 ; भारतीय न्याय संहिता (बी एन एस), 2023 - 125(a),125(b),281,324(3),324(4) ;'
+[INFO] 2026-11-27 21:36:07,924 Row idx=13 | FIR=0655/2024 | Act=MIXED (BNS, OTHER) | Status=MATCH | Eligible=True | Matched=['125(a)', '281'] | Raw='मोटरवाहन अधिनियम, १९८८ - 134,184 ; भारतीय न्याय संहिता (बी एन एस), 2023 - 125(a),281,324(4) ;'
+[INFO] 2026-11-27 21:36:07,924 Row idx=23 | FIR=0645/2024 | Act=MIXED (BNS, OTHER) | Status=MATCH | Eligible=True | Matched=['281'] | Raw='मोटरवाहन अधिनियम, १९८८ - 134(A),134(B),177,184 ; भारतीय न्याय संहिता (बी एन एस), 2023 - 106(2),281,324(4),324(5) ;'
+[INFO] 2026-11-27 21:36:07,924 Row idx=24 | FIR=0644/2024 | Act=MIXED (BNS, OTHER) | Status=MATCH | Eligible=True | Matched=['106(1)', '125(a)', '281'] | Raw='मोटरवाहन अधिनियम, १९८८ - 134(A),134(B),177,184 ; भारतीय न्याय संहिता (बी एन एस), 2023 - 106(1),106(2),125(a),125(b),281,324(4),324(5) ;'
+[INFO] 2026-11-27 21:36:07,924 Row idx=25 | FIR=0643/2024 | Act=MIXED (BNS, OTHER) | Status=MATCH | Eligible=True | Matched=['106(1)', '125(a)', '281'] | Raw='मोटरवाहन अधिनियम, १९८८ - 184 ; भारतीय न्याय संहिता (बी एन एस), 2023 - 106(1),125(a),125(b),281,324(4),324(5) ;'
+[INFO] 2026-11-27 21:36:07,925 Row idx=26 | FIR=0642/2024 | Act=MIXED (BNS, OTHER) | Status=MATCH | Eligible=True | Matched=['106(1)', '125(a)', '281'] | Raw='मोटरवाहन अधिनियम, १९८८ - 134(A),134(B),177,184 ; भारतीय न्याय संहिता (बी एन एस), 2023 - 106(1),125(a),125(b),281 ;'
+[INFO] 2026-11-27 21:36:09,219 DB saved: new=46, duplicates=0
+[INFO] 2026-11-27 21:36:09,219 Selected single MATCH FIR for download: 0667/2024 (uid=AHILYANAGAR|AHILYANAGAR_CAMP_POLICE_STATION|2024|667, idx=4)
+[INFO] 2026-11-27 21:36:09,265 [INFO] FIR 667: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_4)
+[INFO] 2026-11-27 21:36:09,266 [INFO] FIR 667: Waiting for server response (timeout 180s)
+[ERROR] 2026-11-27 21:39:09,293 [ERROR] FIR 667: Download failed to start after 180027ms: Timeout 180000ms exceeded while waiting for event "download"
+=========================== logs ===========================
+waiting for event "download"
+============================================================
+[INFO] 2026-11-27 21:39:09,324 Shutting down browser
+[INFO] 2026-11-27 21:39:10,071 Browser closed
+[INFO] 2026-11-27 21:39:10,125 ============================================================
+[INFO] 2026-11-27 21:39:10,125 MH-Automation  -  BNS PDF VALIDATION
+[INFO] 2026-11-27 21:39:10,125 Eligible downloaded MATCH records to check: 1
+[INFO] 2026-11-27 21:39:10,125 ============================================================
+[WARNING] 2026-11-27 21:39:11,064 [INVALID] FIR 0069/2024: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[INFO] 2026-11-27 21:39:11,332 ============================================================
+[INFO] 2026-11-27 21:39:11,332 BNS PDF VALIDATION SUMMARY
+[INFO] 2026-11-27 21:39:11,332   PDFs checked    : 1
+[INFO] 2026-11-27 21:39:11,332   VALID           : 0
+[INFO] 2026-11-27 21:39:11,332   INVALID         : 1
+[INFO] 2026-11-27 21:39:11,332   REVIEW_REQUIRED : 0
+[INFO] 2026-11-27 21:39:11,332   FAILED          : 0
+[INFO] 2026-11-27 21:39:11,332   Non-VALID details:
+[INFO] 2026-11-27 21:39:11,332     - 0069/2024 [INVALID]: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[INFO] 2026-11-27 21:39:11,333   Summary CSV     : output/validation_summary.csv
+[INFO] 2026-11-27 21:39:11,333 ============================================================
+[INFO] 2026-11-27 21:39:18,293 ============================================================
+[INFO] 2026-11-27 21:39:18,293 MH-Automation  -  MP PDF EXTRACTOR & EXCEL REPORT
+[INFO] 2026-11-27 21:39:18,293 VALID PDFs queued for extraction: 0
+[INFO] 2026-11-27 21:39:18,294 Excel output: output\MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-27 21:39:18,294 ============================================================
+[INFO] 2026-11-27 21:39:18,294 No new VALID PDFs pending extraction.
+[INFO] 2026-11-27 21:39:18,294 Validation summary: {'checked': 1, 'VALID': 0, 'INVALID': 1, 'REVIEW_REQUIRED': 0, 'FAILED': 0, 'categories': {}, 'summary_csv': 'output/validation_summary.csv'}
+[INFO] 2026-11-27 21:39:18,294 Extraction summary: {'queued': 0, 'extracted': 0, 'failed': 0, 'excel_path': 'output\\MH_FIR_Master_Report.xlsx'}

@@ -1,0 +1,859 @@
+"""
+main.py – MH-Automation entry point.
+
+Phase 1: Website automation, FIR search, record discovery, BNS section
+filtering, and PDF link identification (no bulk downloading).
+
+Run with:
+  python main.py --test   – controlled single-district test (Section 15)
+  python main.py          – run full automation with resume support
+"""
+import argparse
+import asyncio
+import json
+import logging
+import os
+import sys
+from datetime import datetime
+
+from scraper.browser         import BrowserManager
+from scraper.navigation      import verify_fir_page, reset_form
+from scraper.dropdowns       import (
+    get_district_options,
+    select_district,
+    get_police_station_options,
+    select_police_station,
+    set_view_record,
+)
+from scraper.search          import (
+    fill_date_range,
+    fill_fir_number,
+    execute_search,
+    navigate_to_page,
+    validate_date_range,
+)
+from scraper.extract_records import extract_fir_records
+from scraper.link_identifier import identify_download_mechanism, build_fir_id
+from scraper.section_filter  import SectionFilter
+from scraper.pdf_downloader  import (
+    download_fir_pdf,
+    download_fir_pdf_with_retry,
+    DOWNLOAD_STATUS_COMPLETED,
+    DOWNLOAD_STATUS_FAILED,
+)
+from scraper.pipeline        import run_pdf_validation, run_mp_extraction
+from database.database       import Database
+from database.progress       import ProgressTracker
+
+
+def setup_logging(logs_dir: str) -> None:
+    os.makedirs(logs_dir, exist_ok=True)
+    ts       = datetime.now().strftime("%Y%m%d_%H%M%S")
+    log_file = os.path.join(logs_dir, f"mh_automation_{ts}.log")
+
+    fmt = "[%(levelname)s] %(asctime)s %(message)s"
+    logging.basicConfig(
+        level=logging.INFO,
+        format=fmt,
+        handlers=[
+            logging.StreamHandler(sys.stdout),
+            logging.FileHandler(log_file, encoding="utf-8"),
+        ],
+    )
+    logging.getLogger("playwright").setLevel(logging.WARNING)
+
+
+def load_settings(config_path: str = "config/settings.json") -> dict:
+    with open(config_path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def classify_records(records: list[dict], section_filter: SectionFilter) -> dict:
+    """
+    Evaluate sections on every extracted FIR record BEFORE any download action.
+    Attaches `section_evaluation` to each record and returns summary counts.
+    """
+    counts = {"MATCH": 0, "NO_MATCH": 0, "REVIEW_REQUIRED": 0}
+    for rec in records:
+        ev = section_filter.evaluate(rec.get("sections"))
+        rec["section_evaluation"] = ev
+        status = ev["match_status"]
+        counts[status] = counts.get(status, 0) + 1
+    return counts
+
+
+async def run_search(
+    browser_mgr: BrowserManager,
+    db: Database,
+    progress: ProgressTracker,
+    section_filter: SectionFilter,
+    settings: dict,
+    district: dict,
+    ps: dict,
+    date_from: str,
+    date_to: str,
+    fir_number: str | None = None,
+) -> dict:
+    """
+    Execute a single FIR search for a given district/PS/date range.
+    """
+    logger    = logging.getLogger("mh_automation")
+    dist_id   = district["value"]
+    dist_name = district["text"]
+    ps_id     = ps["value"]
+    ps_name   = ps["text"]
+
+    if progress.is_completed(dist_id, ps_id, date_from, date_to):
+        logger.info(f"Skipping (already completed): {dist_name}/{ps_name} {date_from}–{date_to}")
+        return {"status": "skipped"}
+
+    log_id = db.log_search_start(dist_id, dist_name, ps_id, ps_name, date_from, date_to)
+    logger.info(f"Search: {dist_name} / {ps_name}  {date_from} – {date_to}")
+
+    try:
+        page = browser_mgr.fir_page
+
+        await reset_form(page, settings)
+        await asyncio.sleep(2)
+
+        await select_district(page, settings, dist_id, dist_name)
+        await select_police_station(page, settings, ps_id, ps_name)
+        await fill_date_range(page, settings, date_from, date_to)
+        await fill_fir_number(page, settings, fir_number)
+        await set_view_record(page, settings, 50)
+
+        ok = await execute_search(page, settings)
+        if not ok:
+            raise RuntimeError("Search returned a validation error")
+
+        total = 0
+        new_cnt = 0
+        dup_cnt = 0
+        total_counts = {"MATCH": 0, "NO_MATCH": 0, "REVIEW_REQUIRED": 0}
+        page_num = 1
+
+        while True:
+            records = await extract_fir_records(page, settings)
+            logger.info(f"Records on page {page_num}: {len(records)}")
+
+            # Classify and save each page to SQLite immediately before advancing
+            counts = classify_records(records, section_filter)
+            for k in total_counts:
+                total_counts[k] += counts.get(k, 0)
+            p_new, p_dup = db.insert_firs_batch(records, date_from, date_to)
+            total += len(records)
+            new_cnt += p_new
+            dup_cnt += p_dup
+            logger.info(
+                f"Page {page_num} saved – MATCH: {counts['MATCH']} | "
+                f"NO_MATCH: {counts['NO_MATCH']} | REVIEW_REQUIRED: {counts['REVIEW_REQUIRED']} | "
+                f"New: {p_new} | Dup: {p_dup}"
+            )
+
+            if len(records) < 50:
+                break
+
+            page_num += 1
+            navigated = await navigate_to_page(page, settings, page_num)
+            if not navigated:
+                break
+
+        logger.info(
+            f"Section classification total – MATCH: {total_counts['MATCH']} | "
+            f"NO_MATCH: {total_counts['NO_MATCH']} | REVIEW_REQUIRED: {total_counts['REVIEW_REQUIRED']}"
+        )
+        logger.info(
+            f"Records discovered: {total} | New: {new_cnt} | Duplicates skipped: {dup_cnt}"
+        )
+
+        db.log_search_complete(log_id, total, new_cnt, dup_cnt)
+        progress.mark_completed(dist_id, dist_name, ps_id, ps_name, date_from, date_to, total, new_cnt)
+
+        return {
+            "status":          "completed",
+            "total":           total,
+            "new":             new_cnt,
+            "duplicates":      dup_cnt,
+            "match":           total_counts["MATCH"],
+            "no_match":        total_counts["NO_MATCH"],
+            "review_required": total_counts["REVIEW_REQUIRED"],
+        }
+
+    except Exception as ex:
+        logger.error(f"Search failed: {dist_name}/{ps_name} {date_from}–{date_to}: {ex}")
+        try:
+            await browser_mgr.screenshot(f"error_{dist_id}_{ps_id}")
+        except Exception:
+            pass
+        db.log_search_failed(log_id, str(ex))
+        progress.mark_failed(dist_id, dist_name, ps_id, ps_name, date_from, date_to, str(ex))
+        return {"status": "failed", "error": str(ex)}
+
+
+async def run_test(settings: dict) -> None:
+    logger = logging.getLogger("mh_automation")
+    logger.info("=" * 60)
+    logger.info("MH-Automation  –  CONTROLLED TEST MODE")
+    logger.info("=" * 60)
+
+    db             = Database(settings["paths"]["database"])
+    progress       = ProgressTracker(settings["paths"]["progress"])
+    section_filter = SectionFilter("config/section_criteria.json")
+    browser        = BrowserManager(settings)
+
+    try:
+        # 1. Launch browser and open homepage
+        await browser.launch()
+        await browser.open_homepage()
+
+        # 2. Navigate to Published FIR
+        fir_page = await browser.navigate_to_fir_page()
+
+        # 3. Verify FIR page
+        verified = await verify_fir_page(fir_page, settings)
+        if not verified:
+            raise RuntimeError("FIR page verification failed")
+
+        # 4. Load district options
+        districts = await get_district_options(fir_page, settings)
+        logger.info(f"Districts loaded: {len(districts)}")
+
+        # 5. Select first district (AHILYANAGAR)
+        district = districts[0]
+        await select_district(fir_page, settings, district["value"], district["text"])
+
+        # 6. Load PS options
+        ps_list = await get_police_station_options(fir_page, settings)
+        logger.info(f"Police Stations loaded: {len(ps_list)}")
+        if not ps_list:
+            raise RuntimeError("No Police Stations loaded for selected district")
+
+        # 7. Select first PS
+        ps = ps_list[0]
+        await select_police_station(fir_page, settings, ps["value"], ps["text"])
+
+        # 8. Set test date range
+        date_from = settings["scraping"]["search_date_from"]
+        date_to   = settings["scraping"]["search_date_to"]
+
+        # 9. Fill form and search
+        await fill_date_range(fir_page, settings, date_from, date_to)
+        await set_view_record(fir_page, settings, 50)
+        ok = await execute_search(fir_page, settings)
+        if not ok:
+            raise RuntimeError("Search validation failed")
+
+        # 10. Extract records
+        records = await extract_fir_records(fir_page, settings)
+        logger.info(f"Records extracted: {len(records)}")
+
+        # 11. Section-based classification BEFORE any download identification
+        counts = classify_records(records, section_filter)
+        logger.info(
+            f"Section classification – MATCH: {counts['MATCH']} | "
+            f"NO_MATCH: {counts['NO_MATCH']} | REVIEW_REQUIRED: {counts['REVIEW_REQUIRED']}"
+        )
+        for rec in records[:10]:
+            ev = rec["section_evaluation"]
+            logger.info(
+                f"  FIR {rec.get('fir_formatted') or rec.get('fir_number')}: "
+                f"status={ev['match_status']} eligible={ev['download_eligible']} "
+                f"act={ev.get('identified_act')} matched={ev['matching_sections']} | "
+                f"reason={ev.get('match_reason')} | raw={rec.get('sections')!r}"
+            )
+
+        # 12. Probe PDF download mechanism ONLY on first MATCH record
+        probe_idx = next(
+            (i for i, r in enumerate(records) if r["section_evaluation"]["download_eligible"]),
+            None,
+        )
+        if probe_idx is not None:
+            probe_result = await identify_download_mechanism(
+                fir_page, browser.context, probe_idx, settings
+            )
+            logger.info(f"Download mechanism probe (row {probe_idx}): {probe_result}")
+            records[probe_idx]["download_info"]["probed"] = probe_result
+        else:
+            logger.info("No MATCH (BNS target) records in this batch — skipping download probe")
+
+        # 13. Save records to SQLite
+        new_cnt, dup_cnt = db.insert_firs_batch(records, date_from, date_to)
+        logger.info(f"Saved to DB – New: {new_cnt}, Duplicates: {dup_cnt}")
+
+        log_id = db.log_search_start(
+            district["value"], district["text"],
+            ps["value"], ps["text"],
+            date_from, date_to,
+        )
+        db.log_search_complete(log_id, len(records), new_cnt, dup_cnt)
+        progress.mark_completed(
+            district["value"], district["text"],
+            ps["value"], ps["text"],
+            date_from, date_to,
+            len(records), new_cnt,
+        )
+
+        stats = db.get_stats()
+        logger.info(f"DB stats: {stats}")
+
+        # 14. Test duplicate protection (simulate repeat search)
+        logger.info("--- Testing duplicate protection ---")
+        new2, dup2 = db.insert_firs_batch(records, date_from, date_to)
+        logger.info(f"Re-insert: New={new2} (expected 0), Duplicates={dup2} (expected {len(records)})")
+        assert new2 == 0, f"Duplicate protection failed: {new2} new records on re-insert"
+        logger.info("Duplicate protection: PASSED")
+
+        # 15. Test progress resume
+        progress_reloaded = ProgressTracker(settings["paths"]["progress"])
+        already_done = progress_reloaded.is_completed(
+            district["value"], ps["value"], date_from, date_to
+        )
+        logger.info(f"Progress resume after reload: completed={already_done} (expected True)")
+        assert already_done, "Progress tracking failed"
+        logger.info("Progress/resume: PASSED")
+
+        logger.info("=" * 60)
+        logger.info("CONTROLLED TEST COMPLETE")
+        logger.info(f"  FIRs discovered : {len(records)}")
+        logger.info(f"  MATCH (eligible): {counts['MATCH']}")
+        logger.info(f"  NO_MATCH        : {counts['NO_MATCH']}")
+        logger.info(f"  REVIEW_REQUIRED : {counts['REVIEW_REQUIRED']}")
+        logger.info(f"  New records     : {new_cnt}")
+        logger.info(f"  Duplicates      : {dup_cnt}")
+        logger.info("=" * 60)
+
+    except Exception as ex:
+        logger.error(f"Test failed: {ex}", exc_info=True)
+        try:
+            await browser.screenshot("test_failure")
+        except Exception:
+            pass
+    finally:
+        await browser.close()
+
+
+async def run_download_test(settings: dict) -> None:
+    """
+    --download-test mode: Navigate to the FIR page, run the same controlled search
+    as --test (AHILYANAGAR / AHILYANAGAR CAMP PS, Jan 2024), find the first MATCH
+    record, and download its PDF ONCE.
+
+    Rules enforced:
+      - Only MATCH records are downloaded.
+      - The Download button is clicked exactly once per FIR.
+      - If a valid PDF already exists, it is NOT downloaded again.
+      - download_status in DB is checked before each attempt to prevent re-clicks.
+    """
+    logger = logging.getLogger("mh_automation")
+    logger.info("=" * 60)
+    logger.info("MH-Automation  -  DOWNLOAD TEST MODE")
+    logger.info("=" * 60)
+
+    db             = Database(settings["paths"]["database"])
+    section_filter = SectionFilter("config/section_criteria.json")
+    browser        = BrowserManager(settings)
+
+    dl_cfg   = settings.get("download", {})
+    save_dir = dl_cfg.get("save_dir", "downloads")
+
+    try:
+        # 1. Launch browser (headed - user can watch)
+        await browser.launch()
+        await browser.open_homepage()
+        fir_page = await browser.navigate_to_fir_page()
+
+        verified = await verify_fir_page(fir_page, settings)
+        if not verified:
+            raise RuntimeError("FIR page verification failed")
+
+        # 2. Load districts and select AHILYANAGAR (first district)
+        districts = await get_district_options(fir_page, settings)
+        district  = districts[0]
+        logger.info(f"Using district: {district['text']} (value={district['value']})")
+        await select_district(fir_page, settings, district["value"], district["text"])
+
+        # 3. Load PS and select first one
+        ps_list = await get_police_station_options(fir_page, settings)
+        if not ps_list:
+            raise RuntimeError("No Police Stations loaded")
+        ps = ps_list[0]
+        logger.info(f"Using PS: {ps['text']} (value={ps['value']})")
+        await select_police_station(fir_page, settings, ps["value"], ps["text"])
+
+        # 4. Fill date range (Jan 2024 - same as controlled test)
+        date_from = settings["scraping"]["search_date_from"]
+        date_to   = settings["scraping"]["search_date_to"]
+        await fill_date_range(fir_page, settings, date_from, date_to)
+        await set_view_record(fir_page, settings, 50)
+
+        # 5. Execute search
+        ok = await execute_search(fir_page, settings)
+        if not ok:
+            raise RuntimeError("Search validation failed")
+
+        # 6. Extract records and classify
+        records = await extract_fir_records(fir_page, settings)
+        logger.info(f"Records extracted: {len(records)}")
+
+        counts = classify_records(records, section_filter)
+        logger.info(
+            f"Section classification - MATCH: {counts['MATCH']} | "
+            f"NO_MATCH: {counts['NO_MATCH']} | REVIEW_REQUIRED: {counts['REVIEW_REQUIRED']}"
+        )
+
+        # 7. Find first MATCH record (by download_eligible flag)
+        match_idx = next(
+            (i for i, r in enumerate(records)
+             if r["section_evaluation"]["download_eligible"]),
+            None,
+        )
+        if match_idx is None:
+            logger.warning("No MATCH records found in search results - download test cannot proceed")
+            return
+
+        match_record = records[match_idx]
+        # Ensure district/PS context is on the record for fir_uid building
+        if not match_record.get("district"):
+            match_record["district"] = district["text"]
+        if not match_record.get("police_station"):
+            match_record["police_station"] = ps["text"]
+
+        fir_uid = build_fir_id(match_record)
+        match_record["fir_uid"] = fir_uid
+        fir_num = match_record.get("fir_formatted") or match_record.get("fir_number", "?")
+
+        logger.info(
+            f"First MATCH record: FIR {fir_num} at table data_idx={match_idx} "
+            f"(sections: {match_record.get('sections')})"
+        )
+
+        # 8. Guard: check DB download_status to avoid re-clicking
+        existing_status = db.get_download_status(fir_uid)
+        if existing_status == "COMPLETED":
+            logger.info(
+                f"[INFO] FIR {fir_num}: DB shows COMPLETED - "
+                "skipping download (button NOT clicked again)"
+            )
+            logger.info("DOWNLOAD TEST COMPLETE (already downloaded - no re-click)")
+            return
+        elif existing_status is not None:
+            logger.info(f"[INFO] FIR {fir_num}: Prior DB status={existing_status} - proceeding with fresh download attempt")
+
+        # 9. Mark REQUEST_INITIATED in DB before clicking
+        db.update_download_status(fir_uid, "REQUEST_INITIATED")
+
+        # 10. Download PDF - single click, generous configurable timeout
+        result = await download_fir_pdf(
+            page       = fir_page,
+            context    = browser.context,
+            settings   = settings,
+            fir_record = match_record,
+            data_idx   = match_idx,
+            save_dir   = save_dir,
+        )
+
+        # 11. Persist download result to DB
+        db.update_download_status(
+            fir_uid = fir_uid,
+            status  = result["status"],
+            path    = result.get("file_path"),
+            size    = result.get("file_size"),
+            elapsed = result.get("elapsed_ms"),
+        )
+
+        # 12. Final summary
+        logger.info("=" * 60)
+        logger.info("DOWNLOAD TEST RESULT")
+        logger.info(f"  FIR              : {fir_num}")
+        logger.info(f"  FIR UID          : {fir_uid}")
+        logger.info(f"  Download status  : {result['status']}")
+        logger.info(f"  File path        : {result.get('file_path') or 'N/A'}")
+        logger.info(f"  File size        : {result.get('file_size') or 'N/A'} bytes")
+        logger.info(f"  Elapsed (ms)     : {result.get('elapsed_ms', 0)}")
+        logger.info(f"  Notes            : {result.get('notes', '')}")
+        logger.info(f"  Mechanism        : ASP.NET GridView postback -> playwright_download_event")
+        logger.info(f"  Button clicks    : 1 (single click enforced)")
+        logger.info("=" * 60)
+
+        if result["status"] == "COMPLETED":
+            logger.info("DOWNLOAD TEST: PASSED")
+        else:
+            logger.error(f"DOWNLOAD TEST: FAILED - {result.get('notes')}")
+
+    except Exception as ex:
+        logger.error(f"Download test failed: {ex}", exc_info=True)
+        try:
+            await browser.screenshot("download_test_error")
+        except Exception:
+            pass
+    finally:
+        await browser.close()
+
+
+async def run_full(
+    settings: dict,
+    district_filter: str | None = None,
+    station_filter: str | None = None,
+    date_from: str | None = None,
+    date_to: str | None = None,
+) -> None:
+    logger = logging.getLogger("mh_automation")
+    logger.info("=" * 60)
+    logger.info("MH-Automation  –  FULL MODE")
+    logger.info("=" * 60)
+
+    eff_from = date_from or settings["scraping"]["search_date_from"]
+    eff_to = date_to or settings["scraping"]["search_date_to"]
+    validate_date_range(eff_from, eff_to, settings)
+    logger.info(f"Date range: {eff_from} – {eff_to}")
+    if district_filter:
+        logger.info(f"District filter: {district_filter!r}")
+    if station_filter:
+        logger.info(f"Station filter : {station_filter!r}")
+
+    db             = Database(settings["paths"]["database"])
+    progress       = ProgressTracker(settings["paths"]["progress"])
+    section_filter = SectionFilter("config/section_criteria.json")
+    browser        = BrowserManager(settings)
+
+    try:
+        await browser.launch()
+        await browser.open_homepage()
+        fir_page = await browser.navigate_to_fir_page()
+
+        districts = await get_district_options(fir_page, settings)
+        logger.info(f"Total districts available: {len(districts)}")
+
+        if district_filter:
+            df_upper = district_filter.strip().upper()
+            districts = [
+                d for d in districts
+                if d["text"].strip().upper() == df_upper or df_upper in d["text"].strip().upper()
+            ]
+            logger.info(f"Districts matching {district_filter!r}: {len(districts)}")
+            if not districts:
+                raise RuntimeError(f"No district matched --district {district_filter!r}")
+
+        for district in districts:
+            await reset_form(fir_page, settings)
+            await asyncio.sleep(2)
+            await select_district(fir_page, settings, district["value"], district["text"])
+
+            ps_list = await get_police_station_options(fir_page, settings)
+            if station_filter:
+                sf_upper = station_filter.strip().upper()
+                ps_list = [
+                    p for p in ps_list
+                    if p["text"].strip().upper() == sf_upper or sf_upper in p["text"].strip().upper()
+                ]
+            logger.info(f"{district['text']}: {len(ps_list)} police stations selected")
+
+            for ps in ps_list:
+                result = await run_search(
+                    browser, db, progress, section_filter, settings,
+                    district, ps, eff_from, eff_to
+                )
+                logger.info(
+                    f"[{district['text']} / {ps['text']}] -> {result.get('status')} "
+                    f"new={result.get('new', 0)} match={result.get('match', 0)}"
+                )
+
+        stats = db.get_stats()
+        logger.info(f"Final stats: {stats}")
+
+    except Exception as ex:
+        logger.error(f"Full run failed: {ex}", exc_info=True)
+        try:
+            await browser.screenshot("full_run_error")
+        except Exception:
+            pass
+    finally:
+        await browser.close()
+
+
+async def run_download_matches(
+    settings: dict,
+    limit: int | None = None,
+    fir_filter: str | None = None,
+    district_filter: str | None = None,
+    station_filter: str | None = None,
+) -> dict:
+    """
+    Download PDFs for MATCH records in DB where download_status != 'COMPLETED'.
+    Groups by (district, police_station, search_date_from, search_date_to),
+    re-verifies each FIR's live data_idx, and uses safe retry/backoff.
+    """
+    logger = logging.getLogger("mh_automation")
+    db = Database(settings["paths"]["database"])
+    save_dir = settings.get("download", {}).get("save_dir", "downloads")
+
+    all_matches = db.get_match_records()
+    pending = [
+        r for r in all_matches
+        if (r.get("download_status") or "PENDING") not in ("COMPLETED", "UNAVAILABLE")
+        and (
+            not fir_filter
+            or fir_filter in (r.get("fir_uid") or "", r.get("fir_formatted") or "", r.get("fir_number") or "")
+        )
+        and (
+            not district_filter
+            or district_filter.strip().upper() in (r.get("district") or "").strip().upper()
+        )
+        and (
+            not station_filter
+            or station_filter.strip().upper() in (r.get("police_station") or "").strip().upper()
+        )
+    ]
+    if limit is not None:
+        pending = pending[:limit]
+
+    logger.info("=" * 60)
+    logger.info("MH-Automation  -  DOWNLOAD MATCH PDFs")
+    logger.info(f"Total MATCH in DB: {len(all_matches)} | Pending to download: {len(pending)}")
+    logger.info("=" * 60)
+
+    if not pending:
+        logger.info("No pending MATCH records to download.")
+        return {"attempted": 0, "completed": 0, "failed": 0}
+
+    # Group pending records by search batch
+    groups: dict[tuple[str, str, str, str], list[dict]] = {}
+    for r in pending:
+        key = (
+            r.get("district") or "",
+            r.get("police_station") or "",
+            r.get("search_date_from") or settings["scraping"]["search_date_from"],
+            r.get("search_date_to") or settings["scraping"]["search_date_to"],
+        )
+        groups.setdefault(key, []).append(r)
+
+    browser = BrowserManager(settings)
+    completed_cnt = 0
+    failed_cnt = 0
+
+    try:
+        await browser.launch()
+        await browser.open_homepage()
+        fir_page = await browser.navigate_to_fir_page()
+        if not await verify_fir_page(fir_page, settings):
+            raise RuntimeError("FIR page verification failed")
+
+        districts = await get_district_options(fir_page, settings)
+        dist_map = {d["text"].strip().upper(): d for d in districts}
+
+        for (dist_name, ps_name, date_from, date_to), batch in groups.items():
+            dist_obj = dist_map.get(dist_name.strip().upper())
+            if not dist_obj:
+                logger.error(f"District not found in dropdown: {dist_name}")
+                failed_cnt += len(batch)
+                continue
+
+            async def _load_search_and_map() -> dict[str, int]:
+                await reset_form(fir_page, settings)
+                await asyncio.sleep(1.5)
+                await select_district(fir_page, settings, dist_obj["value"], dist_obj["text"])
+                ps_list = await get_police_station_options(fir_page, settings)
+                ps_obj = next(
+                    (p for p in ps_list if p["text"].strip().upper() == ps_name.strip().upper()),
+                    None,
+                )
+                if not ps_obj:
+                    raise RuntimeError(f"Police Station not found: {ps_name}")
+                await select_police_station(fir_page, settings, ps_obj["value"], ps_obj["text"])
+                await fill_date_range(fir_page, settings, date_from, date_to)
+                await set_view_record(fir_page, settings, 50)
+                if not await execute_search(fir_page, settings):
+                    raise RuntimeError("Search validation failed")
+                live_recs = await extract_fir_records(fir_page, settings)
+                uid_to_idx: dict[str, int] = {}
+                for lr in live_recs:
+                    uid = build_fir_id(lr)
+                    uid_to_idx[uid] = lr["website_row_index"]
+                return uid_to_idx
+
+            uid_map = await _load_search_and_map()
+
+            async def _refresh_for_uid(target_uid: str) -> int | None:
+                nonlocal uid_map
+                uid_map = await _load_search_and_map()
+                return uid_map.get(target_uid)
+
+            for rec in batch:
+                fir_uid = rec["fir_uid"]
+                fir_num = rec.get("fir_formatted") or rec.get("fir_number") or fir_uid
+                if db.get_download_status(fir_uid) == "COMPLETED":
+                    logger.info(f"FIR {fir_num}: Already COMPLETED — skipping")
+                    continue
+
+                live_idx = uid_map.get(fir_uid)
+                if live_idx is None:
+                    logger.error(f"FIR {fir_num} ({fir_uid}) not found in live search results")
+                    db.update_download_status(fir_uid, DOWNLOAD_STATUS_FAILED)
+                    failed_cnt += 1
+                    continue
+
+                db.update_download_status(fir_uid, "REQUEST_INITIATED")
+                res = await download_fir_pdf_with_retry(
+                    page=fir_page,
+                    context=browser.context,
+                    settings=settings,
+                    fir_record=rec,
+                    data_idx=live_idx,
+                    save_dir=save_dir,
+                    refresh_search_fn=_refresh_for_uid,
+                )
+                db.update_download_status(
+                    fir_uid=fir_uid,
+                    status=res["status"],
+                    path=res.get("file_path"),
+                    size=res.get("file_size"),
+                    elapsed=res.get("elapsed_ms"),
+                )
+                if res["status"] == DOWNLOAD_STATUS_COMPLETED:
+                    completed_cnt += 1
+                else:
+                    failed_cnt += 1
+
+    except Exception as ex:
+        logger.error(f"Download batch failed: {ex}", exc_info=True)
+        try:
+            await browser.screenshot("download_batch_error")
+        except Exception:
+            pass
+    finally:
+        await browser.close()
+
+    logger.info(f"Download stage complete: completed={completed_cnt} | failed={failed_cnt}")
+    return {"attempted": len(pending), "completed": completed_cnt, "failed": failed_cnt}
+
+
+async def run_pipeline(
+    settings: dict,
+    revalidate: bool = False,
+    limit: int | None = None,
+    district_filter: str | None = None,
+    station_filter: str | None = None,
+    date_from: str | None = None,
+    date_to: str | None = None,
+) -> None:
+    """
+    Full end-to-end pipeline:
+      1. Website extraction & BNS classification (run_full)
+      2. Download eligible MATCH PDFs
+      3. Validate downloaded PDFs against target BNS sections
+      4. Extract data from VALID PDFs using copied MP extractor
+      5. Generate Excel report
+    """
+    logger = logging.getLogger("mh_automation")
+    logger.info("=" * 60)
+    logger.info("MH-Automation  -  FULL PIPELINE MODE")
+    logger.info("=" * 60)
+
+    await run_full(
+        settings,
+        district_filter=district_filter,
+        station_filter=station_filter,
+        date_from=date_from,
+        date_to=date_to,
+    )
+    await run_download_matches(
+        settings,
+        limit=limit,
+        district_filter=district_filter,
+        station_filter=station_filter,
+    )
+    db = Database(settings["paths"]["database"])
+    run_pdf_validation(db, settings, revalidate=revalidate)
+    run_mp_extraction(db, settings)
+
+
+def build_arg_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="MH-Automation: Maharashtra Police FIR Discovery, BNS Validation & PDF Extraction"
+    )
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--test", action="store_true", help="Run controlled single-district discovery & BNS filter test")
+    mode.add_argument("--download-test", action="store_true", help="Run controlled single-FIR PDF download test")
+    mode.add_argument("--download", action="store_true", help="Download pending MATCH PDFs from database")
+    mode.add_argument("--validate-pdfs", action="store_true", help="Validate downloaded MATCH PDFs against target BNS sections")
+    mode.add_argument("--extract", action="store_true", help="Extract VALID PDFs to Excel using copied MP extractor")
+    mode.add_argument("--pipeline", action="store_true", help="Run full end-to-end pipeline (discover -> download -> validate -> extract)")
+
+    parser.add_argument("--district", type=str, default=None, help='Filter to a single Unit/District (e.g. "AHILYANAGAR")')
+    parser.add_argument("--station", type=str, default=None, help='Optional single Police Station filter (e.g. "AHILYANAGAR CAMP POLICE STATION")')
+    parser.add_argument("--date-from", type=str, default=None, help='Start date in DD/MM/YYYY format (must be >= 01/01/2017)')
+    parser.add_argument("--date-to", type=str, default=None, help='End date in DD/MM/YYYY format (range must satisfy MH portal limit)')
+    parser.add_argument("--limit", type=int, default=None, help="Limit number of MATCH PDFs to download")
+    parser.add_argument("--fir", type=str, default=None, help="Filter download to a specific FIR number or UID")
+    parser.add_argument("--revalidate", action="store_true", help="Force revalidation of already-validated PDFs")
+    return parser
+
+
+if __name__ == "__main__":
+    parser = build_arg_parser()
+    args = parser.parse_args()
+
+    settings = load_settings("config/settings.json")
+
+    # Validate date range upfront before launching browser if dates are specified
+    if args.date_from or args.date_to:
+        eff_from = args.date_from or settings["scraping"]["search_date_from"]
+        eff_to = args.date_to or settings["scraping"]["search_date_to"]
+        try:
+            validate_date_range(eff_from, eff_to, settings)
+        except ValueError as exc:
+            parser.error(str(exc))
+
+    setup_logging(settings["paths"]["logs_dir"])
+    logger = logging.getLogger("mh_automation")
+    logger.info("Starting MH Automation")
+
+    if args.download_test:
+        logger.info("Mode: DOWNLOAD TEST (single MATCH FIR, one PDF)")
+        asyncio.run(run_download_test(settings))
+    elif args.download:
+        logger.info("Mode: DOWNLOAD MATCH PDFs")
+        asyncio.run(
+            run_download_matches(
+                settings,
+                limit=args.limit,
+                fir_filter=args.fir,
+                district_filter=args.district,
+                station_filter=args.station,
+            )
+        )
+    elif args.test:
+        logger.info("Mode: CONTROLLED TEST (Section 15)")
+        asyncio.run(run_test(settings))
+    elif args.validate_pdfs:
+        logger.info("Mode: BNS PDF VALIDATION")
+        db = Database(settings["paths"]["database"])
+        run_pdf_validation(db, settings, revalidate=args.revalidate)
+    elif args.extract:
+        logger.info("Mode: MP PDF EXTRACTOR & EXCEL")
+        db = Database(settings["paths"]["database"])
+        run_mp_extraction(db, settings)
+    elif args.pipeline:
+        logger.info("Mode: FULL PIPELINE")
+        asyncio.run(
+            run_pipeline(
+                settings,
+                revalidate=args.revalidate,
+                limit=args.limit,
+                district_filter=args.district,
+                station_filter=args.station,
+                date_from=args.date_from,
+                date_to=args.date_to,
+            )
+        )
+    else:
+        logger.info("Mode: FULL AUTOMATION (Discovery & Website Classification)")
+        asyncio.run(
+            run_full(
+                settings,
+                district_filter=args.district,
+                station_filter=args.station,
+                date_from=args.date_from,
+                date_to=args.date_to,
+            )
+        )

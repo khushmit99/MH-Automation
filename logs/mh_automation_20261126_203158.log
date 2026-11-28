@@ -1,0 +1,66 @@
+[INFO] 2026-11-26 20:31:58,822 Starting MH Automation
+[INFO] 2026-11-26 20:31:58,822 Mode: CONTROLLED TEST (Section 15)
+[INFO] 2026-11-26 20:31:58,824 ============================================================
+[INFO] 2026-11-26 20:31:58,824 MH-Automation  –  CONTROLLED TEST MODE
+[INFO] 2026-11-26 20:31:58,824 ============================================================
+[INFO] 2026-11-26 20:31:58,935 Database ready: data/mh_firs.db
+[INFO] 2026-11-26 20:31:58,936 No existing progress file. Starting fresh.
+[INFO] 2026-11-26 20:31:58,938 Starting Playwright Chromium browser
+[INFO] 2026-11-26 20:32:02,139 Browser launched successfully
+[INFO] 2026-11-26 20:32:02,139 Opening Maharashtra Police homepage: https://citizen.mahapolice.gov.in/Citizen/MH/index.aspx
+[INFO] 2026-11-26 20:32:13,997 Homepage loaded: 'Government of Maharashtra'
+[INFO] 2026-11-26 20:32:13,997 Locating Published FIR tile on homepage
+[INFO] 2026-11-26 20:32:14,090 Clicking Published FIR tile (opens in new tab)
+[INFO] 2026-11-26 20:32:19,236 Published FIR page opened: https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx
+[INFO] 2026-11-26 20:32:19,237 Published FIR search page verified ✓
+[INFO] 2026-11-26 20:32:19,291 FIR page verified: URL and District dropdown present ✓
+[INFO] 2026-11-26 20:32:19,292 Loading district (Unit) options
+[INFO] 2026-11-26 20:32:19,793 Districts available: 50
+[INFO] 2026-11-26 20:32:19,794 Districts loaded: 50
+[INFO] 2026-11-26 20:32:19,794 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-26 20:32:28,835 District selected: AHILYANAGAR
+[INFO] 2026-11-26 20:32:28,836 Loading Police Station options
+[INFO] 2026-11-26 20:32:29,168 Police Stations available: 33
+[INFO] 2026-11-26 20:32:29,168 Police Stations loaded: 33
+[INFO] 2026-11-26 20:32:29,168 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-26 20:32:30,189 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-26 20:32:30,228 Setting Date From: 01/01/2024
+[INFO] 2026-11-26 20:32:30,589 Setting Date To: 31/01/2024
+[INFO] 2026-11-26 20:32:30,919 Date From confirmed: '01/01/2024'
+[INFO] 2026-11-26 20:32:30,919 Date To   confirmed: '31/01/2024'
+[INFO] 2026-11-26 20:32:30,919 Setting View Record to: 50
+[INFO] 2026-11-26 20:32:31,945 Executing FIR search
+[INFO] 2026-11-26 20:32:43,328 Search executed successfully
+[INFO] 2026-11-26 20:32:43,332 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-26 20:32:43,352 Total tbody rows (including header row): 53
+[INFO] 2026-11-26 20:32:50,182 Records extracted from page: 50
+[INFO] 2026-11-26 20:32:50,182 Records extracted: 50
+[INFO] 2026-11-26 20:32:50,191 Section classification – MATCH: 6 | NO_MATCH: 44 | REVIEW_REQUIRED: 0
+[INFO] 2026-11-26 20:32:50,191   FIR 0086/2024: status=NO_MATCH eligible=False matched=[] | raw='भारतीय दंड संहिता १८६० - ३२३,३४१,४५२,५०४,५०६ ;'
+[INFO] 2026-11-26 20:32:50,191   FIR 0085/2024: status=NO_MATCH eligible=False matched=[] | raw='भारतीय दंड संहिता १८६० - ४०६,४२० ;'
+[INFO] 2026-11-26 20:32:50,191   FIR 0084/2024: status=NO_MATCH eligible=False matched=[] | raw='भारतीय दंड संहिता १८६० - २८३ ;'
+[INFO] 2026-11-26 20:32:50,191   FIR 0083/2024: status=NO_MATCH eligible=False matched=[] | raw='भारतीय दंड संहिता १८६० - २८३ ;'
+[INFO] 2026-11-26 20:32:50,192   FIR 0082/2024: status=NO_MATCH eligible=False matched=[] | raw='भारतीय दंड संहिता १८६० - ३२३,३४,498-A,५०४,५०६ ;'
+[INFO] 2026-11-26 20:32:50,197 Probing download for data row 16 (#ContentPlaceHolder1_gdvDeadBody_btnDownload_16)
+[INFO] 2026-11-26 20:33:02,795 Download event captured: https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx filename=0069 Publish FIR.pdf
+[INFO] 2026-11-26 20:33:02,808 Download mechanism probe (row 16): {'type': 'file_download', 'url': 'https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx', 'mechanism': 'playwright_download_event', 'notes': 'filename=0069 Publish FIR.pdf'}
+[INFO] 2026-11-26 20:33:04,080 Saved to DB – New: 50, Duplicates: 0
+[INFO] 2026-11-26 20:33:04,126 Progress: completed AHILYANAGAR/AHILYANAGAR CAMP POLICE STATION 01/01/2024–31/01/2024  new=50
+[INFO] 2026-11-26 20:33:04,143 DB stats: {'total_firs': 50, 'match_eligible': 6, 'no_match': 44, 'review_required': 0, 'searches_done': 1, 'searches_failed': 0, 'districts_done': 1}
+[INFO] 2026-11-26 20:33:04,143 --- Testing duplicate protection ---
+[INFO] 2026-11-26 20:33:04,291 Re-insert: New=0 (expected 0), Duplicates=50 (expected 50)
+[INFO] 2026-11-26 20:33:04,291 Duplicate protection: PASSED
+[INFO] 2026-11-26 20:33:04,300 Existing progress loaded: data/scraper_progress.json (1 completed searches)
+[INFO] 2026-11-26 20:33:04,300 Progress resume after reload: completed=True (expected True)
+[INFO] 2026-11-26 20:33:04,300 Progress/resume: PASSED
+[INFO] 2026-11-26 20:33:04,301 ============================================================
+[INFO] 2026-11-26 20:33:04,301 CONTROLLED TEST COMPLETE
+[INFO] 2026-11-26 20:33:04,301   FIRs discovered : 50
+[INFO] 2026-11-26 20:33:04,301   MATCH (eligible): 6
+[INFO] 2026-11-26 20:33:04,301   NO_MATCH        : 44
+[INFO] 2026-11-26 20:33:04,301   REVIEW_REQUIRED : 0
+[INFO] 2026-11-26 20:33:04,301   New records     : 50
+[INFO] 2026-11-26 20:33:04,301   Duplicates      : 0
+[INFO] 2026-11-26 20:33:04,301 ============================================================
+[INFO] 2026-11-26 20:33:04,301 Shutting down browser
+[INFO] 2026-11-26 20:33:04,558 Browser closed

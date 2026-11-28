@@ -1,0 +1,21 @@
+[INFO] 2026-11-27 23:58:29,584 Starting MH Automation
+[INFO] 2026-11-27 23:58:29,591 Mode: BNS PDF VALIDATION
+[INFO] 2026-11-27 23:58:29,599 Database ready: data/mh_firs.db
+[INFO] 2026-11-27 23:58:29,615 ============================================================
+[INFO] 2026-11-27 23:58:29,615 MH-Automation  -  BNS PDF VALIDATION
+[INFO] 2026-11-27 23:58:29,615 Eligible downloaded MATCH records to check: 2
+[INFO] 2026-11-27 23:58:29,615 ============================================================
+[WARNING] 2026-11-27 23:58:30,143 [INVALID] FIR 0069/2024: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[INFO] 2026-11-27 23:58:30,232 [VALID] FIR 0658/2024: Contains target BNS sections: 125(a), 281 | Act=MIXED (BNS, OTHER)
+[INFO] 2026-11-27 23:58:30,843 ============================================================
+[INFO] 2026-11-27 23:58:30,844 BNS PDF VALIDATION SUMMARY
+[INFO] 2026-11-27 23:58:30,844   PDFs checked    : 2
+[INFO] 2026-11-27 23:58:30,846   VALID           : 1
+[INFO] 2026-11-27 23:58:30,846   INVALID         : 1
+[INFO] 2026-11-27 23:58:30,847   REVIEW_REQUIRED : 0
+[INFO] 2026-11-27 23:58:30,849   FAILED          : 0
+[INFO] 2026-11-27 23:58:30,857   Target sections : {'125(a)': 1, '281': 1}
+[INFO] 2026-11-27 23:58:30,858   Non-VALID details:
+[INFO] 2026-11-27 23:58:30,859     - 0069/2024 [INVALID]: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[INFO] 2026-11-27 23:58:30,859   Summary CSV     : output/validation_summary.csv
+[INFO] 2026-11-27 23:58:30,859 ============================================================

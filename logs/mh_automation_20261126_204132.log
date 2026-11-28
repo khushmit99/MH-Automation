@@ -1,0 +1,79 @@
+[INFO] 2026-11-26 20:41:32,464 Starting MH Automation
+[INFO] 2026-11-26 20:41:32,465 Mode: CONTROLLED TEST (Section 15)
+[INFO] 2026-11-26 20:41:32,467 ============================================================
+[INFO] 2026-11-26 20:41:32,467 MH-Automation  –  CONTROLLED TEST MODE
+[INFO] 2026-11-26 20:41:32,467 ============================================================
+[INFO] 2026-11-26 20:41:32,473 Database ready: data/mh_firs.db
+[INFO] 2026-11-26 20:41:32,475 Existing progress loaded: data/scraper_progress.json (1 completed searches)
+[INFO] 2026-11-26 20:41:32,478 Starting Playwright Chromium browser
+[INFO] 2026-11-26 20:41:33,946 Browser launched successfully
+[INFO] 2026-11-26 20:41:33,946 Opening Maharashtra Police homepage: https://citizen.mahapolice.gov.in/Citizen/MH/index.aspx
+[INFO] 2026-11-26 20:41:45,805 Homepage loaded: 'Government of Maharashtra'
+[INFO] 2026-11-26 20:41:45,805 Locating Published FIR tile on homepage
+[INFO] 2026-11-26 20:41:45,860 Clicking Published FIR tile (opens in new tab)
+[INFO] 2026-11-26 20:41:50,810 Published FIR page opened: https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx
+[INFO] 2026-11-26 20:41:50,811 Published FIR search page verified ✓
+[INFO] 2026-11-26 20:41:50,874 FIR page verified: URL and District dropdown present ✓
+[INFO] 2026-11-26 20:41:50,875 Loading district (Unit) options
+[INFO] 2026-11-26 20:41:51,338 Districts available: 50
+[INFO] 2026-11-26 20:41:51,338 Districts loaded: 50
+[INFO] 2026-11-26 20:41:51,338 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-26 20:42:00,387 District selected: AHILYANAGAR
+[INFO] 2026-11-26 20:42:00,388 Loading Police Station options
+[INFO] 2026-11-26 20:42:00,749 Police Stations available: 33
+[INFO] 2026-11-26 20:42:00,750 Police Stations loaded: 33
+[INFO] 2026-11-26 20:42:00,750 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-26 20:42:01,765 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-26 20:42:01,790 Setting Date From: 01/01/2024
+[INFO] 2026-11-26 20:42:02,135 Setting Date To: 31/01/2024
+[INFO] 2026-11-26 20:42:02,456 Date From confirmed: '01/01/2024'
+[INFO] 2026-11-26 20:42:02,456 Date To   confirmed: '31/01/2024'
+[INFO] 2026-11-26 20:42:02,457 Setting View Record to: 50
+[INFO] 2026-11-26 20:42:03,481 Executing FIR search
+[INFO] 2026-11-26 20:42:15,171 Search executed successfully
+[INFO] 2026-11-26 20:42:15,181 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-26 20:42:15,196 Total tbody rows (including header row): 53
+[INFO] 2026-11-26 20:42:22,052 Records extracted from page: 50
+[INFO] 2026-11-26 20:42:22,052 Records extracted: 50
+[INFO] 2026-11-26 20:42:22,061 Section classification – MATCH: 6 | NO_MATCH: 44 | REVIEW_REQUIRED: 0
+[INFO] 2026-11-26 20:42:22,061   FIR 0086/2024: status=NO_MATCH eligible=False matched=[] | raw='भारतीय दंड संहिता १८६० - ३२३,३४१,४५२,५०४,५०६ ;'
+[INFO] 2026-11-26 20:42:22,061   FIR 0085/2024: status=NO_MATCH eligible=False matched=[] | raw='भारतीय दंड संहिता १८६० - ४०६,४२० ;'
+[INFO] 2026-11-26 20:42:22,062   FIR 0084/2024: status=NO_MATCH eligible=False matched=[] | raw='भारतीय दंड संहिता १८६० - २८३ ;'
+[INFO] 2026-11-26 20:42:22,062   FIR 0083/2024: status=NO_MATCH eligible=False matched=[] | raw='भारतीय दंड संहिता १८६० - २८३ ;'
+[INFO] 2026-11-26 20:42:22,062   FIR 0082/2024: status=NO_MATCH eligible=False matched=[] | raw='भारतीय दंड संहिता १८६० - ३२३,३४,498-A,५०४,५०६ ;'
+[INFO] 2026-11-26 20:42:22,071 Probing download for data row 16 (#ContentPlaceHolder1_gdvDeadBody_btnDownload_16)
+[ERROR] 2026-11-26 20:43:52,156 Download identification failed: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#ContentPlaceHolder1_gdvDeadBody_btnDownload_16")
+    - waiting for" https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx" navigation to finish...
+    - locator resolved to <input type="submit" value="Download" id="ContentPlaceHolder1_gdvDeadBody_btnDownload_16" name="ctl00$ContentPlaceHolder1$gdvDeadBody$ctl18$btnDownload"/>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+    - click action done
+    - waiting for scheduled navigations to finish
+
+[INFO] 2026-11-26 20:43:52,158 Download mechanism probe (row 16): {'type': 'unknown', 'url': None, 'mechanism': None, 'notes': 'All probe attempts failed: Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator("#ContentPlaceHolder1_gdvDeadBody_btnDownload_16")\n    - waiting for" https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx" navigation to finish...\n    - locator resolved to <input type="submit" value="Download" id="ContentPlaceHolder1_gdvDeadBody_btnDownload_16" name="ctl00$ContentPlaceHolder1$gdvDeadBody$ctl18$btnDownload"/>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - performing click action\n    - click action done\n    - waiting for scheduled navigations to finish\n'}
+[INFO] 2026-11-26 20:43:52,362 Saved to DB – New: 0, Duplicates: 50
+[INFO] 2026-11-26 20:43:52,401 Progress: completed AHILYANAGAR/AHILYANAGAR CAMP POLICE STATION 01/01/2024–31/01/2024  new=0
+[INFO] 2026-11-26 20:43:52,414 DB stats: {'total_firs': 50, 'match_eligible': 6, 'no_match': 44, 'review_required': 0, 'searches_done': 2, 'searches_failed': 0, 'districts_done': 1}
+[INFO] 2026-11-26 20:43:52,415 --- Testing duplicate protection ---
+[INFO] 2026-11-26 20:43:52,593 Re-insert: New=0 (expected 0), Duplicates=50 (expected 50)
+[INFO] 2026-11-26 20:43:52,593 Duplicate protection: PASSED
+[INFO] 2026-11-26 20:43:52,605 Existing progress loaded: data/scraper_progress.json (1 completed searches)
+[INFO] 2026-11-26 20:43:52,605 Progress resume after reload: completed=True (expected True)
+[INFO] 2026-11-26 20:43:52,605 Progress/resume: PASSED
+[INFO] 2026-11-26 20:43:52,606 ============================================================
+[INFO] 2026-11-26 20:43:52,608 CONTROLLED TEST COMPLETE
+[INFO] 2026-11-26 20:43:52,608   FIRs discovered : 50
+[INFO] 2026-11-26 20:43:52,609   MATCH (eligible): 6
+[INFO] 2026-11-26 20:43:52,609   NO_MATCH        : 44
+[INFO] 2026-11-26 20:43:52,609   REVIEW_REQUIRED : 0
+[INFO] 2026-11-26 20:43:52,610   New records     : 0
+[INFO] 2026-11-26 20:43:52,616   Duplicates      : 50
+[INFO] 2026-11-26 20:43:52,622 ============================================================
+[INFO] 2026-11-26 20:43:52,622 Shutting down browser
+[INFO] 2026-11-26 20:43:52,861 Browser closed

@@ -1,0 +1,66 @@
+[INFO] 2026-11-27 20:21:55,025 Starting MH Automation
+[INFO] 2026-11-27 20:21:55,025 Mode: DOWNLOAD TEST (single MATCH FIR, one PDF)
+[INFO] 2026-11-27 20:21:55,027 ============================================================
+[INFO] 2026-11-27 20:21:55,027 MH-Automation  -  DOWNLOAD TEST MODE
+[INFO] 2026-11-27 20:21:55,027 ============================================================
+[INFO] 2026-11-27 20:21:55,041 Database ready: data/mh_firs.db
+[INFO] 2026-11-27 20:21:55,050 Starting Playwright Chromium browser
+[INFO] 2026-11-27 20:21:58,186 Browser launched successfully
+[INFO] 2026-11-27 20:21:58,188 Opening Maharashtra Police homepage: https://citizen.mahapolice.gov.in/Citizen/MH/index.aspx
+[INFO] 2026-11-27 20:22:03,239 Homepage loaded: 'Government of Maharashtra'
+[INFO] 2026-11-27 20:22:03,239 Locating Published FIR tile on homepage
+[INFO] 2026-11-27 20:22:03,311 Clicking Published FIR tile (opens in new tab)
+[INFO] 2026-11-27 20:22:08,294 Published FIR page opened: https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx
+[INFO] 2026-11-27 20:22:08,294 Published FIR search page verified ✓
+[INFO] 2026-11-27 20:22:08,337 FIR page verified: URL and District dropdown present ✓
+[INFO] 2026-11-27 20:22:08,338 Loading district (Unit) options
+[INFO] 2026-11-27 20:22:08,961 Districts available: 50
+[INFO] 2026-11-27 20:22:08,962 Using district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-27 20:22:08,962 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-27 20:22:18,016 District selected: AHILYANAGAR
+[INFO] 2026-11-27 20:22:18,017 Loading Police Station options
+[INFO] 2026-11-27 20:22:18,437 Police Stations available: 33
+[INFO] 2026-11-27 20:22:18,437 Using PS: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-27 20:22:18,437 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-27 20:22:19,460 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-27 20:22:19,485 Setting Date From: 01/01/2024
+[INFO] 2026-11-27 20:22:19,835 Setting Date To: 31/01/2024
+[INFO] 2026-11-27 20:22:20,214 Date From confirmed: '01/01/2024'
+[INFO] 2026-11-27 20:22:20,214 Date To   confirmed: '31/01/2024'
+[INFO] 2026-11-27 20:22:20,214 Setting View Record to: 50
+[INFO] 2026-11-27 20:22:21,235 Executing FIR search
+[INFO] 2026-11-27 20:22:32,524 Search executed successfully
+[INFO] 2026-11-27 20:22:32,534 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-27 20:22:32,547 Total tbody rows (including header row): 53
+[INFO] 2026-11-27 20:22:40,094 Records extracted from page: 50
+[INFO] 2026-11-27 20:22:40,094 Records extracted: 50
+[INFO] 2026-11-27 20:22:40,104 Section classification - MATCH: 6 | NO_MATCH: 44 | REVIEW_REQUIRED: 0
+[INFO] 2026-11-27 20:22:40,105 First MATCH record: FIR 0069/2024 at table data_idx=16 (sections: भारतीय दंड संहिता १८६० - ३२३,३२४,३४,५०४,५०६ ;)
+[INFO] 2026-11-27 20:22:40,109 [INFO] FIR 0069/2024: Prior DB status=PENDING - proceeding with fresh download attempt
+[INFO] 2026-11-27 20:22:40,143 [INFO] FIR 69: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_16)
+[INFO] 2026-11-27 20:22:40,143 [INFO] FIR 69: Waiting for server response (timeout 180s)
+[ERROR] 2026-11-27 20:25:40,163 [ERROR] FIR 69: Download failed to start after 180020ms: Timeout 180000ms exceeded while waiting for event "download"
+=========================== logs ===========================
+waiting for event "download"
+============================================================
+[INFO] 2026-11-27 20:25:40,192 ============================================================
+[INFO] 2026-11-27 20:25:40,193 DOWNLOAD TEST RESULT
+[INFO] 2026-11-27 20:25:40,193   FIR              : 0069/2024
+[INFO] 2026-11-27 20:25:40,193   FIR UID          : AHILYANAGAR|AHILYANAGAR_CAMP_POLICE_STATION|2024|69
+[INFO] 2026-11-27 20:25:40,193   Download status  : FAILED
+[INFO] 2026-11-27 20:25:40,195   File path        : N/A
+[INFO] 2026-11-27 20:25:40,195   File size        : N/A bytes
+[INFO] 2026-11-27 20:25:40,196   Elapsed (ms)     : 180020
+[INFO] 2026-11-27 20:25:40,196   Notes            : Download failed to start after 180020ms: Timeout 180000ms exceeded while waiting for event "download"
+=========================== logs ===========================
+waiting for event "download"
+============================================================
+[INFO] 2026-11-27 20:25:40,197   Mechanism        : ASP.NET GridView postback -> playwright_download_event
+[INFO] 2026-11-27 20:25:40,197   Button clicks    : 1 (single click enforced)
+[INFO] 2026-11-27 20:25:40,198 ============================================================
+[ERROR] 2026-11-27 20:25:40,198 DOWNLOAD TEST: FAILED - Download failed to start after 180020ms: Timeout 180000ms exceeded while waiting for event "download"
+=========================== logs ===========================
+waiting for event "download"
+============================================================
+[INFO] 2026-11-27 20:25:40,198 Shutting down browser
+[INFO] 2026-11-27 20:25:40,914 Browser closed

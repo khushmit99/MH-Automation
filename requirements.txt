@@ -1,0 +1,18 @@
+# MH-Automation Requirements
+playwright>=1.50.0
+
+# PDF extraction & BNS validation
+pdfplumber>=0.10.3
+PyMuPDF>=1.23.8
+
+# Data / Excel
+pandas>=2.1.4
+openpyxl>=3.1.2
+
+# Date utilities
+python-dateutil>=2.8.2
+
+# OCR (optional — gracefully disabled if Tesseract binary is not installed)
+pytesseract>=0.3.10
+pdf2image>=1.17.0
+Pillow>=10.0.0

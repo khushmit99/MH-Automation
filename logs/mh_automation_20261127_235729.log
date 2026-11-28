@@ -1,0 +1,19 @@
+[INFO] 2026-11-27 23:57:29,451 Starting MH Automation
+[INFO] 2026-11-27 23:57:29,451 Mode: BNS PDF VALIDATION
+[INFO] 2026-11-27 23:57:29,461 Database ready: data/mh_firs.db
+[INFO] 2026-11-27 23:57:29,571 ============================================================
+[INFO] 2026-11-27 23:57:29,571 MH-Automation  -  BNS PDF VALIDATION
+[INFO] 2026-11-27 23:57:29,571 Eligible downloaded MATCH records to check: 1
+[INFO] 2026-11-27 23:57:29,572 ============================================================
+[WARNING] 2026-11-27 23:57:31,213 [REVIEW_REQUIRED] FIR 0658/2024: Act missing, unclear, or ambiguous (UNKNOWN); cannot confirm BNS vs IPC
+[INFO] 2026-11-27 23:57:31,772 ============================================================
+[INFO] 2026-11-27 23:57:31,773 BNS PDF VALIDATION SUMMARY
+[INFO] 2026-11-27 23:57:31,773   PDFs checked    : 1
+[INFO] 2026-11-27 23:57:31,773   VALID           : 0
+[INFO] 2026-11-27 23:57:31,774   INVALID         : 0
+[INFO] 2026-11-27 23:57:31,774   REVIEW_REQUIRED : 1
+[INFO] 2026-11-27 23:57:31,774   FAILED          : 0
+[INFO] 2026-11-27 23:57:31,774   Non-VALID details:
+[INFO] 2026-11-27 23:57:31,774     - 0658/2024 [REVIEW_REQUIRED]: Act missing, unclear, or ambiguous (UNKNOWN); cannot confirm BNS vs IPC
+[INFO] 2026-11-27 23:57:31,774   Summary CSV     : output/validation_summary.csv
+[INFO] 2026-11-27 23:57:31,775 ============================================================

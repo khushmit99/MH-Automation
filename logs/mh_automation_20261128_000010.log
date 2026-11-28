@@ -1,0 +1,16 @@
+[INFO] 2026-11-28 00:00:10,742 Starting MH Automation
+[INFO] 2026-11-28 00:00:10,743 Mode: BNS PDF VALIDATION
+[INFO] 2026-11-28 00:00:10,751 Database ready: data/mh_firs.db
+[INFO] 2026-11-28 00:00:10,764 ============================================================
+[INFO] 2026-11-28 00:00:10,765 MH-Automation  -  BNS PDF VALIDATION
+[INFO] 2026-11-28 00:00:10,766 Eligible downloaded MATCH records to check: 0
+[INFO] 2026-11-28 00:00:10,767 ============================================================
+[INFO] 2026-11-28 00:00:11,039 ============================================================
+[INFO] 2026-11-28 00:00:11,043 BNS PDF VALIDATION SUMMARY
+[INFO] 2026-11-28 00:00:11,044   PDFs checked    : 0
+[INFO] 2026-11-28 00:00:11,044   VALID           : 0
+[INFO] 2026-11-28 00:00:11,044   INVALID         : 0
+[INFO] 2026-11-28 00:00:11,045   REVIEW_REQUIRED : 0
+[INFO] 2026-11-28 00:00:11,045   FAILED          : 0
+[INFO] 2026-11-28 00:00:11,045   Summary CSV     : output/validation_summary.csv
+[INFO] 2026-11-28 00:00:11,045 ============================================================
