@@ -78,6 +78,7 @@ _MIGRATION_COLUMNS = [
     # Website evidence columns
     ("identified_act",          "TEXT"),
     ("website_row_index",       "INTEGER"),
+    ("page_number",             "INTEGER DEFAULT 1"),
     # BNS PDF validation columns
     ("validation_status",       "TEXT"),
     ("validation_mode",         "TEXT"),
@@ -147,6 +148,7 @@ class Database:
         match_reason = sec_info.get("match_reason", "")
         identified_act = sec_info.get("identified_act", "UNKNOWN")
         website_row_index = record.get("website_row_index")
+        page_number = record.get("page_number", 1)
 
         dl_value = (
             dl_info.get("url")
@@ -161,10 +163,10 @@ class Database:
                         fir_uid, state, district, police_station, year,
                         fir_number, fir_formatted, registration_date, sections,
                         normalized_sections, matching_sections, match_status,
-                        download_eligible, match_reason, identified_act, website_row_index,
+                        download_eligible, match_reason, identified_act, website_row_index, page_number,
                         download_type, download_value, download_mechanism, download_notes,
                         discovered_at, search_date_from, search_date_to
-                    ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                    ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                 """, (
                     fir_uid,
                     record.get("state"),
@@ -182,6 +184,7 @@ class Database:
                     match_reason,
                     identified_act,
                     website_row_index,
+                    page_number,
                     dl_info.get("type"),
                     dl_value,
                     dl_info.get("mechanism"),
@@ -495,4 +498,50 @@ class Database:
                 "pdf_review":        val_review,
                 "pdf_failed":        val_failed,
                 "extracted_done":    ext_done,
+            }
+
+    def get_status_dashboard(self) -> dict:
+        """Return full pipeline status breakdown for --status command."""
+        with self._conn() as conn:
+            searches_completed = conn.execute("SELECT COUNT(*) FROM search_log WHERE status='completed'").fetchone()[0]
+            searches_failed    = conn.execute("SELECT COUNT(*) FROM search_log WHERE status='failed'").fetchone()[0]
+            total_firs         = conn.execute("SELECT COUNT(*) FROM fir_records").fetchone()[0]
+            match_cnt          = conn.execute("SELECT COUNT(*) FROM fir_records WHERE match_status='MATCH'").fetchone()[0]
+            nomatch_cnt        = conn.execute("SELECT COUNT(*) FROM fir_records WHERE match_status='NO_MATCH'").fetchone()[0]
+            review_cnt         = conn.execute("SELECT COUNT(*) FROM fir_records WHERE match_status='REVIEW_REQUIRED'").fetchone()[0]
+
+            dl_completed   = conn.execute("SELECT COUNT(*) FROM fir_records WHERE match_status='MATCH' AND download_status='COMPLETED'").fetchone()[0]
+            dl_unavailable = conn.execute("SELECT COUNT(*) FROM fir_records WHERE match_status='MATCH' AND download_status='UNAVAILABLE'").fetchone()[0]
+            dl_failed      = conn.execute("SELECT COUNT(*) FROM fir_records WHERE match_status='MATCH' AND download_status='FAILED'").fetchone()[0]
+            dl_pending     = conn.execute("SELECT COUNT(*) FROM fir_records WHERE match_status='MATCH' AND (download_status IS NULL OR download_status IN ('PENDING', 'REQUEST_INITIATED'))").fetchone()[0]
+
+            val_valid   = conn.execute("SELECT COUNT(*) FROM fir_records WHERE validation_status='VALID'").fetchone()[0]
+            val_invalid = conn.execute("SELECT COUNT(*) FROM fir_records WHERE validation_status='INVALID'").fetchone()[0]
+            val_review  = conn.execute("SELECT COUNT(*) FROM fir_records WHERE validation_status='REVIEW_REQUIRED'").fetchone()[0]
+            val_failed  = conn.execute("SELECT COUNT(*) FROM fir_records WHERE validation_status='FAILED'").fetchone()[0]
+            val_pending = conn.execute("SELECT COUNT(*) FROM fir_records WHERE match_status='MATCH' AND download_status='COMPLETED' AND validation_status IS NULL").fetchone()[0]
+
+            ext_completed = conn.execute("SELECT COUNT(*) FROM fir_records WHERE extraction_status='COMPLETED'").fetchone()[0]
+            ext_failed    = conn.execute("SELECT COUNT(*) FROM fir_records WHERE extraction_status='FAILED'").fetchone()[0]
+            ext_pending   = conn.execute("SELECT COUNT(*) FROM fir_records WHERE match_status='MATCH' AND download_status='COMPLETED' AND validation_status='VALID' AND (extraction_status IS NULL OR extraction_status='PENDING')").fetchone()[0]
+
+            return {
+                "searches_completed": searches_completed,
+                "searches_failed":    searches_failed,
+                "total_firs":         total_firs,
+                "match":              match_cnt,
+                "no_match":           nomatch_cnt,
+                "review_required":    review_cnt,
+                "dl_completed":       dl_completed,
+                "dl_pending":         dl_pending,
+                "dl_unavailable":     dl_unavailable,
+                "dl_failed":          dl_failed,
+                "val_valid":          val_valid,
+                "val_invalid":        val_invalid,
+                "val_review":         val_review,
+                "val_failed":         val_failed,
+                "val_pending":        val_pending,
+                "ext_completed":      ext_completed,
+                "ext_pending":        ext_pending,
+                "ext_failed":         ext_failed,
             }

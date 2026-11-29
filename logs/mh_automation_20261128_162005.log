@@ -1,0 +1,52 @@
+[INFO] 2026-11-28 16:20:05,818 Starting MH Automation
+[INFO] 2026-11-28 16:20:05,818 Mode: DOWNLOAD MATCH PDFs
+[INFO] 2026-11-28 16:20:05,836 Database ready: data/mh_firs.db
+[INFO] 2026-11-28 16:20:05,853 ============================================================
+[INFO] 2026-11-28 16:20:05,853 MH-Automation  -  DOWNLOAD MATCH PDFs (PAGE-AWARE)
+[INFO] 2026-11-28 16:20:05,853 Total MATCH in DB: 409 | Pending to download: 2
+[INFO] 2026-11-28 16:20:05,853 ============================================================
+[INFO] 2026-11-28 16:20:05,853 Starting Playwright Chromium browser
+[INFO] 2026-11-28 16:20:09,906 Browser launched successfully
+[INFO] 2026-11-28 16:20:09,907 Opening Maharashtra Police homepage: https://citizen.mahapolice.gov.in/Citizen/MH/index.aspx
+[INFO] 2026-11-28 16:20:14,657 Homepage loaded: 'Government of Maharashtra'
+[INFO] 2026-11-28 16:20:14,657 Locating Published FIR tile on homepage
+[INFO] 2026-11-28 16:20:14,755 Clicking Published FIR tile (opens in new tab)
+[INFO] 2026-11-28 16:20:19,952 Published FIR page opened: https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx
+[INFO] 2026-11-28 16:20:19,952 Published FIR search page verified ✓
+[INFO] 2026-11-28 16:20:20,072 FIR page verified: URL and District dropdown present ✓
+[INFO] 2026-11-28 16:20:20,072 Loading district (Unit) options
+[INFO] 2026-11-28 16:20:20,861 Districts available: 50
+[INFO] 2026-11-28 16:20:20,861 Loading batch: AHILYANAGAR / AHILYANAGAR CAMP POLICE STATION | 01/07/2024–30/07/2024 | Page 1 (2 MATCH FIRs)
+[INFO] 2026-11-28 16:20:20,862 Resetting search form (reloading FIR page)
+[INFO] 2026-11-28 16:20:24,708 Form reset complete
+[INFO] 2026-11-28 16:20:26,222 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-28 16:20:35,405 District selected: AHILYANAGAR
+[INFO] 2026-11-28 16:20:35,406 Loading Police Station options
+[INFO] 2026-11-28 16:20:35,994 Police Stations available: 33
+[INFO] 2026-11-28 16:20:35,994 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-28 16:20:37,013 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-28 16:20:37,014 Setting Date From: 01/07/2024
+[INFO] 2026-11-28 16:20:37,368 Setting Date To: 30/07/2024
+[INFO] 2026-11-28 16:20:37,706 Date From confirmed: '01/07/2024'
+[INFO] 2026-11-28 16:20:37,707 Date To   confirmed: '30/07/2024'
+[INFO] 2026-11-28 16:20:37,708 Setting View Record to: 50
+[INFO] 2026-11-28 16:20:38,747 Executing FIR search
+[INFO] 2026-11-28 16:20:52,502 Search executed successfully
+[INFO] 2026-11-28 16:20:52,514 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-28 16:20:52,525 Total tbody rows (including header row): 43
+[INFO] 2026-11-28 16:21:01,586 Records extracted from page: 42
+[INFO] 2026-11-28 16:21:01,647 [INFO] FIR 613: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_2)
+[INFO] 2026-11-28 16:21:01,650 [INFO] FIR 613: Waiting for server response (timeout 180s)
+[INFO] 2026-11-28 16:22:16,425 [INFO] FIR 613: Download started — filename='0613 Publish FIR.pdf', initiation=74777ms
+[INFO] 2026-11-28 16:22:16,438 [INFO] FIR 613: Saving PDF to downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_613.pdf
+[INFO] 2026-11-28 16:22:17,151 [INFO] FIR 613: Download completed — total elapsed=75503ms
+[INFO] 2026-11-28 16:22:17,151 [INFO] FIR 613: Validating PDF
+[INFO] 2026-11-28 16:22:17,181 [INFO] FIR 613: PDF verified successfully (172134 bytes, elapsed=75503ms)
+[INFO] 2026-11-28 16:22:17,200 [1/2] FIR 0613/2024 | OK: 1 | Unavailable: 0 | Failed: 0 | Avg: 75.5s
+[INFO] 2026-11-28 16:22:19,249 [INFO] FIR 602: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_13)
+[INFO] 2026-11-28 16:22:19,251 [INFO] FIR 602: Waiting for server response (timeout 180s)
+[WARNING] 2026-11-28 16:24:06,022 [UNAVAILABLE] FIR 602: Server returned HTML form reset instead of PDF attachment (status=302, ct='text/html; charset=utf-8') in 106772ms
+[INFO] 2026-11-28 16:24:06,054 [2/2] FIR 0602/2024 | OK: 1 | Unavailable: 1 | Failed: 0 | Avg: 91.1s
+[INFO] 2026-11-28 16:24:06,054 Shutting down browser
+[INFO] 2026-11-28 16:24:06,810 Browser closed
+[INFO] 2026-11-28 16:24:06,811 Download stage complete: completed=1 | unavailable=1 | failed=0

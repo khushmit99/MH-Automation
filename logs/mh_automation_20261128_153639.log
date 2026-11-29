@@ -1,0 +1,236 @@
+[INFO] 2026-11-28 15:36:39,145 Starting MH Automation
+[INFO] 2026-11-28 15:36:39,151 Mode: FULL PIPELINE
+[INFO] 2026-11-28 15:36:39,176 ============================================================
+[INFO] 2026-11-28 15:36:39,176 MH-Automation  -  FULL PIPELINE MODE
+[INFO] 2026-11-28 15:36:39,176 ============================================================
+[INFO] 2026-11-28 15:36:39,177 ============================================================
+[INFO] 2026-11-28 15:36:39,177 MH-Automation  –  FULL MODE
+[INFO] 2026-11-28 15:36:39,177 ============================================================
+[INFO] 2026-11-28 15:36:39,183 Date range: 01/07/2024 – 30/09/2024 (4 chunk(s), max 30d/chunk)
+[INFO] 2026-11-28 15:36:39,184 District filter: 'AHILYANAGAR'
+[INFO] 2026-11-28 15:36:39,184 Station filter : 'AHILYANAGAR CAMP POLICE STATION'
+[INFO] 2026-11-28 15:36:39,195 Database ready: data/mh_firs.db
+[INFO] 2026-11-28 15:36:39,242 Existing progress loaded: data/scraper_progress.json (155 completed searches)
+[INFO] 2026-11-28 15:36:39,284 Starting Playwright Chromium browser
+[INFO] 2026-11-28 15:37:03,385 Browser launched successfully
+[INFO] 2026-11-28 15:37:03,385 Opening Maharashtra Police homepage: https://citizen.mahapolice.gov.in/Citizen/MH/index.aspx
+[INFO] 2026-11-28 15:37:09,613 Homepage loaded: 'Government of Maharashtra'
+[INFO] 2026-11-28 15:37:09,614 Locating Published FIR tile on homepage
+[INFO] 2026-11-28 15:37:09,768 Clicking Published FIR tile (opens in new tab)
+[INFO] 2026-11-28 15:37:14,840 Published FIR page opened: https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx
+[INFO] 2026-11-28 15:37:14,840 Published FIR search page verified ✓
+[INFO] 2026-11-28 15:37:14,840 Loading district (Unit) options
+[INFO] 2026-11-28 15:37:15,465 Districts available: 50
+[INFO] 2026-11-28 15:37:15,465 Total districts available: 50
+[INFO] 2026-11-28 15:37:15,465 Districts matching 'AHILYANAGAR': 1
+[INFO] 2026-11-28 15:37:15,465 Resetting search form (reloading FIR page)
+[INFO] 2026-11-28 15:37:19,241 Form reset complete
+[INFO] 2026-11-28 15:37:21,247 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-28 15:37:30,444 District selected: AHILYANAGAR
+[INFO] 2026-11-28 15:37:30,445 Loading Police Station options
+[INFO] 2026-11-28 15:37:30,961 Police Stations available: 33
+[INFO] 2026-11-28 15:37:30,961 AHILYANAGAR: 1 police stations selected
+[INFO] 2026-11-28 15:37:30,994 Search: AHILYANAGAR / AHILYANAGAR CAMP POLICE STATION  01/07/2024 – 30/07/2024
+[INFO] 2026-11-28 15:37:30,994 Resetting search form (reloading FIR page)
+[INFO] 2026-11-28 15:37:34,695 Form reset complete
+[INFO] 2026-11-28 15:37:36,709 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-28 15:37:45,820 District selected: AHILYANAGAR
+[INFO] 2026-11-28 15:37:45,821 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-28 15:37:46,903 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-28 15:37:46,906 Setting Date From: 01/07/2024
+[INFO] 2026-11-28 15:37:47,304 Setting Date To: 30/07/2024
+[INFO] 2026-11-28 15:37:47,697 Date From confirmed: '01/07/2024'
+[INFO] 2026-11-28 15:37:47,697 Date To   confirmed: '30/07/2024'
+[INFO] 2026-11-28 15:37:47,698 Setting View Record to: 50
+[INFO] 2026-11-28 15:37:48,760 Executing FIR search
+[INFO] 2026-11-28 15:38:07,237 Search executed successfully
+[INFO] 2026-11-28 15:38:07,293 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-28 15:38:07,372 Total tbody rows (including header row): 43
+[INFO] 2026-11-28 15:38:14,157 Records extracted from page: 42
+[INFO] 2026-11-28 15:38:14,157 Records on page 1: 42
+[INFO] 2026-11-28 15:38:15,415 Page 1 saved – MATCH: 6 | NO_MATCH: 35 | REVIEW_REQUIRED: 1 | New: 42 | Dup: 0
+[INFO] 2026-11-28 15:38:15,416 Section classification total – MATCH: 6 | NO_MATCH: 35 | REVIEW_REQUIRED: 1
+[INFO] 2026-11-28 15:38:15,416 Records discovered: 42 | New: 42 | Duplicates skipped: 0
+[INFO] 2026-11-28 15:38:15,454 Progress: completed AHILYANAGAR/AHILYANAGAR CAMP POLICE STATION 01/07/2024–30/07/2024  new=42
+[INFO] 2026-11-28 15:38:15,455 [AHILYANAGAR / AHILYANAGAR CAMP POLICE STATION | 01/07/2024–30/07/2024] -> completed new=42 match=6
+[INFO] 2026-11-28 15:38:15,484 Search: AHILYANAGAR / AHILYANAGAR CAMP POLICE STATION  31/07/2024 – 29/08/2024
+[INFO] 2026-11-28 15:38:15,484 Resetting search form (reloading FIR page)
+[INFO] 2026-11-28 15:38:19,275 Form reset complete
+[INFO] 2026-11-28 15:38:21,290 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-28 15:38:30,368 District selected: AHILYANAGAR
+[INFO] 2026-11-28 15:38:30,369 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-28 15:38:31,681 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-28 15:38:31,683 Setting Date From: 31/07/2024
+[INFO] 2026-11-28 15:38:32,103 Setting Date To: 29/08/2024
+[INFO] 2026-11-28 15:38:32,638 Date From confirmed: '31/07/2024'
+[INFO] 2026-11-28 15:38:32,640 Date To   confirmed: '29/08/2024'
+[INFO] 2026-11-28 15:38:32,640 Setting View Record to: 50
+[INFO] 2026-11-28 15:38:33,757 Executing FIR search
+[INFO] 2026-11-28 15:38:49,959 Search executed successfully
+[INFO] 2026-11-28 15:38:50,003 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-28 15:38:50,038 Total tbody rows (including header row): 51
+[INFO] 2026-11-28 15:39:16,701 Records extracted from page: 50
+[INFO] 2026-11-28 15:39:16,701 Records on page 1: 50
+[INFO] 2026-11-28 15:39:17,190 Page 1 saved – MATCH: 9 | NO_MATCH: 40 | REVIEW_REQUIRED: 1 | New: 7 | Dup: 43
+[INFO] 2026-11-28 15:39:17,190 Navigating to page 2
+[INFO] 2026-11-28 15:39:17,210 No GridView pager link found for page 2 — reached last page
+[INFO] 2026-11-28 15:39:17,210 Section classification total – MATCH: 9 | NO_MATCH: 40 | REVIEW_REQUIRED: 1
+[INFO] 2026-11-28 15:39:17,210 Records discovered: 50 | New: 7 | Duplicates skipped: 43
+[INFO] 2026-11-28 15:39:17,247 Progress: completed AHILYANAGAR/AHILYANAGAR CAMP POLICE STATION 31/07/2024–29/08/2024  new=7
+[INFO] 2026-11-28 15:39:17,247 [AHILYANAGAR / AHILYANAGAR CAMP POLICE STATION | 31/07/2024–29/08/2024] -> completed new=7 match=9
+[INFO] 2026-11-28 15:39:17,280 Search: AHILYANAGAR / AHILYANAGAR CAMP POLICE STATION  30/08/2024 – 28/09/2024
+[INFO] 2026-11-28 15:39:17,280 Resetting search form (reloading FIR page)
+[INFO] 2026-11-28 15:39:21,260 Form reset complete
+[INFO] 2026-11-28 15:39:23,275 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-28 15:39:32,562 District selected: AHILYANAGAR
+[INFO] 2026-11-28 15:39:32,562 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-28 15:39:33,711 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-28 15:39:33,712 Setting Date From: 30/08/2024
+[INFO] 2026-11-28 15:39:34,069 Setting Date To: 28/09/2024
+[INFO] 2026-11-28 15:39:34,448 Date From confirmed: '30/08/2024'
+[INFO] 2026-11-28 15:39:34,448 Date To   confirmed: '28/09/2024'
+[INFO] 2026-11-28 15:39:34,449 Setting View Record to: 50
+[INFO] 2026-11-28 15:39:35,554 Executing FIR search
+[INFO] 2026-11-28 15:39:48,841 Search executed successfully
+[INFO] 2026-11-28 15:39:48,854 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-28 15:39:48,873 Total tbody rows (including header row): 32
+[INFO] 2026-11-28 15:39:57,719 Records extracted from page: 31
+[INFO] 2026-11-28 15:39:57,719 Records on page 1: 31
+[INFO] 2026-11-28 15:39:58,809 Page 1 saved – MATCH: 6 | NO_MATCH: 24 | REVIEW_REQUIRED: 1 | New: 28 | Dup: 3
+[INFO] 2026-11-28 15:39:58,809 Section classification total – MATCH: 6 | NO_MATCH: 24 | REVIEW_REQUIRED: 1
+[INFO] 2026-11-28 15:39:58,809 Records discovered: 31 | New: 28 | Duplicates skipped: 3
+[INFO] 2026-11-28 15:39:58,849 Progress: completed AHILYANAGAR/AHILYANAGAR CAMP POLICE STATION 30/08/2024–28/09/2024  new=28
+[INFO] 2026-11-28 15:39:58,850 [AHILYANAGAR / AHILYANAGAR CAMP POLICE STATION | 30/08/2024–28/09/2024] -> completed new=28 match=6
+[INFO] 2026-11-28 15:39:58,879 Search: AHILYANAGAR / AHILYANAGAR CAMP POLICE STATION  29/09/2024 – 30/09/2024
+[INFO] 2026-11-28 15:39:58,880 Resetting search form (reloading FIR page)
+[INFO] 2026-11-28 15:40:02,671 Form reset complete
+[INFO] 2026-11-28 15:40:04,684 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-28 15:40:13,863 District selected: AHILYANAGAR
+[INFO] 2026-11-28 15:40:13,863 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-28 15:40:14,964 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-28 15:40:14,965 Setting Date From: 29/09/2024
+[INFO] 2026-11-28 15:40:15,323 Setting Date To: 30/09/2024
+[INFO] 2026-11-28 15:40:15,694 Date From confirmed: '29/09/2024'
+[INFO] 2026-11-28 15:40:15,695 Date To   confirmed: '30/09/2024'
+[INFO] 2026-11-28 15:40:15,695 Setting View Record to: 50
+[INFO] 2026-11-28 15:40:16,719 Executing FIR search
+[INFO] 2026-11-28 15:40:28,634 Search executed successfully
+[INFO] 2026-11-28 15:40:28,641 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-28 15:40:28,647 Total tbody rows (including header row): 4
+[INFO] 2026-11-28 15:40:29,190 Records extracted from page: 3
+[INFO] 2026-11-28 15:40:29,190 Records on page 1: 3
+[INFO] 2026-11-28 15:40:29,282 Page 1 saved – MATCH: 0 | NO_MATCH: 3 | REVIEW_REQUIRED: 0 | New: 3 | Dup: 0
+[INFO] 2026-11-28 15:40:29,282 Section classification total – MATCH: 0 | NO_MATCH: 3 | REVIEW_REQUIRED: 0
+[INFO] 2026-11-28 15:40:29,283 Records discovered: 3 | New: 3 | Duplicates skipped: 0
+[INFO] 2026-11-28 15:40:29,312 Progress: completed AHILYANAGAR/AHILYANAGAR CAMP POLICE STATION 29/09/2024–30/09/2024  new=3
+[INFO] 2026-11-28 15:40:29,312 [AHILYANAGAR / AHILYANAGAR CAMP POLICE STATION | 29/09/2024–30/09/2024] -> completed new=3 match=0
+[INFO] 2026-11-28 15:40:29,343 Final stats: {'total_firs': 4154, 'match_eligible': 409, 'no_match': 3742, 'review_required': 3, 'searches_done': 160, 'searches_failed': 103, 'districts_done': 8, 'pdf_valid': 3, 'pdf_invalid': 1, 'pdf_review': 0, 'pdf_failed': 0, 'extracted_done': 3}
+[INFO] 2026-11-28 15:40:29,343 Shutting down browser
+[INFO] 2026-11-28 15:40:30,151 Browser closed
+[INFO] 2026-11-28 15:40:30,156 Database ready: data/mh_firs.db
+[INFO] 2026-11-28 15:40:30,179 ============================================================
+[INFO] 2026-11-28 15:40:30,180 MH-Automation  -  DOWNLOAD MATCH PDFs (PAGE-AWARE)
+[INFO] 2026-11-28 15:40:30,180 Total MATCH in DB: 409 | Pending to download: 5
+[INFO] 2026-11-28 15:40:30,180 ============================================================
+[INFO] 2026-11-28 15:40:30,180 Starting Playwright Chromium browser
+[INFO] 2026-11-28 15:40:32,379 Browser launched successfully
+[INFO] 2026-11-28 15:40:32,379 Opening Maharashtra Police homepage: https://citizen.mahapolice.gov.in/Citizen/MH/index.aspx
+[INFO] 2026-11-28 15:40:36,764 Homepage loaded: 'Government of Maharashtra'
+[INFO] 2026-11-28 15:40:36,764 Locating Published FIR tile on homepage
+[INFO] 2026-11-28 15:40:36,815 Clicking Published FIR tile (opens in new tab)
+[INFO] 2026-11-28 15:40:41,604 Published FIR page opened: https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx
+[INFO] 2026-11-28 15:40:41,605 Published FIR search page verified ✓
+[INFO] 2026-11-28 15:40:41,689 FIR page verified: URL and District dropdown present ✓
+[INFO] 2026-11-28 15:40:41,689 Loading district (Unit) options
+[INFO] 2026-11-28 15:40:42,235 Districts available: 50
+[INFO] 2026-11-28 15:40:42,235 Loading batch: AHILYANAGAR / AHILYANAGAR CAMP POLICE STATION | 01/01/2024–31/01/2024 | Page 1 (5 MATCH FIRs)
+[INFO] 2026-11-28 15:40:42,236 Resetting search form (reloading FIR page)
+[INFO] 2026-11-28 15:40:45,986 Form reset complete
+[INFO] 2026-11-28 15:40:47,496 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-28 15:40:56,620 District selected: AHILYANAGAR
+[INFO] 2026-11-28 15:40:56,621 Loading Police Station options
+[INFO] 2026-11-28 15:40:59,306 Police Stations available: 33
+[INFO] 2026-11-28 15:40:59,307 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-11-28 15:41:00,387 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-28 15:41:00,389 Setting Date From: 01/01/2024
+[INFO] 2026-11-28 15:41:00,868 Setting Date To: 31/01/2024
+[INFO] 2026-11-28 15:41:01,278 Date From confirmed: '01/01/2024'
+[INFO] 2026-11-28 15:41:01,278 Date To   confirmed: '31/01/2024'
+[INFO] 2026-11-28 15:41:01,280 Setting View Record to: 50
+[INFO] 2026-11-28 15:41:02,541 Executing FIR search
+[INFO] 2026-11-28 15:41:20,298 Search executed successfully
+[INFO] 2026-11-28 15:41:20,303 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-11-28 15:41:20,311 Total tbody rows (including header row): 53
+[INFO] 2026-11-28 15:41:29,865 Records extracted from page: 50
+[INFO] 2026-11-28 15:41:30,103 [INFO] FIR 65: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_19)
+[INFO] 2026-11-28 15:41:30,119 [INFO] FIR 65: Waiting for server response (timeout 180s)
+[INFO] 2026-11-28 15:42:52,630 [INFO] FIR 65: Download started — filename='0065 Publish FIR.pdf', initiation=82526ms
+[INFO] 2026-11-28 15:42:52,673 [INFO] FIR 65: Saving PDF to downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_65.pdf
+[INFO] 2026-11-28 15:42:53,680 [INFO] FIR 65: Download completed — total elapsed=83575ms
+[INFO] 2026-11-28 15:42:53,680 [INFO] FIR 65: Validating PDF
+[INFO] 2026-11-28 15:42:53,714 [INFO] FIR 65: PDF verified successfully (163183 bytes, elapsed=83575ms)
+[INFO] 2026-11-28 15:42:53,735 [1/5] FIR 0065/2024 | OK: 1 | Unavailable: 0 | Failed: 0 | Avg: 83.6s
+[INFO] 2026-11-28 15:42:55,810 [INFO] FIR 60: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_24)
+[INFO] 2026-11-28 15:42:55,815 [INFO] FIR 60: Waiting for server response (timeout 180s)
+[INFO] 2026-11-28 15:44:03,339 [INFO] FIR 60: Download started — filename='0060 Publish FIR.pdf', initiation=67528ms
+[INFO] 2026-11-28 15:44:03,348 [INFO] FIR 60: Saving PDF to downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_60.pdf
+[INFO] 2026-11-28 15:44:04,303 [INFO] FIR 60: Download completed — total elapsed=68492ms
+[INFO] 2026-11-28 15:44:04,303 [INFO] FIR 60: Validating PDF
+[INFO] 2026-11-28 15:44:04,333 [INFO] FIR 60: PDF verified successfully (180864 bytes, elapsed=68492ms)
+[INFO] 2026-11-28 15:44:04,356 [2/5] FIR 0060/2024 | OK: 2 | Unavailable: 0 | Failed: 0 | Avg: 76.0s
+[INFO] 2026-11-28 15:44:06,407 [INFO] FIR 50: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_33)
+[INFO] 2026-11-28 15:44:06,412 [INFO] FIR 50: Waiting for server response (timeout 180s)
+[WARNING] 2026-11-28 15:45:18,187 [UNAVAILABLE] FIR 50: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 71779ms
+[INFO] 2026-11-28 15:45:18,219 [3/5] FIR 0050/2024 | OK: 2 | Unavailable: 1 | Failed: 0 | Avg: 74.6s
+[INFO] 2026-11-28 15:45:20,407 [INFO] FIR 44: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_39)
+[INFO] 2026-11-28 15:45:20,413 [INFO] FIR 44: Waiting for server response (timeout 180s)
+[WARNING] 2026-11-28 15:45:32,903 [UNAVAILABLE] FIR 44: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 12494ms
+[INFO] 2026-11-28 15:45:32,955 [4/5] FIR 0044/2024 | OK: 2 | Unavailable: 2 | Failed: 0 | Avg: 59.1s
+[INFO] 2026-11-28 15:45:34,968 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=4, consecutive_html_resets=2)
+[INFO] 2026-11-28 15:45:34,968 Resetting search form (reloading FIR page)
+[INFO] 2026-11-28 15:45:41,447 Form reset complete
+[INFO] 2026-11-28 15:45:42,952 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-11-28 15:45:52,055 District selected: AHILYANAGAR
+[INFO] 2026-11-28 15:45:52,056 Loading Police Station options
+[INFO] 2026-11-28 15:45:52,136 Police Stations available: 0
+[ERROR] 2026-11-28 15:45:52,137 Download batch failed: Police Station not found: AHILYANAGAR CAMP POLICE STATION
+Traceback (most recent call last):
+  File "C:\Users\Dell\Documents\GitHub\MH-Automation\main.py", line 745, in run_download_matches
+    uid_map = await _load_search_and_page(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        dist_obj, ps_name, date_from, date_to, page_num, force_reset=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Dell\Documents\GitHub\MH-Automation\main.py", line 683, in _load_search_and_page
+    raise RuntimeError(f"Police Station not found: {ps_name}")
+RuntimeError: Police Station not found: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-11-28 15:45:52,494 Screenshot saved: screenshots\download_batch_error_20261128_154552.png
+[INFO] 2026-11-28 15:45:52,495 Shutting down browser
+[INFO] 2026-11-28 15:45:53,223 Browser closed
+[INFO] 2026-11-28 15:45:53,223 Download stage complete: completed=2 | unavailable=2 | failed=0
+[INFO] 2026-11-28 15:45:53,228 Database ready: data/mh_firs.db
+[INFO] 2026-11-28 15:45:53,251 ============================================================
+[INFO] 2026-11-28 15:45:53,251 MH-Automation  -  BNS PDF VALIDATION
+[INFO] 2026-11-28 15:45:53,251 Eligible downloaded MATCH records to check: 2 | workers=4
+[INFO] 2026-11-28 15:45:53,251 ============================================================
+[WARNING] 2026-11-28 15:45:54,608 [INVALID] FIR 0065/2024: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[WARNING] 2026-11-28 15:45:54,632 [INVALID] FIR 0060/2024: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[INFO] 2026-11-28 15:45:55,077 ============================================================
+[INFO] 2026-11-28 15:45:55,077 BNS PDF VALIDATION SUMMARY
+[INFO] 2026-11-28 15:45:55,077   PDFs checked    : 2
+[INFO] 2026-11-28 15:45:55,077   VALID           : 0
+[INFO] 2026-11-28 15:45:55,078   INVALID         : 2
+[INFO] 2026-11-28 15:45:55,078   REVIEW_REQUIRED : 0
+[INFO] 2026-11-28 15:45:55,078   FAILED          : 0
+[INFO] 2026-11-28 15:45:55,078   Non-VALID details:
+[INFO] 2026-11-28 15:45:55,079     - 0065/2024 [INVALID]: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[INFO] 2026-11-28 15:45:55,079     - 0060/2024 [INVALID]: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[INFO] 2026-11-28 15:45:55,079   Summary CSV     : output/validation_summary.csv
+[INFO] 2026-11-28 15:45:55,079 ============================================================
+[INFO] 2026-11-28 15:46:04,268 ============================================================
+[INFO] 2026-11-28 15:46:04,268 MH-Automation  -  MP PDF EXTRACTOR & EXCEL REPORT
+[INFO] 2026-11-28 15:46:04,268 VALID PDFs queued for extraction: 0 | workers=4
+[INFO] 2026-11-28 15:46:04,268 Excel output: output\MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-28 15:46:04,268 ============================================================
+[INFO] 2026-11-28 15:46:04,268 No new VALID PDFs pending extraction.

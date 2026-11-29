@@ -31,6 +31,7 @@ from scraper.search          import (
     execute_search,
     navigate_to_page,
     validate_date_range,
+    generate_date_ranges,
 )
 from scraper.extract_records import extract_fir_records
 from scraper.link_identifier import identify_download_mechanism, build_fir_id
@@ -40,6 +41,7 @@ from scraper.pdf_downloader  import (
     download_fir_pdf_with_retry,
     DOWNLOAD_STATUS_COMPLETED,
     DOWNLOAD_STATUS_FAILED,
+    DOWNLOAD_STATUS_UNAVAILABLE,
 )
 from scraper.pipeline        import run_pdf_validation, run_mp_extraction
 from database.database       import Database
@@ -135,6 +137,8 @@ async def run_search(
         while True:
             records = await extract_fir_records(page, settings)
             logger.info(f"Records on page {page_num}: {len(records)}")
+            for rec in records:
+                rec["page_number"] = page_num
 
             # Classify and save each page to SQLite immediately before advancing
             counts = classify_records(records, section_filter)
@@ -496,6 +500,7 @@ async def run_full(
     station_filter: str | None = None,
     date_from: str | None = None,
     date_to: str | None = None,
+    chunk_days: int = 30,
 ) -> None:
     logger = logging.getLogger("mh_automation")
     logger.info("=" * 60)
@@ -504,8 +509,8 @@ async def run_full(
 
     eff_from = date_from or settings["scraping"]["search_date_from"]
     eff_to = date_to or settings["scraping"]["search_date_to"]
-    validate_date_range(eff_from, eff_to, settings)
-    logger.info(f"Date range: {eff_from} – {eff_to}")
+    date_chunks = generate_date_ranges(eff_from, eff_to, chunk_days=chunk_days, settings=settings)
+    logger.info(f"Date range: {eff_from} – {eff_to} ({len(date_chunks)} chunk(s), max {chunk_days}d/chunk)")
     if district_filter:
         logger.info(f"District filter: {district_filter!r}")
     if station_filter:
@@ -549,14 +554,15 @@ async def run_full(
             logger.info(f"{district['text']}: {len(ps_list)} police stations selected")
 
             for ps in ps_list:
-                result = await run_search(
-                    browser, db, progress, section_filter, settings,
-                    district, ps, eff_from, eff_to
-                )
-                logger.info(
-                    f"[{district['text']} / {ps['text']}] -> {result.get('status')} "
-                    f"new={result.get('new', 0)} match={result.get('match', 0)}"
-                )
+                for c_from, c_to in date_chunks:
+                    result = await run_search(
+                        browser, db, progress, section_filter, settings,
+                        district, ps, c_from, c_to
+                    )
+                    logger.info(
+                        f"[{district['text']} / {ps['text']} | {c_from}–{c_to}] -> {result.get('status')} "
+                        f"new={result.get('new', 0)} match={result.get('match', 0)}"
+                    )
 
         stats = db.get_stats()
         logger.info(f"Final stats: {stats}")
@@ -577,15 +583,23 @@ async def run_download_matches(
     fir_filter: str | None = None,
     district_filter: str | None = None,
     station_filter: str | None = None,
+    date_from_filter: str | None = None,
 ) -> dict:
     """
-    Download PDFs for MATCH records in DB where download_status != 'COMPLETED'.
-    Groups by (district, police_station, search_date_from, search_date_to),
-    re-verifies each FIR's live data_idx, and uses safe retry/backoff.
+    Page-aware bulk downloader for MATCH records where download_status is pending.
+    - Groups by (district, police_station, search_date_from, search_date_to, page_number)
+      so each page is searched and navigated ONCE for all MATCH FIRs on that page.
+    - Refreshes ASP.NET session every `session_refresh_interval` downloads or after
+      `consecutive_html_reset_refresh` consecutive HTML form-resets.
+    - Enforces configurable pacing delay and logs live progress counters.
     """
     logger = logging.getLogger("mh_automation")
     db = Database(settings["paths"]["database"])
-    save_dir = settings.get("download", {}).get("save_dir", "downloads")
+    dl_cfg = settings.get("download", {})
+    save_dir = dl_cfg.get("save_dir", "downloads")
+    refresh_interval = int(dl_cfg.get("session_refresh_interval", 15))
+    consec_reset_limit = int(dl_cfg.get("consecutive_html_reset_refresh", 2))
+    pacing_sec = float(dl_cfg.get("delay_between_downloads_sec", 2))
 
     all_matches = db.get_match_records()
     pending = [
@@ -603,33 +617,44 @@ async def run_download_matches(
             not station_filter
             or station_filter.strip().upper() in (r.get("police_station") or "").strip().upper()
         )
+        and (
+            not date_from_filter
+            or (r.get("search_date_from") or "") == date_from_filter
+        )
     ]
     if limit is not None:
         pending = pending[:limit]
 
+    total_pending = len(pending)
     logger.info("=" * 60)
-    logger.info("MH-Automation  -  DOWNLOAD MATCH PDFs")
-    logger.info(f"Total MATCH in DB: {len(all_matches)} | Pending to download: {len(pending)}")
+    logger.info("MH-Automation  -  DOWNLOAD MATCH PDFs (PAGE-AWARE)")
+    logger.info(f"Total MATCH in DB: {len(all_matches)} | Pending to download: {total_pending}")
     logger.info("=" * 60)
 
     if not pending:
         logger.info("No pending MATCH records to download.")
-        return {"attempted": 0, "completed": 0, "failed": 0}
+        return {"attempted": 0, "completed": 0, "unavailable": 0, "failed": 0}
 
-    # Group pending records by search batch
-    groups: dict[tuple[str, str, str, str], list[dict]] = {}
+    # Group pending records by (district, ps, date_from, date_to, page_number)
+    groups: dict[tuple[str, str, str, str, int], list[dict]] = {}
     for r in pending:
         key = (
             r.get("district") or "",
             r.get("police_station") or "",
             r.get("search_date_from") or settings["scraping"]["search_date_from"],
             r.get("search_date_to") or settings["scraping"]["search_date_to"],
+            int(r.get("page_number") or 1),
         )
         groups.setdefault(key, []).append(r)
 
     browser = BrowserManager(settings)
     completed_cnt = 0
+    unavailable_cnt = 0
     failed_cnt = 0
+    processed_cnt = 0
+    downloads_since_refresh = 0
+    consecutive_html_resets = 0
+    elapsed_samples: list[float] = []
 
     try:
         await browser.launch()
@@ -641,18 +666,24 @@ async def run_download_matches(
         districts = await get_district_options(fir_page, settings)
         dist_map = {d["text"].strip().upper(): d for d in districts}
 
-        for (dist_name, ps_name, date_from, date_to), batch in groups.items():
-            dist_obj = dist_map.get(dist_name.strip().upper())
-            if not dist_obj:
-                logger.error(f"District not found in dropdown: {dist_name}")
-                failed_cnt += len(batch)
-                continue
+        active_search_key: tuple[str, str, str, str] | None = None
+        active_page_num: int = 1
+        uid_map: dict[str, int] = {}
 
-            async def _load_search_and_map() -> dict[str, int]:
+        async def _load_search_and_page(
+            dist_obj: dict, ps_name: str, date_from: str, date_to: str, target_page: int, force_reset: bool = True
+        ) -> dict[str, int]:
+            nonlocal active_search_key, active_page_num
+            search_key = (dist_obj["text"], ps_name, date_from, date_to)
+            if force_reset or active_search_key != search_key:
                 await reset_form(fir_page, settings)
                 await asyncio.sleep(1.5)
                 await select_district(fir_page, settings, dist_obj["value"], dist_obj["text"])
                 ps_list = await get_police_station_options(fir_page, settings)
+                if not ps_list:
+                    await asyncio.sleep(4)
+                    await select_district(fir_page, settings, dist_obj["value"], dist_obj["text"])
+                    ps_list = await get_police_station_options(fir_page, settings)
                 ps_obj = next(
                     (p for p in ps_list if p["text"].strip().upper() == ps_name.strip().upper()),
                     None,
@@ -664,18 +695,45 @@ async def run_download_matches(
                 await set_view_record(fir_page, settings, 50)
                 if not await execute_search(fir_page, settings):
                     raise RuntimeError("Search validation failed")
-                live_recs = await extract_fir_records(fir_page, settings)
-                uid_to_idx: dict[str, int] = {}
-                for lr in live_recs:
-                    uid = build_fir_id(lr)
-                    uid_to_idx[uid] = lr["website_row_index"]
-                return uid_to_idx
+                active_search_key = search_key
+                active_page_num = 1
 
-            uid_map = await _load_search_and_map()
+            if target_page > 1 and active_page_num != target_page:
+                # Navigate sequentially from current page to target_page
+                if active_page_num > target_page:
+                    # Reload search if target_page < current
+                    return await _load_search_and_page(dist_obj, ps_name, date_from, date_to, target_page, force_reset=True)
+                for p_step in range(active_page_num + 1, target_page + 1):
+                    ok_nav = await navigate_to_page(fir_page, settings, p_step)
+                    if not ok_nav:
+                        raise RuntimeError(f"Failed navigating to page {p_step}")
+                active_page_num = target_page
+
+            live_recs = await extract_fir_records(fir_page, settings)
+            return {build_fir_id(lr): lr["website_row_index"] for lr in live_recs}
+
+        for (dist_name, ps_name, date_from, date_to, page_num), batch in sorted(groups.items()):
+            dist_obj = dist_map.get(dist_name.strip().upper())
+            if not dist_obj:
+                logger.error(f"District not found in dropdown: {dist_name}")
+                failed_cnt += len(batch)
+                processed_cnt += len(batch)
+                continue
+
+            logger.info(
+                f"Loading batch: {dist_name} / {ps_name} | {date_from}–{date_to} | "
+                f"Page {page_num} ({len(batch)} MATCH FIRs)"
+            )
+            uid_map = await _load_search_and_page(
+                dist_obj, ps_name, date_from, date_to, page_num, force_reset=False
+            )
 
             async def _refresh_for_uid(target_uid: str) -> int | None:
-                nonlocal uid_map
-                uid_map = await _load_search_and_map()
+                nonlocal uid_map, downloads_since_refresh
+                uid_map = await _load_search_and_page(
+                    dist_obj, ps_name, date_from, date_to, page_num, force_reset=True
+                )
+                downloads_since_refresh = 0
                 return uid_map.get(target_uid)
 
             for rec in batch:
@@ -683,13 +741,28 @@ async def run_download_matches(
                 fir_num = rec.get("fir_formatted") or rec.get("fir_number") or fir_uid
                 if db.get_download_status(fir_uid) == "COMPLETED":
                     logger.info(f"FIR {fir_num}: Already COMPLETED — skipping")
+                    processed_cnt += 1
                     continue
+
+                # Periodic ASP.NET session refresh
+                if downloads_since_refresh >= refresh_interval or consecutive_html_resets >= consec_reset_limit:
+                    logger.info(
+                        f"[SESSION REFRESH] Reloading PublishedFIRs.aspx "
+                        f"(downloads_since_refresh={downloads_since_refresh}, "
+                        f"consecutive_html_resets={consecutive_html_resets})"
+                    )
+                    uid_map = await _load_search_and_page(
+                        dist_obj, ps_name, date_from, date_to, page_num, force_reset=True
+                    )
+                    downloads_since_refresh = 0
+                    consecutive_html_resets = 0
 
                 live_idx = uid_map.get(fir_uid)
                 if live_idx is None:
-                    logger.error(f"FIR {fir_num} ({fir_uid}) not found in live search results")
+                    logger.error(f"FIR {fir_num} ({fir_uid}) not found on page {page_num}")
                     db.update_download_status(fir_uid, DOWNLOAD_STATUS_FAILED)
                     failed_cnt += 1
+                    processed_cnt += 1
                     continue
 
                 db.update_download_status(fir_uid, "REQUEST_INITIATED")
@@ -709,10 +782,31 @@ async def run_download_matches(
                     size=res.get("file_size"),
                     elapsed=res.get("elapsed_ms"),
                 )
+
+                processed_cnt += 1
+                downloads_since_refresh += 1
+                if res.get("elapsed_ms"):
+                    elapsed_samples.append(res["elapsed_ms"] / 1000.0)
+
                 if res["status"] == DOWNLOAD_STATUS_COMPLETED:
                     completed_cnt += 1
+                    consecutive_html_resets = 0
+                elif res["status"] == DOWNLOAD_STATUS_UNAVAILABLE:
+                    unavailable_cnt += 1
+                    consecutive_html_resets += 1
                 else:
                     failed_cnt += 1
+                    consecutive_html_resets = 0
+
+                avg_s = (sum(elapsed_samples) / len(elapsed_samples)) if elapsed_samples else 0.0
+                logger.info(
+                    f"[{processed_cnt}/{total_pending}] FIR {fir_num} | "
+                    f"OK: {completed_cnt} | Unavailable: {unavailable_cnt} | "
+                    f"Failed: {failed_cnt} | Avg: {avg_s:.1f}s"
+                )
+
+                if pacing_sec > 0 and processed_cnt < total_pending:
+                    await asyncio.sleep(pacing_sec)
 
     except Exception as ex:
         logger.error(f"Download batch failed: {ex}", exc_info=True)
@@ -723,8 +817,43 @@ async def run_download_matches(
     finally:
         await browser.close()
 
-    logger.info(f"Download stage complete: completed={completed_cnt} | failed={failed_cnt}")
-    return {"attempted": len(pending), "completed": completed_cnt, "failed": failed_cnt}
+    logger.info(
+        f"Download stage complete: completed={completed_cnt} | "
+        f"unavailable={unavailable_cnt} | failed={failed_cnt}"
+    )
+    return {
+        "attempted": total_pending,
+        "completed": completed_cnt,
+        "unavailable": unavailable_cnt,
+        "failed": failed_cnt,
+    }
+
+
+def print_status_dashboard(settings: dict) -> None:
+    """Print clean pipeline status dashboard from SQLite + Excel without opening a browser."""
+    db = Database(settings["paths"]["database"])
+    st = db.get_status_dashboard()
+    excel_path = settings.get("output", {}).get("excel_report", "output/MH_FIR_Master_Report.xlsx")
+    excel_rows = 0
+    if os.path.exists(excel_path):
+        try:
+            import openpyxl
+            wb = openpyxl.load_workbook(excel_path, read_only=True)
+            excel_rows = max(0, wb.active.max_row - 1)
+            wb.close()
+        except Exception:
+            excel_rows = -1
+
+    print("=" * 60)
+    print("  MH-Automation  –  STATUS DASHBOARD")
+    print("=" * 60)
+    print(f"  Searches         : completed={st['searches_completed']} | failed={st['searches_failed']}")
+    print(f"  FIRs Discovered  : {st['total_firs']} (MATCH={st['match']}, NO_MATCH={st['no_match']}, REVIEW_REQUIRED={st['review_required']})")
+    print(f"  Downloads (MATCH): COMPLETED={st['dl_completed']} | PENDING={st['dl_pending']} | UNAVAILABLE={st['dl_unavailable']} | FAILED={st['dl_failed']}")
+    print(f"  PDF Validation   : VALID={st['val_valid']} | INVALID={st['val_invalid']} | REVIEW_REQUIRED={st['val_review']} | FAILED={st['val_failed']} | PENDING={st['val_pending']}")
+    print(f"  MP Extraction    : COMPLETED={st['ext_completed']} | PENDING={st['ext_pending']} | FAILED={st['ext_failed']}")
+    print(f"  Excel Report     : {excel_path} ({excel_rows} data rows)")
+    print("=" * 60)
 
 
 async def run_pipeline(
@@ -735,14 +864,16 @@ async def run_pipeline(
     station_filter: str | None = None,
     date_from: str | None = None,
     date_to: str | None = None,
+    chunk_days: int = 30,
+    workers: int = 4,
 ) -> None:
     """
     Full end-to-end pipeline:
-      1. Website extraction & BNS classification (run_full)
-      2. Download eligible MATCH PDFs
-      3. Validate downloaded PDFs against target BNS sections
-      4. Extract data from VALID PDFs using copied MP extractor
-      5. Generate Excel report
+      1. Website extraction & BNS classification (chunked by --chunk-days)
+      2. Download eligible MATCH PDFs (page-aware + session refresh)
+      3. Validate downloaded PDFs against target BNS sections (parallel --workers)
+      4. Extract data from VALID PDFs using copied MP extractor (parallel --workers)
+      5. Generate Excel report with auto-backup & incremental flush
     """
     logger = logging.getLogger("mh_automation")
     logger.info("=" * 60)
@@ -755,6 +886,7 @@ async def run_pipeline(
         station_filter=station_filter,
         date_from=date_from,
         date_to=date_to,
+        chunk_days=chunk_days,
     )
     await run_download_matches(
         settings,
@@ -763,8 +895,8 @@ async def run_pipeline(
         station_filter=station_filter,
     )
     db = Database(settings["paths"]["database"])
-    run_pdf_validation(db, settings, revalidate=revalidate)
-    run_mp_extraction(db, settings)
+    run_pdf_validation(db, settings, revalidate=revalidate, workers=workers)
+    run_mp_extraction(db, settings, workers=workers)
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
@@ -778,11 +910,14 @@ def build_arg_parser() -> argparse.ArgumentParser:
     mode.add_argument("--validate-pdfs", action="store_true", help="Validate downloaded MATCH PDFs against target BNS sections")
     mode.add_argument("--extract", action="store_true", help="Extract VALID PDFs to Excel using copied MP extractor")
     mode.add_argument("--pipeline", action="store_true", help="Run full end-to-end pipeline (discover -> download -> validate -> extract)")
+    mode.add_argument("--status", action="store_true", help="Print DB & Excel pipeline status dashboard (no browser)")
 
     parser.add_argument("--district", type=str, default=None, help='Filter to a single Unit/District (e.g. "AHILYANAGAR")')
     parser.add_argument("--station", type=str, default=None, help='Optional single Police Station filter (e.g. "AHILYANAGAR CAMP POLICE STATION")')
     parser.add_argument("--date-from", type=str, default=None, help='Start date in DD/MM/YYYY format (must be >= 01/01/2017)')
-    parser.add_argument("--date-to", type=str, default=None, help='End date in DD/MM/YYYY format (range must satisfy MH portal limit)')
+    parser.add_argument("--date-to", type=str, default=None, help='End date in DD/MM/YYYY format (auto-chunked if > chunk-days)')
+    parser.add_argument("--chunk-days", type=int, default=30, help="Max days per search chunk (default: 30; MH portal limit < 90)")
+    parser.add_argument("--workers", type=int, default=4, help="Parallel worker threads for --validate-pdfs and --extract (default: 4)")
     parser.add_argument("--limit", type=int, default=None, help="Limit number of MATCH PDFs to download")
     parser.add_argument("--fir", type=str, default=None, help="Filter download to a specific FIR number or UID")
     parser.add_argument("--revalidate", action="store_true", help="Force revalidation of already-validated PDFs")
@@ -795,12 +930,23 @@ if __name__ == "__main__":
 
     settings = load_settings("config/settings.json")
 
-    # Validate date range upfront before launching browser if dates are specified
+    if args.status:
+        print_status_dashboard(settings)
+        sys.exit(0)
+
+    # Validate date bounds upfront (wide ranges allowed; automatically chunked via --chunk-days)
     if args.date_from or args.date_to:
         eff_from = args.date_from or settings["scraping"]["search_date_from"]
         eff_to = args.date_to or settings["scraping"]["search_date_to"]
         try:
-            validate_date_range(eff_from, eff_to, settings)
+            fmt = "%d/%m/%Y"
+            min_dt = datetime.strptime(settings["form_constraints"]["date_min"], fmt)
+            dt_from = datetime.strptime(eff_from, fmt)
+            dt_to = datetime.strptime(eff_to, fmt)
+            if dt_from < min_dt:
+                raise ValueError(f"Date From {eff_from} is before {settings['form_constraints']['date_min']}")
+            if dt_to < dt_from:
+                raise ValueError(f"Date To {eff_to} is before Date From {eff_from}")
         except ValueError as exc:
             parser.error(str(exc))
 
@@ -820,6 +966,7 @@ if __name__ == "__main__":
                 fir_filter=args.fir,
                 district_filter=args.district,
                 station_filter=args.station,
+                date_from_filter=args.date_from,
             )
         )
     elif args.test:
@@ -828,11 +975,11 @@ if __name__ == "__main__":
     elif args.validate_pdfs:
         logger.info("Mode: BNS PDF VALIDATION")
         db = Database(settings["paths"]["database"])
-        run_pdf_validation(db, settings, revalidate=args.revalidate)
+        run_pdf_validation(db, settings, revalidate=args.revalidate, workers=args.workers)
     elif args.extract:
         logger.info("Mode: MP PDF EXTRACTOR & EXCEL")
         db = Database(settings["paths"]["database"])
-        run_mp_extraction(db, settings)
+        run_mp_extraction(db, settings, workers=args.workers)
     elif args.pipeline:
         logger.info("Mode: FULL PIPELINE")
         asyncio.run(
@@ -844,6 +991,8 @@ if __name__ == "__main__":
                 station_filter=args.station,
                 date_from=args.date_from,
                 date_to=args.date_to,
+                chunk_days=args.chunk_days,
+                workers=args.workers,
             )
         )
     else:
@@ -855,5 +1004,6 @@ if __name__ == "__main__":
                 station_filter=args.station,
                 date_from=args.date_from,
                 date_to=args.date_to,
+                chunk_days=args.chunk_days,
             )
         )

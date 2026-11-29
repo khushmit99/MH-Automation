@@ -43,7 +43,10 @@
     "pdf_min_size_bytes": 1024,
     "save_dir": "downloads",
     "max_retries": 2,
-    "retry_backoff_seconds": 5
+    "retry_backoff_seconds": 5,
+    "session_refresh_interval": 15,
+    "consecutive_html_reset_refresh": 2,
+    "delay_between_downloads_sec": 2
   },
 
   "validation": {
@@ -56,7 +59,9 @@
 
   "output": {
     "excel_report": "output/MH_FIR_Master_Report.xlsx",
-    "validation_summary_csv": "output/validation_summary.csv"
+    "validation_summary_csv": "output/validation_summary.csv",
+    "backups_dir": "output/backups",
+    "excel_flush_interval": 5
   },
 
   "paths": {

@@ -1,0 +1,34 @@
+[INFO] 2026-11-28 16:24:10,528 Starting MH Automation
+[INFO] 2026-11-28 16:24:10,528 Mode: MP PDF EXTRACTOR & EXCEL
+[INFO] 2026-11-28 16:24:10,533 Database ready: data/mh_firs.db
+[INFO] 2026-11-28 16:24:16,126 ============================================================
+[INFO] 2026-11-28 16:24:16,126 MH-Automation  -  MP PDF EXTRACTOR & EXCEL REPORT
+[INFO] 2026-11-28 16:24:16,127 VALID PDFs queued for extraction: 1 | workers=4
+[INFO] 2026-11-28 16:24:16,127 Excel output: output\MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-28 16:24:16,127 ============================================================
+[INFO] 2026-11-28 16:24:16,153 [BACKUP] Created Excel backup: output\backups\MH_FIR_Master_Report_20261128_162416.xlsx
+[INFO] 2026-11-28 16:24:16,206 [LIVE EXCEL] Opened existing workbook: C:\Users\Dell\Documents\GitHub\MH-Automation\output\MH_FIR_Master_Report.xlsx | 3 existing rows | cols: 19
+[INFO] 2026-11-28 16:24:18,990 Starting hybrid extraction on: downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_613.pdf
+[INFO] 2026-11-28 16:24:19,016 PROBE_SOURCE: pymupdf
+[INFO] 2026-11-28 16:24:19,017 CID_COUNT: 0
+[INFO] 2026-11-28 16:24:19,017 PDF_TYPE: NORMAL
+[INFO] 2026-11-28 16:24:21,106 Year from filename (AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_613.pdf): '2024'
+[INFO] 2026-11-28 16:24:21,122 IPC candidates: ['125(a)', '281']
+[INFO] 2026-11-28 16:24:21,122 IPC final: 125(a), 281
+[INFO] 2026-11-28 16:24:21,157 Accident Time From: 17:00 | Accident Time To: 17:00
+[INFO] 2026-11-28 16:24:21,167 All vehicle numbers found: ['MH16CT8882']
+[INFO] 2026-11-28 16:24:21,241 Vehicle number set from Strategy 2 (all_vehicle_numbers): MH16CT8882
+[INFO] 2026-11-28 16:24:21,241 [VEHICLE CHECK] FIR=0613/2024 | S1='' | S2='MH16CT8882' | After_S1_S2='MH16CT8882'
+[INFO] 2026-11-28 16:24:21,300 Dynamically generating full-page OCR for page 4...
+[INFO] 2026-11-28 16:24:29,867 Dynamically generating full-page OCR for page 1...
+[INFO] 2026-11-28 16:24:34,156 Dynamically generating full-page OCR for page 2...
+[INFO] 2026-11-28 16:24:39,104 Dynamically generating full-page OCR for page 3...
+[INFO] 2026-11-28 16:24:42,964 Dynamically generating full-page OCR for page 5...
+[INFO] 2026-11-28 16:24:48,411 Dynamically generating full-page OCR for page 6...
+[INFO] 2026-11-28 16:24:54,690 Hybrid extraction complete for downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_613.pdf
+[INFO] 2026-11-28 16:24:54,693 Generated PDF Auto Name: MH_Ahilyanagar_Ahilyanagar_Camp_0613_2024
+[INFO] 2026-11-28 16:24:54,879 [LIVE EXCEL] Saved FIR 0613/2024 | Auto Name: ? | Rows: 4 | 0.19s
+[INFO] 2026-11-28 16:24:54,901 [EXTRACTED] FIR 0613/2024 -> added to MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-28 16:24:54,902 ============================================================
+[INFO] 2026-11-28 16:24:54,902 EXTRACTION COMPLETE: ok=1 | failed=0
+[INFO] 2026-11-28 16:24:54,902 ============================================================

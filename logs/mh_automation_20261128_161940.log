@@ -1,0 +1,9 @@
+[INFO] 2026-11-28 16:19:40,598 Starting MH Automation
+[INFO] 2026-11-28 16:19:40,598 Mode: MP PDF EXTRACTOR & EXCEL
+[INFO] 2026-11-28 16:19:40,605 Database ready: data/mh_firs.db
+[INFO] 2026-11-28 16:19:47,321 ============================================================
+[INFO] 2026-11-28 16:19:47,321 MH-Automation  -  MP PDF EXTRACTOR & EXCEL REPORT
+[INFO] 2026-11-28 16:19:47,321 VALID PDFs queued for extraction: 0 | workers=4
+[INFO] 2026-11-28 16:19:47,322 Excel output: output\MH_FIR_Master_Report.xlsx
+[INFO] 2026-11-28 16:19:47,322 ============================================================
+[INFO] 2026-11-28 16:19:47,328 No new VALID PDFs pending extraction.
