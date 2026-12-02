@@ -1,0 +1,1933 @@
+[INFO] 2026-12-02 13:00:48,521 Starting MH Automation
+[INFO] 2026-12-02 13:00:48,522 Mode: DOWNLOAD MATCH PDFs
+[INFO] 2026-12-02 13:00:48,528 Database ready: data/mh_firs.db
+[INFO] 2026-12-02 13:00:48,567 ============================================================
+[INFO] 2026-12-02 13:00:48,568 MH-Automation  -  DOWNLOAD MATCH PDFs (PAGE-AWARE)
+[INFO] 2026-12-02 13:00:48,569 Total MATCH in DB: 409 | Pending to download: 399
+[INFO] 2026-12-02 13:00:48,570 ============================================================
+[INFO] 2026-12-02 13:00:48,571 Starting Playwright Chromium browser
+[INFO] 2026-12-02 13:00:55,281 Browser launched successfully
+[INFO] 2026-12-02 13:00:55,304 Opening Maharashtra Police homepage: https://citizen.mahapolice.gov.in/Citizen/MH/index.aspx
+[INFO] 2026-12-02 13:01:00,847 Homepage loaded: 'Government of Maharashtra'
+[INFO] 2026-12-02 13:01:00,853 Locating Published FIR tile on homepage
+[INFO] 2026-12-02 13:01:00,929 Clicking Published FIR tile (opens in new tab)
+[INFO] 2026-12-02 13:01:06,364 Published FIR page opened: https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx
+[INFO] 2026-12-02 13:01:06,364 Published FIR search page verified ✓
+[INFO] 2026-12-02 13:01:06,406 FIR page verified: URL and District dropdown present ✓
+[INFO] 2026-12-02 13:01:06,407 Loading district (Unit) options
+[INFO] 2026-12-02 13:01:06,823 Districts available: 50
+[INFO] 2026-12-02 13:01:06,823 Loading batch: AHILYANAGAR / AHILYANAGAR CAMP POLICE STATION | 01/01/2024–31/01/2024 | Page 1 (1 MATCH FIRs)
+[INFO] 2026-12-02 13:01:06,823 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:01:10,590 Form reset complete
+[INFO] 2026-12-02 13:01:12,103 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:01:21,185 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:01:21,185 Loading Police Station options
+[INFO] 2026-12-02 13:01:21,442 Police Stations available: 33
+[INFO] 2026-12-02 13:01:21,442 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-12-02 13:01:22,451 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-12-02 13:01:22,469 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:01:22,810 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:01:23,129 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:01:23,129 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:01:23,129 Setting View Record to: 50
+[INFO] 2026-12-02 13:01:24,157 Executing FIR search
+[INFO] 2026-12-02 13:01:36,201 Search executed successfully
+[INFO] 2026-12-02 13:01:36,204 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:01:36,208 Total tbody rows (including header row): 53
+[INFO] 2026-12-02 13:01:42,302 Records extracted from page: 50
+[INFO] 2026-12-02 13:01:42,351 [INFO] FIR 34: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_49)
+[INFO] 2026-12-02 13:01:42,352 [INFO] FIR 34: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:01:43,844 [UNAVAILABLE] FIR 34: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 1491ms
+[INFO] 2026-12-02 13:01:43,909 [1/399] FIR 0034/2024 | OK: 0 | Unavailable: 1 | Failed: 0 | Avg: 1.5s
+[INFO] 2026-12-02 13:01:45,933 Loading batch: AHILYANAGAR / AHILYANAGAR CAMP POLICE STATION | 01/07/2024–30/07/2024 | Page 1 (4 MATCH FIRs)
+[INFO] 2026-12-02 13:01:45,934 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:01:51,297 Form reset complete
+[INFO] 2026-12-02 13:01:52,812 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:02:01,875 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:02:01,879 Loading Police Station options
+[INFO] 2026-12-02 13:02:02,370 Police Stations available: 33
+[INFO] 2026-12-02 13:02:02,371 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-12-02 13:02:03,436 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-12-02 13:02:03,437 Setting Date From: 01/07/2024
+[INFO] 2026-12-02 13:02:03,795 Setting Date To: 30/07/2024
+[INFO] 2026-12-02 13:02:04,171 Date From confirmed: '01/07/2024'
+[INFO] 2026-12-02 13:02:04,178 Date To   confirmed: '30/07/2024'
+[INFO] 2026-12-02 13:02:04,193 Setting View Record to: 50
+[INFO] 2026-12-02 13:02:05,227 Executing FIR search
+[INFO] 2026-12-02 13:02:32,130 Search executed successfully
+[INFO] 2026-12-02 13:02:32,165 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:02:32,200 Total tbody rows (including header row): 43
+[INFO] 2026-12-02 13:02:42,692 Records extracted from page: 42
+[INFO] 2026-12-02 13:02:42,751 [INFO] FIR 592: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_22)
+[INFO] 2026-12-02 13:02:42,757 [INFO] FIR 592: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:02:57,453 [INFO] FIR 592: Download started — filename='0592 Publish FIR.pdf', initiation=14696ms
+[INFO] 2026-12-02 13:02:57,496 [INFO] FIR 592: Saving PDF to downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_592.pdf
+[INFO] 2026-12-02 13:03:00,147 [INFO] FIR 592: Download completed — total elapsed=17390ms
+[INFO] 2026-12-02 13:03:00,426 [INFO] FIR 592: Validating PDF
+[INFO] 2026-12-02 13:03:00,601 [INFO] FIR 592: PDF verified successfully (163406 bytes, elapsed=17390ms)
+[INFO] 2026-12-02 13:03:00,637 [2/399] FIR 0592/2024 | OK: 1 | Unavailable: 1 | Failed: 0 | Avg: 9.4s
+[INFO] 2026-12-02 13:03:02,706 [INFO] FIR 589: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_24)
+[INFO] 2026-12-02 13:03:02,707 [INFO] FIR 589: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:03:04,141 [UNAVAILABLE] FIR 589: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 1434ms
+[INFO] 2026-12-02 13:03:04,168 [3/399] FIR 0589/2024 | OK: 1 | Unavailable: 2 | Failed: 0 | Avg: 6.8s
+[INFO] 2026-12-02 13:03:06,404 [INFO] FIR 586: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_27)
+[INFO] 2026-12-02 13:03:06,405 [INFO] FIR 586: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:03:08,269 [UNAVAILABLE] FIR 586: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 1863ms
+[INFO] 2026-12-02 13:03:08,323 [4/399] FIR 0586/2024 | OK: 1 | Unavailable: 3 | Failed: 0 | Avg: 5.5s
+[INFO] 2026-12-02 13:03:10,345 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=4, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:03:10,346 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:03:14,170 Form reset complete
+[INFO] 2026-12-02 13:03:15,675 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:03:24,981 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:03:24,982 Loading Police Station options
+[INFO] 2026-12-02 13:03:25,364 Police Stations available: 33
+[INFO] 2026-12-02 13:03:25,364 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-12-02 13:03:26,399 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-12-02 13:03:26,400 Setting Date From: 01/07/2024
+[INFO] 2026-12-02 13:03:26,711 Setting Date To: 30/07/2024
+[INFO] 2026-12-02 13:03:27,034 Date From confirmed: '01/07/2024'
+[INFO] 2026-12-02 13:03:27,034 Date To   confirmed: '30/07/2024'
+[INFO] 2026-12-02 13:03:27,034 Setting View Record to: 50
+[INFO] 2026-12-02 13:03:28,082 Executing FIR search
+[INFO] 2026-12-02 13:03:39,764 Search executed successfully
+[INFO] 2026-12-02 13:03:39,767 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:03:39,771 Total tbody rows (including header row): 43
+[INFO] 2026-12-02 13:03:47,337 Records extracted from page: 42
+[INFO] 2026-12-02 13:03:47,366 [INFO] FIR 585: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_28)
+[INFO] 2026-12-02 13:03:47,367 [INFO] FIR 585: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:03:49,729 [UNAVAILABLE] FIR 585: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2362ms
+[INFO] 2026-12-02 13:03:49,755 [5/399] FIR 0585/2024 | OK: 1 | Unavailable: 4 | Failed: 0 | Avg: 4.9s
+[INFO] 2026-12-02 13:03:51,776 Loading batch: AHILYANAGAR / AHILYANAGAR CAMP POLICE STATION | 01/08/2024–31/08/2024 | Page 1 (5 MATCH FIRs)
+[INFO] 2026-12-02 13:03:51,780 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:03:55,705 Form reset complete
+[INFO] 2026-12-02 13:03:57,225 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:04:06,448 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:04:06,458 Loading Police Station options
+[INFO] 2026-12-02 13:04:07,397 Police Stations available: 33
+[INFO] 2026-12-02 13:04:07,398 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-12-02 13:04:08,505 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-12-02 13:04:08,507 Setting Date From: 01/08/2024
+[INFO] 2026-12-02 13:04:08,833 Setting Date To: 31/08/2024
+[INFO] 2026-12-02 13:04:09,224 Date From confirmed: '01/08/2024'
+[INFO] 2026-12-02 13:04:09,224 Date To   confirmed: '31/08/2024'
+[INFO] 2026-12-02 13:04:09,224 Setting View Record to: 50
+[INFO] 2026-12-02 13:04:10,285 Executing FIR search
+[INFO] 2026-12-02 13:04:28,206 Search executed successfully
+[INFO] 2026-12-02 13:04:28,210 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:04:28,218 Total tbody rows (including header row): 47
+[INFO] 2026-12-02 13:04:36,954 Records extracted from page: 46
+[INFO] 2026-12-02 13:04:36,986 [INFO] FIR 667: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_4)
+[INFO] 2026-12-02 13:04:36,987 [INFO] FIR 667: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:04:59,798 [INFO] FIR 667: Download started — filename='0667 Publish FIR.pdf', initiation=22811ms
+[INFO] 2026-12-02 13:04:59,799 [INFO] FIR 667: Saving PDF to downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_667.pdf
+[INFO] 2026-12-02 13:05:00,125 [INFO] FIR 667: Download completed — total elapsed=23139ms
+[INFO] 2026-12-02 13:05:00,126 [INFO] FIR 667: Validating PDF
+[INFO] 2026-12-02 13:05:00,148 [INFO] FIR 667: PDF verified successfully (162714 bytes, elapsed=23139ms)
+[INFO] 2026-12-02 13:05:00,165 [6/399] FIR 0667/2024 | OK: 2 | Unavailable: 4 | Failed: 0 | Avg: 7.9s
+[INFO] 2026-12-02 13:05:02,207 [INFO] FIR 655: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_13)
+[INFO] 2026-12-02 13:05:02,208 [INFO] FIR 655: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:05:04,475 [UNAVAILABLE] FIR 655: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2268ms
+[INFO] 2026-12-02 13:05:04,505 [7/399] FIR 0655/2024 | OK: 2 | Unavailable: 5 | Failed: 0 | Avg: 7.1s
+[INFO] 2026-12-02 13:05:06,582 [INFO] FIR 645: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_23)
+[INFO] 2026-12-02 13:05:06,583 [INFO] FIR 645: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:05:10,239 [UNAVAILABLE] FIR 645: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3656ms
+[INFO] 2026-12-02 13:05:10,266 [8/399] FIR 0645/2024 | OK: 2 | Unavailable: 6 | Failed: 0 | Avg: 6.7s
+[INFO] 2026-12-02 13:05:12,327 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=4, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:05:12,343 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:05:16,221 Form reset complete
+[INFO] 2026-12-02 13:05:17,729 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:05:26,828 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:05:26,829 Loading Police Station options
+[INFO] 2026-12-02 13:05:27,163 Police Stations available: 33
+[INFO] 2026-12-02 13:05:27,163 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-12-02 13:05:28,192 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-12-02 13:05:28,192 Setting Date From: 01/08/2024
+[INFO] 2026-12-02 13:05:28,504 Setting Date To: 31/08/2024
+[INFO] 2026-12-02 13:05:28,824 Date From confirmed: '01/08/2024'
+[INFO] 2026-12-02 13:05:28,824 Date To   confirmed: '31/08/2024'
+[INFO] 2026-12-02 13:05:28,824 Setting View Record to: 50
+[INFO] 2026-12-02 13:05:29,846 Executing FIR search
+[INFO] 2026-12-02 13:05:43,092 Search executed successfully
+[INFO] 2026-12-02 13:05:43,095 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:05:43,101 Total tbody rows (including header row): 47
+[INFO] 2026-12-02 13:05:47,566 Records extracted from page: 46
+[INFO] 2026-12-02 13:05:47,594 [INFO] FIR 643: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_25)
+[INFO] 2026-12-02 13:05:47,595 [INFO] FIR 643: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:05:58,894 [INFO] FIR 643: Download started — filename='0643 Publish FIR.pdf', initiation=11299ms
+[INFO] 2026-12-02 13:05:58,896 [INFO] FIR 643: Saving PDF to downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_643.pdf
+[INFO] 2026-12-02 13:05:59,269 [INFO] FIR 643: Download completed — total elapsed=11673ms
+[INFO] 2026-12-02 13:05:59,269 [INFO] FIR 643: Validating PDF
+[INFO] 2026-12-02 13:05:59,293 [INFO] FIR 643: PDF verified successfully (169113 bytes, elapsed=11673ms)
+[INFO] 2026-12-02 13:05:59,326 [9/399] FIR 0643/2024 | OK: 3 | Unavailable: 6 | Failed: 0 | Avg: 7.3s
+[INFO] 2026-12-02 13:06:01,377 [INFO] FIR 642: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_26)
+[INFO] 2026-12-02 13:06:01,377 [INFO] FIR 642: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:06:04,827 [UNAVAILABLE] FIR 642: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3450ms
+[INFO] 2026-12-02 13:06:04,858 [10/399] FIR 0642/2024 | OK: 3 | Unavailable: 7 | Failed: 0 | Avg: 6.9s
+[INFO] 2026-12-02 13:06:06,863 Loading batch: AHILYANAGAR / AHILYANAGAR CAMP POLICE STATION | 30/08/2024–28/09/2024 | Page 1 (6 MATCH FIRs)
+[INFO] 2026-12-02 13:06:06,864 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:06:10,641 Form reset complete
+[INFO] 2026-12-02 13:06:12,166 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:06:21,294 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:06:21,297 Loading Police Station options
+[INFO] 2026-12-02 13:06:22,535 Police Stations available: 33
+[INFO] 2026-12-02 13:06:22,536 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-12-02 13:06:23,607 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-12-02 13:06:23,610 Setting Date From: 30/08/2024
+[INFO] 2026-12-02 13:06:23,946 Setting Date To: 28/09/2024
+[INFO] 2026-12-02 13:06:24,324 Date From confirmed: '30/08/2024'
+[INFO] 2026-12-02 13:06:24,325 Date To   confirmed: '28/09/2024'
+[INFO] 2026-12-02 13:06:24,326 Setting View Record to: 50
+[INFO] 2026-12-02 13:06:25,368 Executing FIR search
+[INFO] 2026-12-02 13:06:45,074 Search executed successfully
+[INFO] 2026-12-02 13:06:45,079 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:06:45,083 Total tbody rows (including header row): 32
+[INFO] 2026-12-02 13:06:47,779 Records extracted from page: 31
+[INFO] 2026-12-02 13:06:47,817 [INFO] FIR 694: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_8)
+[INFO] 2026-12-02 13:06:47,818 [INFO] FIR 694: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:06:50,128 [UNAVAILABLE] FIR 694: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2310ms
+[INFO] 2026-12-02 13:06:50,151 [11/399] FIR 0694/2024 | OK: 3 | Unavailable: 8 | Failed: 0 | Avg: 6.5s
+[INFO] 2026-12-02 13:06:52,178 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=3, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:06:52,179 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:06:55,891 Form reset complete
+[INFO] 2026-12-02 13:06:57,401 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:07:06,455 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:07:06,456 Loading Police Station options
+[INFO] 2026-12-02 13:07:07,169 Police Stations available: 33
+[INFO] 2026-12-02 13:07:07,169 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-12-02 13:07:08,205 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-12-02 13:07:08,205 Setting Date From: 30/08/2024
+[INFO] 2026-12-02 13:07:08,521 Setting Date To: 28/09/2024
+[INFO] 2026-12-02 13:07:08,844 Date From confirmed: '30/08/2024'
+[INFO] 2026-12-02 13:07:08,844 Date To   confirmed: '28/09/2024'
+[INFO] 2026-12-02 13:07:08,844 Setting View Record to: 50
+[INFO] 2026-12-02 13:07:09,873 Executing FIR search
+[INFO] 2026-12-02 13:07:20,761 Search executed successfully
+[INFO] 2026-12-02 13:07:20,765 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:07:20,769 Total tbody rows (including header row): 32
+[INFO] 2026-12-02 13:07:23,925 Records extracted from page: 31
+[INFO] 2026-12-02 13:07:23,952 [INFO] FIR 692: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_10)
+[INFO] 2026-12-02 13:07:23,953 [INFO] FIR 692: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:07:26,173 [UNAVAILABLE] FIR 692: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2220ms
+[INFO] 2026-12-02 13:07:26,204 [12/399] FIR 0692/2024 | OK: 3 | Unavailable: 9 | Failed: 0 | Avg: 6.1s
+[INFO] 2026-12-02 13:07:28,293 [INFO] FIR 684: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_17)
+[INFO] 2026-12-02 13:07:28,294 [INFO] FIR 684: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:07:32,563 [UNAVAILABLE] FIR 684: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4269ms
+[INFO] 2026-12-02 13:07:32,593 [13/399] FIR 0684/2024 | OK: 3 | Unavailable: 10 | Failed: 0 | Avg: 6.0s
+[INFO] 2026-12-02 13:07:34,609 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:07:34,609 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:07:38,296 Form reset complete
+[INFO] 2026-12-02 13:07:39,811 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:07:48,895 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:07:48,896 Loading Police Station options
+[INFO] 2026-12-02 13:07:49,249 Police Stations available: 33
+[INFO] 2026-12-02 13:07:49,249 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-12-02 13:07:50,277 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-12-02 13:07:50,277 Setting Date From: 30/08/2024
+[INFO] 2026-12-02 13:07:50,608 Setting Date To: 28/09/2024
+[INFO] 2026-12-02 13:07:50,930 Date From confirmed: '30/08/2024'
+[INFO] 2026-12-02 13:07:50,930 Date To   confirmed: '28/09/2024'
+[INFO] 2026-12-02 13:07:50,931 Setting View Record to: 50
+[INFO] 2026-12-02 13:07:51,946 Executing FIR search
+[INFO] 2026-12-02 13:08:03,066 Search executed successfully
+[INFO] 2026-12-02 13:08:03,069 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:08:03,072 Total tbody rows (including header row): 32
+[INFO] 2026-12-02 13:08:07,013 Records extracted from page: 31
+[INFO] 2026-12-02 13:08:07,051 [INFO] FIR 680: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_21)
+[INFO] 2026-12-02 13:08:07,052 [INFO] FIR 680: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:08:15,288 [INFO] FIR 680: Download started — filename='0680 Publish FIR.pdf', initiation=8235ms
+[INFO] 2026-12-02 13:08:15,289 [INFO] FIR 680: Saving PDF to downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_680.pdf
+[INFO] 2026-12-02 13:08:16,153 [INFO] FIR 680: Download completed — total elapsed=9100ms
+[INFO] 2026-12-02 13:08:16,153 [INFO] FIR 680: Validating PDF
+[INFO] 2026-12-02 13:08:16,176 [INFO] FIR 680: PDF verified successfully (169999 bytes, elapsed=9100ms)
+[INFO] 2026-12-02 13:08:16,200 [14/399] FIR 0680/2024 | OK: 4 | Unavailable: 10 | Failed: 0 | Avg: 6.2s
+[INFO] 2026-12-02 13:08:18,441 [INFO] FIR 677: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_24)
+[INFO] 2026-12-02 13:08:18,442 [INFO] FIR 677: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:08:33,748 [INFO] FIR 677: Download started — filename='0677 Publish FIR.pdf', initiation=15306ms
+[INFO] 2026-12-02 13:08:33,748 [INFO] FIR 677: Saving PDF to downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_677.pdf
+[INFO] 2026-12-02 13:08:34,036 [INFO] FIR 677: Download completed — total elapsed=15594ms
+[INFO] 2026-12-02 13:08:34,036 [INFO] FIR 677: Validating PDF
+[INFO] 2026-12-02 13:08:34,053 [INFO] FIR 677: PDF verified successfully (180616 bytes, elapsed=15594ms)
+[INFO] 2026-12-02 13:08:34,088 [15/399] FIR 0677/2024 | OK: 5 | Unavailable: 10 | Failed: 0 | Avg: 6.8s
+[INFO] 2026-12-02 13:08:36,136 [INFO] FIR 674: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_27)
+[INFO] 2026-12-02 13:08:36,137 [INFO] FIR 674: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:08:38,347 [UNAVAILABLE] FIR 674: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2209ms
+[INFO] 2026-12-02 13:08:38,372 [16/399] FIR 0674/2024 | OK: 5 | Unavailable: 11 | Failed: 0 | Avg: 6.5s
+[INFO] 2026-12-02 13:08:40,387 Loading batch: AHILYANAGAR / AHILYANAGAR CAMP POLICE STATION | 31/07/2024–29/08/2024 | Page 1 (1 MATCH FIRs)
+[INFO] 2026-12-02 13:08:40,388 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:08:44,080 Form reset complete
+[INFO] 2026-12-02 13:08:45,593 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:08:54,656 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:08:54,657 Loading Police Station options
+[INFO] 2026-12-02 13:08:54,971 Police Stations available: 33
+[INFO] 2026-12-02 13:08:54,971 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-12-02 13:08:55,996 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-12-02 13:08:55,997 Setting Date From: 31/07/2024
+[INFO] 2026-12-02 13:08:56,312 Setting Date To: 29/08/2024
+[INFO] 2026-12-02 13:08:56,632 Date From confirmed: '31/07/2024'
+[INFO] 2026-12-02 13:08:56,633 Date To   confirmed: '29/08/2024'
+[INFO] 2026-12-02 13:08:56,633 Setting View Record to: 50
+[INFO] 2026-12-02 13:08:57,648 Executing FIR search
+[INFO] 2026-12-02 13:09:09,151 Search executed successfully
+[INFO] 2026-12-02 13:09:09,154 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:09:09,162 Total tbody rows (including header row): 51
+[INFO] 2026-12-02 13:09:16,098 Records extracted from page: 50
+[INFO] 2026-12-02 13:09:16,146 [INFO] FIR 620: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_45)
+[INFO] 2026-12-02 13:09:16,147 [INFO] FIR 620: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:09:18,426 [UNAVAILABLE] FIR 620: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2279ms
+[INFO] 2026-12-02 13:09:18,451 [17/399] FIR 0620/2024 | OK: 5 | Unavailable: 12 | Failed: 0 | Avg: 6.3s
+[INFO] 2026-12-02 13:09:20,452 Loading batch: AHILYANAGAR / ASHVI | 01/01/2024–31/01/2024 | Page 1 (8 MATCH FIRs)
+[INFO] 2026-12-02 13:09:20,453 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:09:24,144 Form reset complete
+[INFO] 2026-12-02 13:09:25,673 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:09:34,831 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:09:34,836 Loading Police Station options
+[INFO] 2026-12-02 13:09:35,650 Police Stations available: 33
+[INFO] 2026-12-02 13:09:35,650 Selecting Police Station: ASHVI (value=19372029)
+[INFO] 2026-12-02 13:09:36,726 Police Station selected: ASHVI
+[INFO] 2026-12-02 13:09:36,727 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:09:37,130 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:09:37,457 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:09:37,457 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:09:37,457 Setting View Record to: 50
+[INFO] 2026-12-02 13:09:38,502 Executing FIR search
+[INFO] 2026-12-02 13:09:54,296 Search executed successfully
+[INFO] 2026-12-02 13:09:54,302 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:09:54,306 Total tbody rows (including header row): 22
+[INFO] 2026-12-02 13:09:56,719 Records extracted from page: 21
+[INFO] 2026-12-02 13:09:56,727 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=4, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:09:56,728 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:10:00,488 Form reset complete
+[INFO] 2026-12-02 13:10:01,999 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:10:11,087 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:10:11,088 Loading Police Station options
+[INFO] 2026-12-02 13:10:11,690 Police Stations available: 33
+[INFO] 2026-12-02 13:10:11,690 Selecting Police Station: ASHVI (value=19372029)
+[INFO] 2026-12-02 13:10:12,742 Police Station selected: ASHVI
+[INFO] 2026-12-02 13:10:12,762 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:10:13,133 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:10:13,478 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:10:13,479 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:10:13,480 Setting View Record to: 50
+[INFO] 2026-12-02 13:10:14,568 Executing FIR search
+[INFO] 2026-12-02 13:10:27,552 Search executed successfully
+[INFO] 2026-12-02 13:10:27,555 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:10:27,558 Total tbody rows (including header row): 22
+[INFO] 2026-12-02 13:10:30,064 Records extracted from page: 21
+[INFO] 2026-12-02 13:10:30,169 [INFO] FIR 20: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_3)
+[INFO] 2026-12-02 13:10:30,169 [INFO] FIR 20: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:10:45,088 [INFO] FIR 20: Download started — filename='0020 Publish FIR.pdf', initiation=14918ms
+[INFO] 2026-12-02 13:10:45,088 [INFO] FIR 20: Saving PDF to downloads\AHILYANAGAR_ASHVI_2024_20.pdf
+[INFO] 2026-12-02 13:10:45,440 [INFO] FIR 20: Download completed — total elapsed=15270ms
+[INFO] 2026-12-02 13:10:45,441 [INFO] FIR 20: Validating PDF
+[INFO] 2026-12-02 13:10:45,484 [INFO] FIR 20: PDF verified successfully (172920 bytes, elapsed=15270ms)
+[INFO] 2026-12-02 13:10:45,503 [18/399] FIR 0020/2024 | OK: 6 | Unavailable: 12 | Failed: 0 | Avg: 6.8s
+[INFO] 2026-12-02 13:10:47,554 [INFO] FIR 19: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_4)
+[INFO] 2026-12-02 13:10:47,555 [INFO] FIR 19: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:10:54,529 [INFO] FIR 19: Download started — filename='0019 Publish FIR.pdf', initiation=6974ms
+[INFO] 2026-12-02 13:10:54,529 [INFO] FIR 19: Saving PDF to downloads\AHILYANAGAR_ASHVI_2024_19.pdf
+[INFO] 2026-12-02 13:10:54,809 [INFO] FIR 19: Download completed — total elapsed=7254ms
+[INFO] 2026-12-02 13:10:54,810 [INFO] FIR 19: Validating PDF
+[INFO] 2026-12-02 13:10:54,831 [INFO] FIR 19: PDF verified successfully (171438 bytes, elapsed=7254ms)
+[INFO] 2026-12-02 13:10:54,852 [19/399] FIR 0019/2024 | OK: 7 | Unavailable: 12 | Failed: 0 | Avg: 6.8s
+[INFO] 2026-12-02 13:10:56,896 [INFO] FIR 18: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_5)
+[INFO] 2026-12-02 13:10:56,897 [INFO] FIR 18: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:11:05,482 [INFO] FIR 18: Download started — filename='0018 Publish FIR.pdf', initiation=8585ms
+[INFO] 2026-12-02 13:11:05,483 [INFO] FIR 18: Saving PDF to downloads\AHILYANAGAR_ASHVI_2024_18.pdf
+[INFO] 2026-12-02 13:11:11,611 [INFO] FIR 18: Download completed — total elapsed=14714ms
+[INFO] 2026-12-02 13:11:11,611 [INFO] FIR 18: Validating PDF
+[INFO] 2026-12-02 13:11:11,645 [INFO] FIR 18: PDF verified successfully (172965 bytes, elapsed=14714ms)
+[INFO] 2026-12-02 13:11:11,711 [20/399] FIR 0018/2024 | OK: 8 | Unavailable: 12 | Failed: 0 | Avg: 7.2s
+[INFO] 2026-12-02 13:11:13,965 [INFO] FIR 17: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_6)
+[INFO] 2026-12-02 13:11:13,966 [INFO] FIR 17: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:11:19,241 [UNAVAILABLE] FIR 17: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 5276ms
+[INFO] 2026-12-02 13:11:19,291 [21/399] FIR 0017/2024 | OK: 8 | Unavailable: 13 | Failed: 0 | Avg: 7.1s
+[INFO] 2026-12-02 13:11:21,673 [INFO] FIR 16: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_7)
+[INFO] 2026-12-02 13:11:21,723 [INFO] FIR 16: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:11:24,923 [UNAVAILABLE] FIR 16: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3200ms
+[INFO] 2026-12-02 13:11:25,585 [22/399] FIR 0016/2024 | OK: 8 | Unavailable: 14 | Failed: 0 | Avg: 6.9s
+[INFO] 2026-12-02 13:11:27,707 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=5, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:11:27,759 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:11:31,819 Form reset complete
+[INFO] 2026-12-02 13:11:33,329 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:11:42,541 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:11:42,792 Loading Police Station options
+[INFO] 2026-12-02 13:11:45,002 Police Stations available: 33
+[INFO] 2026-12-02 13:11:45,003 Selecting Police Station: ASHVI (value=19372029)
+[INFO] 2026-12-02 13:11:46,034 Police Station selected: ASHVI
+[INFO] 2026-12-02 13:11:46,087 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:11:46,518 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:11:46,892 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:11:46,900 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:11:46,904 Setting View Record to: 50
+[INFO] 2026-12-02 13:11:48,014 Executing FIR search
+[INFO] 2026-12-02 13:12:02,102 Search executed successfully
+[INFO] 2026-12-02 13:12:02,112 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:12:02,119 Total tbody rows (including header row): 22
+[INFO] 2026-12-02 13:12:05,915 Records extracted from page: 21
+[INFO] 2026-12-02 13:12:05,946 [INFO] FIR 15: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_8)
+[INFO] 2026-12-02 13:12:05,948 [INFO] FIR 15: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:12:09,196 [UNAVAILABLE] FIR 15: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3247ms
+[INFO] 2026-12-02 13:12:09,436 [23/399] FIR 0015/2024 | OK: 8 | Unavailable: 15 | Failed: 0 | Avg: 6.8s
+[INFO] 2026-12-02 13:12:11,853 [INFO] FIR 14: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_9)
+[INFO] 2026-12-02 13:12:11,883 [INFO] FIR 14: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:12:16,508 [UNAVAILABLE] FIR 14: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4625ms
+[INFO] 2026-12-02 13:12:16,550 [24/399] FIR 0014/2024 | OK: 8 | Unavailable: 16 | Failed: 0 | Avg: 6.7s
+[INFO] 2026-12-02 13:12:18,615 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:12:18,620 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:12:22,534 Form reset complete
+[INFO] 2026-12-02 13:12:24,114 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:12:33,293 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:12:33,296 Loading Police Station options
+[INFO] 2026-12-02 13:12:33,846 Police Stations available: 33
+[INFO] 2026-12-02 13:12:33,847 Selecting Police Station: ASHVI (value=19372029)
+[INFO] 2026-12-02 13:12:34,865 Police Station selected: ASHVI
+[INFO] 2026-12-02 13:12:34,866 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:12:35,255 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:12:35,610 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:12:35,611 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:12:35,612 Setting View Record to: 50
+[INFO] 2026-12-02 13:12:36,664 Executing FIR search
+[INFO] 2026-12-02 13:12:49,879 Search executed successfully
+[INFO] 2026-12-02 13:12:49,891 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:12:49,908 Total tbody rows (including header row): 22
+[INFO] 2026-12-02 13:12:55,703 Records extracted from page: 21
+[INFO] 2026-12-02 13:12:55,743 [INFO] FIR 4: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_17)
+[INFO] 2026-12-02 13:12:55,744 [INFO] FIR 4: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:12:59,007 [UNAVAILABLE] FIR 4: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3262ms
+[INFO] 2026-12-02 13:12:59,037 [25/399] FIR 0004/2024 | OK: 8 | Unavailable: 17 | Failed: 0 | Avg: 6.5s
+[INFO] 2026-12-02 13:13:01,058 Loading batch: AHILYANAGAR / BELWANDI | 01/01/2024–31/01/2024 | Page 1 (7 MATCH FIRs)
+[INFO] 2026-12-02 13:13:01,059 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:13:04,797 Form reset complete
+[INFO] 2026-12-02 13:13:06,316 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:13:15,523 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:13:15,656 Loading Police Station options
+[INFO] 2026-12-02 13:13:16,758 Police Stations available: 33
+[INFO] 2026-12-02 13:13:16,759 Selecting Police Station: BELWANDI (value=19372027)
+[INFO] 2026-12-02 13:13:17,796 Police Station selected: BELWANDI
+[INFO] 2026-12-02 13:13:17,817 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:13:18,179 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:13:18,492 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:13:18,492 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:13:18,492 Setting View Record to: 50
+[INFO] 2026-12-02 13:13:19,514 Executing FIR search
+[INFO] 2026-12-02 13:13:34,420 Search executed successfully
+[INFO] 2026-12-02 13:13:34,431 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:13:34,438 Total tbody rows (including header row): 39
+[INFO] 2026-12-02 13:13:41,949 Records extracted from page: 38
+[INFO] 2026-12-02 13:13:41,987 [INFO] FIR 26: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_13)
+[INFO] 2026-12-02 13:13:41,988 [INFO] FIR 26: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:13:44,259 [UNAVAILABLE] FIR 26: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2271ms
+[INFO] 2026-12-02 13:13:44,283 [26/399] FIR 0026/2024 | OK: 8 | Unavailable: 18 | Failed: 0 | Avg: 6.4s
+[INFO] 2026-12-02 13:13:46,310 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:13:46,311 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:13:50,100 Form reset complete
+[INFO] 2026-12-02 13:13:51,627 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:14:00,788 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:14:00,817 Loading Police Station options
+[INFO] 2026-12-02 13:14:01,812 Police Stations available: 33
+[INFO] 2026-12-02 13:14:01,856 Selecting Police Station: BELWANDI (value=19372027)
+[INFO] 2026-12-02 13:14:03,000 Police Station selected: BELWANDI
+[INFO] 2026-12-02 13:14:03,003 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:14:03,324 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:14:03,675 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:14:03,676 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:14:03,677 Setting View Record to: 50
+[INFO] 2026-12-02 13:14:04,703 Executing FIR search
+[INFO] 2026-12-02 13:14:16,055 Search executed successfully
+[INFO] 2026-12-02 13:14:16,058 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:14:16,062 Total tbody rows (including header row): 39
+[INFO] 2026-12-02 13:14:23,855 Records extracted from page: 38
+[INFO] 2026-12-02 13:14:23,896 [INFO] FIR 23: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_16)
+[INFO] 2026-12-02 13:14:23,906 [INFO] FIR 23: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:14:27,223 [UNAVAILABLE] FIR 23: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3317ms
+[INFO] 2026-12-02 13:14:27,292 [27/399] FIR 0023/2024 | OK: 8 | Unavailable: 19 | Failed: 0 | Avg: 6.3s
+[INFO] 2026-12-02 13:14:29,538 [INFO] FIR 20: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_18)
+[INFO] 2026-12-02 13:14:29,540 [INFO] FIR 20: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:14:33,798 [UNAVAILABLE] FIR 20: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4257ms
+[INFO] 2026-12-02 13:14:34,039 [28/399] FIR 0020/2024 | OK: 8 | Unavailable: 20 | Failed: 0 | Avg: 6.2s
+[INFO] 2026-12-02 13:14:36,085 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:14:36,086 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:14:42,950 Form reset complete
+[INFO] 2026-12-02 13:14:44,467 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:14:53,557 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:14:53,557 Loading Police Station options
+[INFO] 2026-12-02 13:14:53,936 Police Stations available: 33
+[INFO] 2026-12-02 13:14:53,937 Selecting Police Station: BELWANDI (value=19372027)
+[INFO] 2026-12-02 13:14:54,962 Police Station selected: BELWANDI
+[INFO] 2026-12-02 13:14:54,965 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:14:55,271 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:14:55,614 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:14:55,614 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:14:55,616 Setting View Record to: 50
+[INFO] 2026-12-02 13:14:56,663 Executing FIR search
+[INFO] 2026-12-02 13:15:10,436 Search executed successfully
+[INFO] 2026-12-02 13:15:10,441 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:15:10,445 Total tbody rows (including header row): 39
+[INFO] 2026-12-02 13:15:17,394 Records extracted from page: 38
+[INFO] 2026-12-02 13:15:17,425 [INFO] FIR 12: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_26)
+[INFO] 2026-12-02 13:15:17,429 [INFO] FIR 12: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:15:20,792 [UNAVAILABLE] FIR 12: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3363ms
+[INFO] 2026-12-02 13:15:20,831 [29/399] FIR 0012/2024 | OK: 8 | Unavailable: 21 | Failed: 0 | Avg: 6.1s
+[INFO] 2026-12-02 13:15:22,945 [INFO] FIR 11: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_27)
+[INFO] 2026-12-02 13:15:22,947 [INFO] FIR 11: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:15:27,281 [UNAVAILABLE] FIR 11: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4334ms
+[INFO] 2026-12-02 13:15:27,320 [30/399] FIR 0011/2024 | OK: 8 | Unavailable: 22 | Failed: 0 | Avg: 6.0s
+[INFO] 2026-12-02 13:15:29,506 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:15:29,549 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:15:33,516 Form reset complete
+[INFO] 2026-12-02 13:15:35,057 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:15:44,342 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:15:44,368 Loading Police Station options
+[INFO] 2026-12-02 13:15:45,456 Police Stations available: 33
+[INFO] 2026-12-02 13:15:45,460 Selecting Police Station: BELWANDI (value=19372027)
+[INFO] 2026-12-02 13:15:46,490 Police Station selected: BELWANDI
+[INFO] 2026-12-02 13:15:46,494 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:15:46,834 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:15:47,151 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:15:47,152 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:15:47,153 Setting View Record to: 50
+[INFO] 2026-12-02 13:15:48,174 Executing FIR search
+[INFO] 2026-12-02 13:16:00,560 Search executed successfully
+[INFO] 2026-12-02 13:16:00,565 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:16:00,572 Total tbody rows (including header row): 39
+[INFO] 2026-12-02 13:16:06,151 Records extracted from page: 38
+[INFO] 2026-12-02 13:16:06,181 [INFO] FIR 7: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_31)
+[INFO] 2026-12-02 13:16:06,183 [INFO] FIR 7: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:16:09,528 [UNAVAILABLE] FIR 7: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3345ms
+[INFO] 2026-12-02 13:16:09,575 [31/399] FIR 0007/2024 | OK: 8 | Unavailable: 23 | Failed: 0 | Avg: 5.9s
+[INFO] 2026-12-02 13:16:11,687 [INFO] FIR 6: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_32)
+[INFO] 2026-12-02 13:16:11,688 [INFO] FIR 6: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:16:16,245 [UNAVAILABLE] FIR 6: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4557ms
+[INFO] 2026-12-02 13:16:16,277 [32/399] FIR 0006/2024 | OK: 8 | Unavailable: 24 | Failed: 0 | Avg: 5.9s
+[INFO] 2026-12-02 13:16:18,290 Loading batch: AHILYANAGAR / GHARGAON | 01/01/2024–31/01/2024 | Page 1 (5 MATCH FIRs)
+[INFO] 2026-12-02 13:16:18,292 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:16:22,070 Form reset complete
+[INFO] 2026-12-02 13:16:23,578 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:16:32,753 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:16:32,899 Loading Police Station options
+[INFO] 2026-12-02 13:16:33,818 Police Stations available: 33
+[INFO] 2026-12-02 13:16:33,820 Selecting Police Station: GHARGAON (value=19372026)
+[INFO] 2026-12-02 13:16:34,855 Police Station selected: GHARGAON
+[INFO] 2026-12-02 13:16:34,863 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:16:35,199 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:16:35,581 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:16:35,608 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:16:35,609 Setting View Record to: 50
+[INFO] 2026-12-02 13:16:36,657 Executing FIR search
+[INFO] 2026-12-02 13:16:54,049 Search executed successfully
+[INFO] 2026-12-02 13:16:54,065 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:16:54,075 Total tbody rows (including header row): 27
+[INFO] 2026-12-02 13:16:59,231 Records extracted from page: 26
+[INFO] 2026-12-02 13:16:59,255 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:16:59,265 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:17:03,130 Form reset complete
+[INFO] 2026-12-02 13:17:04,662 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:17:13,787 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:17:13,841 Loading Police Station options
+[INFO] 2026-12-02 13:17:14,215 Police Stations available: 33
+[INFO] 2026-12-02 13:17:14,219 Selecting Police Station: GHARGAON (value=19372026)
+[INFO] 2026-12-02 13:17:15,254 Police Station selected: GHARGAON
+[INFO] 2026-12-02 13:17:15,301 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:17:15,692 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:17:16,025 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:17:16,027 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:17:16,038 Setting View Record to: 50
+[INFO] 2026-12-02 13:17:17,060 Executing FIR search
+[INFO] 2026-12-02 13:17:29,409 Search executed successfully
+[INFO] 2026-12-02 13:17:29,413 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:17:29,418 Total tbody rows (including header row): 27
+[INFO] 2026-12-02 13:17:32,778 Records extracted from page: 26
+[INFO] 2026-12-02 13:17:32,817 [INFO] FIR 20: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_6)
+[INFO] 2026-12-02 13:17:32,819 [INFO] FIR 20: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:17:35,671 [UNAVAILABLE] FIR 20: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2852ms
+[INFO] 2026-12-02 13:17:36,570 [33/399] FIR 0020/2024 | OK: 8 | Unavailable: 25 | Failed: 0 | Avg: 5.8s
+[INFO] 2026-12-02 13:17:38,770 [INFO] FIR 16: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_10)
+[INFO] 2026-12-02 13:17:38,778 [INFO] FIR 16: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:17:42,476 [UNAVAILABLE] FIR 16: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3698ms
+[INFO] 2026-12-02 13:17:42,859 [34/399] FIR 0016/2024 | OK: 8 | Unavailable: 26 | Failed: 0 | Avg: 5.8s
+[INFO] 2026-12-02 13:17:45,197 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:17:45,218 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:17:48,940 Form reset complete
+[INFO] 2026-12-02 13:17:50,445 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:17:59,535 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:17:59,551 Loading Police Station options
+[INFO] 2026-12-02 13:18:00,014 Police Stations available: 33
+[INFO] 2026-12-02 13:18:00,018 Selecting Police Station: GHARGAON (value=19372026)
+[INFO] 2026-12-02 13:18:01,031 Police Station selected: GHARGAON
+[INFO] 2026-12-02 13:18:01,046 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:18:01,362 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:18:01,696 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:18:01,703 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:18:01,714 Setting View Record to: 50
+[INFO] 2026-12-02 13:18:02,729 Executing FIR search
+[INFO] 2026-12-02 13:18:16,014 Search executed successfully
+[INFO] 2026-12-02 13:18:16,019 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:18:16,026 Total tbody rows (including header row): 27
+[INFO] 2026-12-02 13:18:19,403 Records extracted from page: 26
+[INFO] 2026-12-02 13:18:19,441 [INFO] FIR 8: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_18)
+[INFO] 2026-12-02 13:18:19,442 [INFO] FIR 8: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:18:22,707 [UNAVAILABLE] FIR 8: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3264ms
+[INFO] 2026-12-02 13:18:22,774 [35/399] FIR 0008/2024 | OK: 8 | Unavailable: 27 | Failed: 0 | Avg: 5.7s
+[INFO] 2026-12-02 13:18:24,888 [INFO] FIR 7: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_19)
+[INFO] 2026-12-02 13:18:24,890 [INFO] FIR 7: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:18:29,260 [UNAVAILABLE] FIR 7: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4371ms
+[INFO] 2026-12-02 13:18:30,363 [36/399] FIR 0007/2024 | OK: 8 | Unavailable: 28 | Failed: 0 | Avg: 5.6s
+[INFO] 2026-12-02 13:18:32,391 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:18:32,393 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:18:36,556 Form reset complete
+[INFO] 2026-12-02 13:18:38,059 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:18:47,148 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:18:47,148 Loading Police Station options
+[INFO] 2026-12-02 13:18:47,417 Police Stations available: 33
+[INFO] 2026-12-02 13:18:47,417 Selecting Police Station: GHARGAON (value=19372026)
+[INFO] 2026-12-02 13:18:48,429 Police Station selected: GHARGAON
+[INFO] 2026-12-02 13:18:48,429 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:18:48,759 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:18:49,074 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:18:49,074 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:18:49,075 Setting View Record to: 50
+[INFO] 2026-12-02 13:18:50,091 Executing FIR search
+[INFO] 2026-12-02 13:19:03,505 Search executed successfully
+[INFO] 2026-12-02 13:19:03,508 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:19:03,512 Total tbody rows (including header row): 27
+[INFO] 2026-12-02 13:19:06,656 Records extracted from page: 26
+[INFO] 2026-12-02 13:19:06,685 [INFO] FIR 5: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_21)
+[INFO] 2026-12-02 13:19:06,689 [INFO] FIR 5: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:19:09,979 [UNAVAILABLE] FIR 5: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3289ms
+[INFO] 2026-12-02 13:19:10,033 [37/399] FIR 0005/2024 | OK: 8 | Unavailable: 29 | Failed: 0 | Avg: 5.6s
+[INFO] 2026-12-02 13:19:12,037 Loading batch: AHILYANAGAR / KHARDA | 01/01/2024–31/01/2024 | Page 1 (3 MATCH FIRs)
+[INFO] 2026-12-02 13:19:12,037 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:19:16,047 Form reset complete
+[INFO] 2026-12-02 13:19:17,598 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:19:26,955 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:19:26,957 Loading Police Station options
+[INFO] 2026-12-02 13:19:27,210 Police Stations available: 33
+[INFO] 2026-12-02 13:19:27,210 Selecting Police Station: KHARDA (value=19372038)
+[INFO] 2026-12-02 13:19:28,230 Police Station selected: KHARDA
+[INFO] 2026-12-02 13:19:28,231 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:19:28,544 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:19:28,860 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:19:28,861 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:19:28,861 Setting View Record to: 50
+[INFO] 2026-12-02 13:19:29,882 Executing FIR search
+[INFO] 2026-12-02 13:19:47,159 Search executed successfully
+[INFO] 2026-12-02 13:19:47,164 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:19:47,171 Total tbody rows (including header row): 21
+[INFO] 2026-12-02 13:19:49,404 Records extracted from page: 20
+[INFO] 2026-12-02 13:19:49,465 [INFO] FIR 11: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_9)
+[INFO] 2026-12-02 13:19:49,468 [INFO] FIR 11: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:19:51,647 [UNAVAILABLE] FIR 11: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2181ms
+[INFO] 2026-12-02 13:19:51,673 [38/399] FIR 0011/2024 | OK: 8 | Unavailable: 30 | Failed: 0 | Avg: 5.5s
+[INFO] 2026-12-02 13:19:53,745 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:19:53,746 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:19:57,867 Form reset complete
+[INFO] 2026-12-02 13:19:59,388 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:20:08,583 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:20:08,584 Loading Police Station options
+[INFO] 2026-12-02 13:20:08,931 Police Stations available: 33
+[INFO] 2026-12-02 13:20:08,931 Selecting Police Station: KHARDA (value=19372038)
+[INFO] 2026-12-02 13:20:09,954 Police Station selected: KHARDA
+[INFO] 2026-12-02 13:20:09,954 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:20:10,268 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:20:10,602 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:20:10,606 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:20:10,607 Setting View Record to: 50
+[INFO] 2026-12-02 13:20:11,656 Executing FIR search
+[INFO] 2026-12-02 13:20:24,887 Search executed successfully
+[INFO] 2026-12-02 13:20:24,890 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:20:24,897 Total tbody rows (including header row): 21
+[INFO] 2026-12-02 13:20:27,318 Records extracted from page: 20
+[INFO] 2026-12-02 13:20:27,365 [INFO] FIR 4: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_16)
+[INFO] 2026-12-02 13:20:27,366 [INFO] FIR 4: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:20:30,315 [UNAVAILABLE] FIR 4: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2949ms
+[INFO] 2026-12-02 13:20:30,455 [39/399] FIR 0004/2024 | OK: 8 | Unavailable: 31 | Failed: 0 | Avg: 5.4s
+[INFO] 2026-12-02 13:20:32,586 [INFO] FIR 3: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_17)
+[INFO] 2026-12-02 13:20:32,587 [INFO] FIR 3: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:20:37,424 [UNAVAILABLE] FIR 3: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4837ms
+[INFO] 2026-12-02 13:20:37,531 [40/399] FIR 0003/2024 | OK: 8 | Unavailable: 32 | Failed: 0 | Avg: 5.4s
+[INFO] 2026-12-02 13:20:39,548 Loading batch: AHILYANAGAR / KOPARGAON RURAL POLICE STATION | 01/01/2024–31/01/2024 | Page 1 (1 MATCH FIRs)
+[INFO] 2026-12-02 13:20:39,550 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:20:43,451 Form reset complete
+[INFO] 2026-12-02 13:20:44,980 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:20:54,297 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:20:54,385 Loading Police Station options
+[INFO] 2026-12-02 13:20:54,867 Police Stations available: 33
+[INFO] 2026-12-02 13:20:54,867 Selecting Police Station: KOPARGAON RURAL POLICE STATION (value=19372028)
+[INFO] 2026-12-02 13:20:55,893 Police Station selected: KOPARGAON RURAL POLICE STATION
+[INFO] 2026-12-02 13:20:55,894 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:20:56,202 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:20:56,533 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:20:56,533 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:20:56,534 Setting View Record to: 50
+[INFO] 2026-12-02 13:20:57,552 Executing FIR search
+[INFO] 2026-12-02 13:21:14,933 Search executed successfully
+[INFO] 2026-12-02 13:21:14,938 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:21:14,975 Total tbody rows (including header row): 24
+[INFO] 2026-12-02 13:21:18,168 Records extracted from page: 23
+[INFO] 2026-12-02 13:21:18,177 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:21:18,180 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:21:22,210 Form reset complete
+[INFO] 2026-12-02 13:21:23,723 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:21:32,819 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:21:32,819 Loading Police Station options
+[INFO] 2026-12-02 13:21:33,187 Police Stations available: 33
+[INFO] 2026-12-02 13:21:33,187 Selecting Police Station: KOPARGAON RURAL POLICE STATION (value=19372028)
+[INFO] 2026-12-02 13:21:34,206 Police Station selected: KOPARGAON RURAL POLICE STATION
+[INFO] 2026-12-02 13:21:34,208 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:21:34,532 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:21:34,843 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:21:34,844 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:21:34,844 Setting View Record to: 50
+[INFO] 2026-12-02 13:21:35,855 Executing FIR search
+[INFO] 2026-12-02 13:21:50,016 Search executed successfully
+[INFO] 2026-12-02 13:21:50,038 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:21:50,050 Total tbody rows (including header row): 24
+[INFO] 2026-12-02 13:21:52,890 Records extracted from page: 23
+[INFO] 2026-12-02 13:21:52,974 [INFO] FIR 15: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_9)
+[INFO] 2026-12-02 13:21:52,975 [INFO] FIR 15: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:21:55,225 [UNAVAILABLE] FIR 15: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2250ms
+[INFO] 2026-12-02 13:21:55,391 [41/399] FIR 0015/2024 | OK: 8 | Unavailable: 33 | Failed: 0 | Avg: 5.3s
+[INFO] 2026-12-02 13:21:57,406 Loading batch: AHILYANAGAR / KOPERGAON | 01/01/2024–31/01/2024 | Page 1 (5 MATCH FIRs)
+[INFO] 2026-12-02 13:21:57,407 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:22:01,413 Form reset complete
+[INFO] 2026-12-02 13:22:02,918 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:22:12,005 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:22:12,007 Loading Police Station options
+[INFO] 2026-12-02 13:22:12,271 Police Stations available: 33
+[INFO] 2026-12-02 13:22:12,271 Selecting Police Station: KOPERGAON (value=19372007)
+[INFO] 2026-12-02 13:22:13,283 Police Station selected: KOPERGAON
+[INFO] 2026-12-02 13:22:13,286 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:22:13,597 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:22:13,914 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:22:13,914 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:22:13,915 Setting View Record to: 50
+[INFO] 2026-12-02 13:22:14,936 Executing FIR search
+[INFO] 2026-12-02 13:22:28,528 Search executed successfully
+[INFO] 2026-12-02 13:22:28,531 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:22:28,535 Total tbody rows (including header row): 43
+[INFO] 2026-12-02 13:22:32,060 Records extracted from page: 42
+[INFO] 2026-12-02 13:22:32,222 [INFO] FIR 41: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_3)
+[INFO] 2026-12-02 13:22:32,223 [INFO] FIR 41: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:22:35,861 [UNAVAILABLE] FIR 41: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3637ms
+[INFO] 2026-12-02 13:22:35,936 [42/399] FIR 0041/2024 | OK: 8 | Unavailable: 34 | Failed: 0 | Avg: 5.3s
+[INFO] 2026-12-02 13:22:37,978 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:22:38,022 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:22:42,314 Form reset complete
+[INFO] 2026-12-02 13:22:43,821 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:22:52,882 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:22:52,883 Loading Police Station options
+[INFO] 2026-12-02 13:22:53,140 Police Stations available: 33
+[INFO] 2026-12-02 13:22:53,140 Selecting Police Station: KOPERGAON (value=19372007)
+[INFO] 2026-12-02 13:22:54,162 Police Station selected: KOPERGAON
+[INFO] 2026-12-02 13:22:54,163 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:22:54,475 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:22:54,800 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:22:54,801 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:22:54,802 Setting View Record to: 50
+[INFO] 2026-12-02 13:22:55,830 Executing FIR search
+[INFO] 2026-12-02 13:23:07,249 Search executed successfully
+[INFO] 2026-12-02 13:23:07,252 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:23:07,256 Total tbody rows (including header row): 43
+[INFO] 2026-12-02 13:23:10,532 Records extracted from page: 42
+[INFO] 2026-12-02 13:23:10,598 [INFO] FIR 32: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_12)
+[INFO] 2026-12-02 13:23:10,600 [INFO] FIR 32: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:23:13,875 [UNAVAILABLE] FIR 32: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3275ms
+[INFO] 2026-12-02 13:23:13,936 [43/399] FIR 0032/2024 | OK: 8 | Unavailable: 35 | Failed: 0 | Avg: 5.2s
+[INFO] 2026-12-02 13:23:16,025 [INFO] FIR 31: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_13)
+[INFO] 2026-12-02 13:23:16,026 [INFO] FIR 31: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:23:20,294 [UNAVAILABLE] FIR 31: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4268ms
+[INFO] 2026-12-02 13:23:20,323 [44/399] FIR 0031/2024 | OK: 8 | Unavailable: 36 | Failed: 0 | Avg: 5.2s
+[INFO] 2026-12-02 13:23:22,349 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:23:22,349 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:23:26,407 Form reset complete
+[INFO] 2026-12-02 13:23:27,918 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:23:37,030 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:23:37,031 Loading Police Station options
+[INFO] 2026-12-02 13:23:37,263 Police Stations available: 33
+[INFO] 2026-12-02 13:23:37,263 Selecting Police Station: KOPERGAON (value=19372007)
+[INFO] 2026-12-02 13:23:38,301 Police Station selected: KOPERGAON
+[INFO] 2026-12-02 13:23:38,333 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:23:38,658 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:23:38,979 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:23:38,979 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:23:38,979 Setting View Record to: 50
+[INFO] 2026-12-02 13:23:40,000 Executing FIR search
+[INFO] 2026-12-02 13:23:52,388 Search executed successfully
+[INFO] 2026-12-02 13:23:52,392 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:23:52,396 Total tbody rows (including header row): 43
+[INFO] 2026-12-02 13:23:57,739 Records extracted from page: 42
+[INFO] 2026-12-02 13:23:57,779 [INFO] FIR 25: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_19)
+[INFO] 2026-12-02 13:23:57,782 [INFO] FIR 25: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:23:59,987 [UNAVAILABLE] FIR 25: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2205ms
+[INFO] 2026-12-02 13:24:00,022 [45/399] FIR 0025/2024 | OK: 8 | Unavailable: 37 | Failed: 0 | Avg: 5.2s
+[INFO] 2026-12-02 13:24:02,090 [INFO] FIR 2: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_40)
+[INFO] 2026-12-02 13:24:02,091 [INFO] FIR 2: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:24:06,361 [UNAVAILABLE] FIR 2: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4270ms
+[INFO] 2026-12-02 13:24:06,418 [46/399] FIR 0002/2024 | OK: 8 | Unavailable: 38 | Failed: 0 | Avg: 5.1s
+[INFO] 2026-12-02 13:24:08,429 Loading batch: AHILYANAGAR / LONI | 01/01/2024–31/01/2024 | Page 1 (2 MATCH FIRs)
+[INFO] 2026-12-02 13:24:08,430 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:24:12,130 Form reset complete
+[INFO] 2026-12-02 13:24:13,680 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:24:22,743 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:24:22,743 Loading Police Station options
+[INFO] 2026-12-02 13:24:23,316 Police Stations available: 33
+[INFO] 2026-12-02 13:24:23,326 Selecting Police Station: LONI (value=19372021)
+[INFO] 2026-12-02 13:24:24,373 Police Station selected: LONI
+[INFO] 2026-12-02 13:24:24,374 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:24:24,697 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:24:25,017 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:24:25,018 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:24:25,018 Setting View Record to: 50
+[INFO] 2026-12-02 13:24:26,039 Executing FIR search
+[INFO] 2026-12-02 13:24:38,789 Search executed successfully
+[INFO] 2026-12-02 13:24:38,793 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:24:38,808 Total tbody rows (including header row): 41
+[INFO] 2026-12-02 13:24:42,779 Records extracted from page: 40
+[INFO] 2026-12-02 13:24:42,797 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:24:42,805 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:24:46,548 Form reset complete
+[INFO] 2026-12-02 13:24:48,060 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:24:57,156 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:24:57,157 Loading Police Station options
+[INFO] 2026-12-02 13:24:57,421 Police Stations available: 33
+[INFO] 2026-12-02 13:24:57,421 Selecting Police Station: LONI (value=19372021)
+[INFO] 2026-12-02 13:24:58,436 Police Station selected: LONI
+[INFO] 2026-12-02 13:24:58,437 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:24:58,749 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:24:59,065 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:24:59,065 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:24:59,065 Setting View Record to: 50
+[INFO] 2026-12-02 13:25:00,102 Executing FIR search
+[INFO] 2026-12-02 13:25:11,068 Search executed successfully
+[INFO] 2026-12-02 13:25:11,071 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:25:11,076 Total tbody rows (including header row): 41
+[INFO] 2026-12-02 13:25:14,500 Records extracted from page: 40
+[INFO] 2026-12-02 13:25:14,528 [INFO] FIR 28: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_13)
+[INFO] 2026-12-02 13:25:14,529 [INFO] FIR 28: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:25:16,755 [UNAVAILABLE] FIR 28: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2225ms
+[INFO] 2026-12-02 13:25:16,797 [47/399] FIR 0028/2024 | OK: 8 | Unavailable: 39 | Failed: 0 | Avg: 5.1s
+[INFO] 2026-12-02 13:25:18,881 [INFO] FIR 8: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_32)
+[INFO] 2026-12-02 13:25:18,881 [INFO] FIR 8: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:25:23,172 [UNAVAILABLE] FIR 8: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4290ms
+[INFO] 2026-12-02 13:25:23,211 [48/399] FIR 0008/2024 | OK: 8 | Unavailable: 40 | Failed: 0 | Avg: 5.1s
+[INFO] 2026-12-02 13:25:25,226 Loading batch: AHILYANAGAR / MIRAJGAON | 01/01/2024–31/01/2024 | Page 1 (7 MATCH FIRs)
+[INFO] 2026-12-02 13:25:25,227 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:25:28,950 Form reset complete
+[INFO] 2026-12-02 13:25:30,465 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:25:39,575 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:25:39,576 Loading Police Station options
+[INFO] 2026-12-02 13:25:39,848 Police Stations available: 33
+[INFO] 2026-12-02 13:25:39,848 Selecting Police Station: MIRAJGAON (value=19372037)
+[INFO] 2026-12-02 13:25:40,884 Police Station selected: MIRAJGAON
+[INFO] 2026-12-02 13:25:40,884 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:25:41,198 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:25:41,516 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:25:41,516 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:25:41,517 Setting View Record to: 50
+[INFO] 2026-12-02 13:25:42,535 Executing FIR search
+[INFO] 2026-12-02 13:26:07,440 Search executed successfully
+[INFO] 2026-12-02 13:26:07,444 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:26:07,449 Total tbody rows (including header row): 40
+[INFO] 2026-12-02 13:26:10,969 Records extracted from page: 39
+[INFO] 2026-12-02 13:26:10,985 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:26:10,985 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:26:14,659 Form reset complete
+[INFO] 2026-12-02 13:26:16,179 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:26:25,255 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:26:25,256 Loading Police Station options
+[INFO] 2026-12-02 13:26:25,530 Police Stations available: 33
+[INFO] 2026-12-02 13:26:25,530 Selecting Police Station: MIRAJGAON (value=19372037)
+[INFO] 2026-12-02 13:26:26,548 Police Station selected: MIRAJGAON
+[INFO] 2026-12-02 13:26:26,549 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:26:26,857 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:26:27,178 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:26:27,180 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:26:27,181 Setting View Record to: 50
+[INFO] 2026-12-02 13:26:28,233 Executing FIR search
+[INFO] 2026-12-02 13:26:41,315 Search executed successfully
+[INFO] 2026-12-02 13:26:41,318 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:26:41,327 Total tbody rows (including header row): 40
+[INFO] 2026-12-02 13:26:46,431 Records extracted from page: 39
+[INFO] 2026-12-02 13:26:46,464 [INFO] FIR 30: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_9)
+[INFO] 2026-12-02 13:26:46,464 [INFO] FIR 30: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:26:48,985 [UNAVAILABLE] FIR 30: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2521ms
+[INFO] 2026-12-02 13:26:49,030 [49/399] FIR 0030/2024 | OK: 8 | Unavailable: 41 | Failed: 0 | Avg: 5.0s
+[INFO] 2026-12-02 13:26:51,122 [INFO] FIR 29: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_10)
+[INFO] 2026-12-02 13:26:51,124 [INFO] FIR 29: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:26:54,823 [UNAVAILABLE] FIR 29: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3699ms
+[INFO] 2026-12-02 13:26:54,866 [50/399] FIR 0029/2024 | OK: 8 | Unavailable: 42 | Failed: 0 | Avg: 5.0s
+[INFO] 2026-12-02 13:26:56,905 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:26:56,905 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:27:00,973 Form reset complete
+[INFO] 2026-12-02 13:27:02,606 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:27:11,876 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:27:11,876 Loading Police Station options
+[INFO] 2026-12-02 13:27:12,193 Police Stations available: 33
+[INFO] 2026-12-02 13:27:12,194 Selecting Police Station: MIRAJGAON (value=19372037)
+[INFO] 2026-12-02 13:27:13,216 Police Station selected: MIRAJGAON
+[INFO] 2026-12-02 13:27:13,217 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:27:13,528 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:27:13,844 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:27:13,844 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:27:13,844 Setting View Record to: 50
+[INFO] 2026-12-02 13:27:14,864 Executing FIR search
+[INFO] 2026-12-02 13:27:27,930 Search executed successfully
+[INFO] 2026-12-02 13:27:27,933 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:27:27,937 Total tbody rows (including header row): 40
+[INFO] 2026-12-02 13:27:31,753 Records extracted from page: 39
+[INFO] 2026-12-02 13:27:31,782 [INFO] FIR 21: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_18)
+[INFO] 2026-12-02 13:27:31,783 [INFO] FIR 21: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:27:34,004 [UNAVAILABLE] FIR 21: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2221ms
+[INFO] 2026-12-02 13:27:34,046 [51/399] FIR 0021/2024 | OK: 8 | Unavailable: 43 | Failed: 0 | Avg: 4.9s
+[INFO] 2026-12-02 13:27:36,152 [INFO] FIR 20: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_19)
+[INFO] 2026-12-02 13:27:36,153 [INFO] FIR 20: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:27:40,447 [UNAVAILABLE] FIR 20: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4294ms
+[INFO] 2026-12-02 13:27:40,660 [52/399] FIR 0020/2024 | OK: 8 | Unavailable: 44 | Failed: 0 | Avg: 4.9s
+[INFO] 2026-12-02 13:27:42,689 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:27:42,694 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:27:46,431 Form reset complete
+[INFO] 2026-12-02 13:27:47,942 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:27:57,103 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:27:57,107 Loading Police Station options
+[INFO] 2026-12-02 13:27:57,449 Police Stations available: 33
+[INFO] 2026-12-02 13:27:57,450 Selecting Police Station: MIRAJGAON (value=19372037)
+[INFO] 2026-12-02 13:27:58,474 Police Station selected: MIRAJGAON
+[INFO] 2026-12-02 13:27:58,475 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:27:58,783 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:27:59,110 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:27:59,111 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:27:59,111 Setting View Record to: 50
+[INFO] 2026-12-02 13:28:00,138 Executing FIR search
+[INFO] 2026-12-02 13:28:11,110 Search executed successfully
+[INFO] 2026-12-02 13:28:11,113 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:28:11,116 Total tbody rows (including header row): 40
+[INFO] 2026-12-02 13:28:17,117 Records extracted from page: 39
+[INFO] 2026-12-02 13:28:17,157 [INFO] FIR 19: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_20)
+[INFO] 2026-12-02 13:28:17,158 [INFO] FIR 19: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:28:19,353 [UNAVAILABLE] FIR 19: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2195ms
+[INFO] 2026-12-02 13:28:19,402 [53/399] FIR 0019/2024 | OK: 8 | Unavailable: 45 | Failed: 0 | Avg: 4.9s
+[INFO] 2026-12-02 13:28:21,496 [INFO] FIR 18: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_21)
+[INFO] 2026-12-02 13:28:21,496 [INFO] FIR 18: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:28:25,756 [UNAVAILABLE] FIR 18: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4259ms
+[INFO] 2026-12-02 13:28:25,845 [54/399] FIR 0018/2024 | OK: 8 | Unavailable: 46 | Failed: 0 | Avg: 4.9s
+[INFO] 2026-12-02 13:28:27,979 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:28:27,980 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:28:31,742 Form reset complete
+[INFO] 2026-12-02 13:28:33,249 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:28:42,349 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:28:42,353 Loading Police Station options
+[INFO] 2026-12-02 13:28:42,671 Police Stations available: 33
+[INFO] 2026-12-02 13:28:42,671 Selecting Police Station: MIRAJGAON (value=19372037)
+[INFO] 2026-12-02 13:28:43,702 Police Station selected: MIRAJGAON
+[INFO] 2026-12-02 13:28:43,704 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:28:44,042 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:28:44,362 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:28:44,364 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:28:44,364 Setting View Record to: 50
+[INFO] 2026-12-02 13:28:45,377 Executing FIR search
+[INFO] 2026-12-02 13:28:58,417 Search executed successfully
+[INFO] 2026-12-02 13:28:58,422 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:28:58,441 Total tbody rows (including header row): 40
+[INFO] 2026-12-02 13:29:03,905 Records extracted from page: 39
+[INFO] 2026-12-02 13:29:03,950 [INFO] FIR 15: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_24)
+[INFO] 2026-12-02 13:29:03,951 [INFO] FIR 15: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:29:07,200 [UNAVAILABLE] FIR 15: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3249ms
+[INFO] 2026-12-02 13:29:07,240 [55/399] FIR 0015/2024 | OK: 8 | Unavailable: 47 | Failed: 0 | Avg: 4.8s
+[INFO] 2026-12-02 13:29:09,282 Loading batch: AHILYANAGAR / RAHATA | 01/01/2024–31/01/2024 | Page 1 (9 MATCH FIRs)
+[INFO] 2026-12-02 13:29:09,331 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:29:13,099 Form reset complete
+[INFO] 2026-12-02 13:29:14,612 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:29:23,712 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:29:23,712 Loading Police Station options
+[INFO] 2026-12-02 13:29:24,016 Police Stations available: 33
+[INFO] 2026-12-02 13:29:24,017 Selecting Police Station: RAHATA (value=19372014)
+[INFO] 2026-12-02 13:29:25,033 Police Station selected: RAHATA
+[INFO] 2026-12-02 13:29:25,034 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:29:25,345 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:29:25,659 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:29:25,660 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:29:25,660 Setting View Record to: 50
+[INFO] 2026-12-02 13:29:26,668 Executing FIR search
+[INFO] 2026-12-02 13:29:42,049 Search executed successfully
+[INFO] 2026-12-02 13:29:42,053 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:29:42,057 Total tbody rows (including header row): 51
+[INFO] 2026-12-02 13:29:49,381 Records extracted from page: 50
+[INFO] 2026-12-02 13:29:49,446 [INFO] FIR 44: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_13)
+[INFO] 2026-12-02 13:29:49,447 [INFO] FIR 44: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:29:51,679 [UNAVAILABLE] FIR 44: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2232ms
+[INFO] 2026-12-02 13:29:51,805 [56/399] FIR 0044/2024 | OK: 8 | Unavailable: 48 | Failed: 0 | Avg: 4.8s
+[INFO] 2026-12-02 13:29:53,829 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:29:53,830 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:29:57,705 Form reset complete
+[INFO] 2026-12-02 13:29:59,217 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:30:08,301 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:30:08,335 Loading Police Station options
+[INFO] 2026-12-02 13:30:09,356 Police Stations available: 33
+[INFO] 2026-12-02 13:30:09,364 Selecting Police Station: RAHATA (value=19372014)
+[INFO] 2026-12-02 13:30:10,426 Police Station selected: RAHATA
+[INFO] 2026-12-02 13:30:10,426 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:30:10,756 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:30:11,073 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:30:11,073 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:30:11,073 Setting View Record to: 50
+[INFO] 2026-12-02 13:30:12,085 Executing FIR search
+[INFO] 2026-12-02 13:30:25,318 Search executed successfully
+[INFO] 2026-12-02 13:30:25,321 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:30:25,329 Total tbody rows (including header row): 51
+[INFO] 2026-12-02 13:30:33,023 Records extracted from page: 50
+[INFO] 2026-12-02 13:30:33,063 [INFO] FIR 43: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_14)
+[INFO] 2026-12-02 13:30:33,063 [INFO] FIR 43: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:31:00,548 [UNAVAILABLE] FIR 43: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 27484ms
+[INFO] 2026-12-02 13:31:00,582 [57/399] FIR 0043/2024 | OK: 8 | Unavailable: 49 | Failed: 0 | Avg: 5.2s
+[INFO] 2026-12-02 13:31:02,675 [INFO] FIR 37: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_18)
+[INFO] 2026-12-02 13:31:02,676 [INFO] FIR 37: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:31:07,068 [UNAVAILABLE] FIR 37: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4392ms
+[INFO] 2026-12-02 13:31:07,093 [58/399] FIR 0037/2024 | OK: 8 | Unavailable: 50 | Failed: 0 | Avg: 5.2s
+[INFO] 2026-12-02 13:31:09,105 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:31:09,105 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:31:13,204 Form reset complete
+[INFO] 2026-12-02 13:31:14,714 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:31:23,942 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:31:23,959 Loading Police Station options
+[INFO] 2026-12-02 13:31:25,074 Police Stations available: 33
+[INFO] 2026-12-02 13:31:25,087 Selecting Police Station: RAHATA (value=19372014)
+[INFO] 2026-12-02 13:31:26,174 Police Station selected: RAHATA
+[INFO] 2026-12-02 13:31:26,175 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:31:26,490 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:31:26,809 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:31:26,809 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:31:26,809 Setting View Record to: 50
+[INFO] 2026-12-02 13:31:27,888 Executing FIR search
+[INFO] 2026-12-02 13:31:41,237 Search executed successfully
+[INFO] 2026-12-02 13:31:41,240 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:31:41,246 Total tbody rows (including header row): 51
+[INFO] 2026-12-02 13:31:48,510 Records extracted from page: 50
+[INFO] 2026-12-02 13:31:48,547 [INFO] FIR 36: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_19)
+[INFO] 2026-12-02 13:31:48,548 [INFO] FIR 36: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:31:51,814 [UNAVAILABLE] FIR 36: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3266ms
+[INFO] 2026-12-02 13:31:51,859 [59/399] FIR 0036/2024 | OK: 8 | Unavailable: 51 | Failed: 0 | Avg: 5.1s
+[INFO] 2026-12-02 13:31:53,988 [INFO] FIR 33: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_22)
+[INFO] 2026-12-02 13:31:53,992 [INFO] FIR 33: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:31:58,224 [UNAVAILABLE] FIR 33: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4231ms
+[INFO] 2026-12-02 13:31:58,253 [60/399] FIR 0033/2024 | OK: 8 | Unavailable: 52 | Failed: 0 | Avg: 5.1s
+[INFO] 2026-12-02 13:32:00,271 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:32:00,272 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:32:04,170 Form reset complete
+[INFO] 2026-12-02 13:32:05,675 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:32:14,784 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:32:14,785 Loading Police Station options
+[INFO] 2026-12-02 13:32:15,100 Police Stations available: 33
+[INFO] 2026-12-02 13:32:15,101 Selecting Police Station: RAHATA (value=19372014)
+[INFO] 2026-12-02 13:32:16,113 Police Station selected: RAHATA
+[INFO] 2026-12-02 13:32:16,114 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:32:16,423 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:32:16,743 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:32:16,743 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:32:16,743 Setting View Record to: 50
+[INFO] 2026-12-02 13:32:17,763 Executing FIR search
+[INFO] 2026-12-02 13:32:29,230 Search executed successfully
+[INFO] 2026-12-02 13:32:29,234 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:32:29,240 Total tbody rows (including header row): 51
+[INFO] 2026-12-02 13:32:36,051 Records extracted from page: 50
+[INFO] 2026-12-02 13:32:36,092 [INFO] FIR 32: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_23)
+[INFO] 2026-12-02 13:32:36,093 [INFO] FIR 32: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:32:40,520 [UNAVAILABLE] FIR 32: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4427ms
+[INFO] 2026-12-02 13:32:41,521 [61/399] FIR 0032/2024 | OK: 8 | Unavailable: 53 | Failed: 0 | Avg: 5.1s
+[INFO] 2026-12-02 13:32:44,570 [INFO] FIR 27: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_27)
+[INFO] 2026-12-02 13:32:44,675 [INFO] FIR 27: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:32:49,678 [UNAVAILABLE] FIR 27: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 5004ms
+[INFO] 2026-12-02 13:32:49,752 [62/399] FIR 0027/2024 | OK: 8 | Unavailable: 54 | Failed: 0 | Avg: 5.1s
+[INFO] 2026-12-02 13:32:51,772 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:32:51,788 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:32:55,719 Form reset complete
+[INFO] 2026-12-02 13:32:57,674 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:33:06,819 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:33:06,820 Loading Police Station options
+[INFO] 2026-12-02 13:33:07,117 Police Stations available: 33
+[INFO] 2026-12-02 13:33:07,118 Selecting Police Station: RAHATA (value=19372014)
+[INFO] 2026-12-02 13:33:08,129 Police Station selected: RAHATA
+[INFO] 2026-12-02 13:33:08,130 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:33:08,439 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:33:08,772 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:33:08,773 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:33:08,773 Setting View Record to: 50
+[INFO] 2026-12-02 13:33:09,793 Executing FIR search
+[INFO] 2026-12-02 13:33:22,884 Search executed successfully
+[INFO] 2026-12-02 13:33:22,887 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:33:22,891 Total tbody rows (including header row): 51
+[INFO] 2026-12-02 13:33:28,185 Records extracted from page: 50
+[INFO] 2026-12-02 13:33:28,209 [INFO] FIR 13: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_40)
+[INFO] 2026-12-02 13:33:28,210 [INFO] FIR 13: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:33:31,460 [UNAVAILABLE] FIR 13: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3250ms
+[INFO] 2026-12-02 13:33:31,488 [63/399] FIR 0013/2024 | OK: 8 | Unavailable: 55 | Failed: 0 | Avg: 5.1s
+[INFO] 2026-12-02 13:33:33,567 [INFO] FIR 9: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_44)
+[INFO] 2026-12-02 13:33:33,568 [INFO] FIR 9: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:33:37,829 [UNAVAILABLE] FIR 9: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4261ms
+[INFO] 2026-12-02 13:33:37,874 [64/399] FIR 0009/2024 | OK: 8 | Unavailable: 56 | Failed: 0 | Avg: 5.1s
+[INFO] 2026-12-02 13:33:39,881 Loading batch: AHILYANAGAR / RAJUR | 01/01/2024–31/01/2024 | Page 1 (1 MATCH FIRs)
+[INFO] 2026-12-02 13:33:39,881 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:33:43,596 Form reset complete
+[INFO] 2026-12-02 13:33:45,109 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:33:54,224 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:33:54,225 Loading Police Station options
+[INFO] 2026-12-02 13:33:54,475 Police Stations available: 33
+[INFO] 2026-12-02 13:33:54,476 Selecting Police Station: RAJUR (value=19372013)
+[INFO] 2026-12-02 13:33:55,489 Police Station selected: RAJUR
+[INFO] 2026-12-02 13:33:55,495 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:33:55,803 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:33:56,120 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:33:56,120 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:33:56,121 Setting View Record to: 50
+[INFO] 2026-12-02 13:33:57,140 Executing FIR search
+[INFO] 2026-12-02 13:34:10,203 Search executed successfully
+[INFO] 2026-12-02 13:34:10,205 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:34:10,209 Total tbody rows (including header row): 37
+[INFO] 2026-12-02 13:34:13,740 Records extracted from page: 36
+[INFO] 2026-12-02 13:34:13,749 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:34:13,749 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:34:17,421 Form reset complete
+[INFO] 2026-12-02 13:34:18,922 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:34:27,977 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:34:27,978 Loading Police Station options
+[INFO] 2026-12-02 13:34:28,237 Police Stations available: 33
+[INFO] 2026-12-02 13:34:28,237 Selecting Police Station: RAJUR (value=19372013)
+[INFO] 2026-12-02 13:34:29,252 Police Station selected: RAJUR
+[INFO] 2026-12-02 13:34:29,252 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:34:29,570 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:34:29,891 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:34:29,891 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:34:29,891 Setting View Record to: 50
+[INFO] 2026-12-02 13:34:30,910 Executing FIR search
+[INFO] 2026-12-02 13:34:41,852 Search executed successfully
+[INFO] 2026-12-02 13:34:41,855 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:34:41,859 Total tbody rows (including header row): 37
+[INFO] 2026-12-02 13:34:44,950 Records extracted from page: 36
+[INFO] 2026-12-02 13:34:44,987 [INFO] FIR 23: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_13)
+[INFO] 2026-12-02 13:34:44,988 [INFO] FIR 23: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:34:48,310 [UNAVAILABLE] FIR 23: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3322ms
+[INFO] 2026-12-02 13:34:48,332 [65/399] FIR 0023/2024 | OK: 8 | Unavailable: 57 | Failed: 0 | Avg: 5.0s
+[INFO] 2026-12-02 13:34:50,347 Loading batch: AHILYANAGAR / SANGAMNER TALUKA | 01/01/2024–31/01/2024 | Page 1 (6 MATCH FIRs)
+[INFO] 2026-12-02 13:34:50,347 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:34:54,053 Form reset complete
+[INFO] 2026-12-02 13:34:55,564 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:35:04,640 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:35:04,641 Loading Police Station options
+[INFO] 2026-12-02 13:35:04,879 Police Stations available: 33
+[INFO] 2026-12-02 13:35:04,879 Selecting Police Station: SANGAMNER TALUKA (value=19372008)
+[INFO] 2026-12-02 13:35:05,950 Police Station selected: SANGAMNER TALUKA
+[INFO] 2026-12-02 13:35:05,950 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:35:06,267 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:35:06,679 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:35:06,679 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:35:06,679 Setting View Record to: 50
+[INFO] 2026-12-02 13:35:07,693 Executing FIR search
+[INFO] 2026-12-02 13:35:21,893 Search executed successfully
+[INFO] 2026-12-02 13:35:21,895 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:35:21,899 Total tbody rows (including header row): 49
+[INFO] 2026-12-02 13:35:27,853 Records extracted from page: 48
+[INFO] 2026-12-02 13:35:27,896 [INFO] FIR 47: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_5)
+[INFO] 2026-12-02 13:35:27,897 [INFO] FIR 47: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:35:31,190 [UNAVAILABLE] FIR 47: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3293ms
+[INFO] 2026-12-02 13:35:31,244 [66/399] FIR 0047/2024 | OK: 8 | Unavailable: 58 | Failed: 0 | Avg: 5.0s
+[INFO] 2026-12-02 13:35:33,257 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:35:33,258 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:35:36,978 Form reset complete
+[INFO] 2026-12-02 13:35:38,487 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:35:47,553 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:35:47,553 Loading Police Station options
+[INFO] 2026-12-02 13:35:47,841 Police Stations available: 33
+[INFO] 2026-12-02 13:35:47,842 Selecting Police Station: SANGAMNER TALUKA (value=19372008)
+[INFO] 2026-12-02 13:35:48,866 Police Station selected: SANGAMNER TALUKA
+[INFO] 2026-12-02 13:35:48,866 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:35:49,181 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:35:49,499 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:35:49,499 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:35:49,499 Setting View Record to: 50
+[INFO] 2026-12-02 13:35:50,521 Executing FIR search
+[INFO] 2026-12-02 13:36:01,782 Search executed successfully
+[INFO] 2026-12-02 13:36:01,789 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:36:01,799 Total tbody rows (including header row): 49
+[INFO] 2026-12-02 13:36:07,610 Records extracted from page: 48
+[INFO] 2026-12-02 13:36:07,647 [INFO] FIR 46: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_6)
+[INFO] 2026-12-02 13:36:07,648 [INFO] FIR 46: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:36:23,669 [INFO] FIR 46: Download started — filename='0046 Publish FIR.pdf', initiation=16021ms
+[INFO] 2026-12-02 13:36:23,670 [INFO] FIR 46: Saving PDF to downloads\AHILYANAGAR_SANGAMNER_TALUKA_2024_46.pdf
+[INFO] 2026-12-02 13:36:24,646 [INFO] FIR 46: Download completed — total elapsed=16998ms
+[INFO] 2026-12-02 13:36:24,647 [INFO] FIR 46: Validating PDF
+[INFO] 2026-12-02 13:36:24,678 [INFO] FIR 46: PDF verified successfully (164811 bytes, elapsed=16998ms)
+[INFO] 2026-12-02 13:36:24,709 [67/399] FIR 0046/2024 | OK: 9 | Unavailable: 58 | Failed: 0 | Avg: 5.2s
+[INFO] 2026-12-02 13:36:26,818 [INFO] FIR 18: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_31)
+[INFO] 2026-12-02 13:36:26,819 [INFO] FIR 18: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:36:29,499 [UNAVAILABLE] FIR 18: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2680ms
+[INFO] 2026-12-02 13:36:29,533 [68/399] FIR 0018/2024 | OK: 9 | Unavailable: 59 | Failed: 0 | Avg: 5.1s
+[INFO] 2026-12-02 13:36:31,670 [INFO] FIR 14: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_35)
+[INFO] 2026-12-02 13:36:31,674 [INFO] FIR 14: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:36:33,919 [UNAVAILABLE] FIR 14: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2245ms
+[INFO] 2026-12-02 13:36:33,956 [69/399] FIR 0014/2024 | OK: 9 | Unavailable: 60 | Failed: 0 | Avg: 5.1s
+[INFO] 2026-12-02 13:36:35,967 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=3, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:36:35,967 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:36:39,825 Form reset complete
+[INFO] 2026-12-02 13:36:41,328 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:36:50,438 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:36:50,438 Loading Police Station options
+[INFO] 2026-12-02 13:36:50,694 Police Stations available: 33
+[INFO] 2026-12-02 13:36:50,694 Selecting Police Station: SANGAMNER TALUKA (value=19372008)
+[INFO] 2026-12-02 13:36:51,714 Police Station selected: SANGAMNER TALUKA
+[INFO] 2026-12-02 13:36:51,714 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:36:52,025 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:36:52,341 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:36:52,342 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:36:52,342 Setting View Record to: 50
+[INFO] 2026-12-02 13:36:53,362 Executing FIR search
+[INFO] 2026-12-02 13:37:06,844 Search executed successfully
+[INFO] 2026-12-02 13:37:06,849 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:37:06,857 Total tbody rows (including header row): 49
+[INFO] 2026-12-02 13:37:12,440 Records extracted from page: 48
+[INFO] 2026-12-02 13:37:12,459 [INFO] FIR 2: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_46)
+[INFO] 2026-12-02 13:37:12,460 [INFO] FIR 2: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:37:31,604 [INFO] FIR 2: Download started — filename='0002 Publish FIR.pdf', initiation=19144ms
+[INFO] 2026-12-02 13:37:31,605 [INFO] FIR 2: Saving PDF to downloads\AHILYANAGAR_SANGAMNER_TALUKA_2024_2.pdf
+[INFO] 2026-12-02 13:37:31,868 [INFO] FIR 2: Download completed — total elapsed=19409ms
+[INFO] 2026-12-02 13:37:31,869 [INFO] FIR 2: Validating PDF
+[INFO] 2026-12-02 13:37:31,895 [INFO] FIR 2: PDF verified successfully (185243 bytes, elapsed=19409ms)
+[INFO] 2026-12-02 13:37:31,920 [70/399] FIR 0002/2024 | OK: 10 | Unavailable: 60 | Failed: 0 | Avg: 5.3s
+[INFO] 2026-12-02 13:37:33,962 [INFO] FIR 1: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_47)
+[INFO] 2026-12-02 13:37:33,963 [INFO] FIR 1: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:37:37,537 [UNAVAILABLE] FIR 1: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3574ms
+[INFO] 2026-12-02 13:37:37,593 [71/399] FIR 0001/2024 | OK: 10 | Unavailable: 61 | Failed: 0 | Avg: 5.3s
+[INFO] 2026-12-02 13:37:39,613 Loading batch: AHILYANAGAR / SHANISHINGANAPUR | 01/01/2024–31/01/2024 | Page 1 (1 MATCH FIRs)
+[INFO] 2026-12-02 13:37:39,614 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:37:43,498 Form reset complete
+[INFO] 2026-12-02 13:37:45,001 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:37:54,077 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:37:54,077 Loading Police Station options
+[INFO] 2026-12-02 13:37:54,364 Police Stations available: 33
+[INFO] 2026-12-02 13:37:54,364 Selecting Police Station: SHANISHINGANAPUR (value=19372036)
+[INFO] 2026-12-02 13:37:55,388 Police Station selected: SHANISHINGANAPUR
+[INFO] 2026-12-02 13:37:55,388 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:37:55,701 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:37:56,019 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:37:56,020 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:37:56,020 Setting View Record to: 50
+[INFO] 2026-12-02 13:37:57,045 Executing FIR search
+[INFO] 2026-12-02 13:38:12,465 Search executed successfully
+[INFO] 2026-12-02 13:38:12,468 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:38:12,474 Total tbody rows (including header row): 16
+[INFO] 2026-12-02 13:38:13,920 Records extracted from page: 15
+[INFO] 2026-12-02 13:38:13,950 [INFO] FIR 3: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_12)
+[INFO] 2026-12-02 13:38:13,951 [INFO] FIR 3: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:38:18,386 [UNAVAILABLE] FIR 3: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4436ms
+[INFO] 2026-12-02 13:38:18,425 [72/399] FIR 0003/2024 | OK: 10 | Unavailable: 62 | Failed: 0 | Avg: 5.3s
+[INFO] 2026-12-02 13:38:20,431 Loading batch: AHILYANAGAR / SHRIRAMPUR TALUKA | 01/01/2024–31/01/2024 | Page 1 (2 MATCH FIRs)
+[INFO] 2026-12-02 13:38:20,433 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:38:24,437 Form reset complete
+[INFO] 2026-12-02 13:38:25,949 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:38:35,029 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:38:35,030 Loading Police Station options
+[INFO] 2026-12-02 13:38:35,324 Police Stations available: 33
+[INFO] 2026-12-02 13:38:35,324 Selecting Police Station: SHRIRAMPUR TALUKA (value=19372018)
+[INFO] 2026-12-02 13:38:36,342 Police Station selected: SHRIRAMPUR TALUKA
+[INFO] 2026-12-02 13:38:36,343 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:38:36,653 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:38:36,972 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:38:36,972 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:38:36,973 Setting View Record to: 50
+[INFO] 2026-12-02 13:38:38,011 Executing FIR search
+[INFO] 2026-12-02 13:38:50,957 Search executed successfully
+[INFO] 2026-12-02 13:38:50,961 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:38:50,966 Total tbody rows (including header row): 50
+[INFO] 2026-12-02 13:38:55,960 Records extracted from page: 49
+[INFO] 2026-12-02 13:38:55,972 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=3, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:38:55,972 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:39:00,015 Form reset complete
+[INFO] 2026-12-02 13:39:01,529 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:39:10,598 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:39:10,598 Loading Police Station options
+[INFO] 2026-12-02 13:39:10,860 Police Stations available: 33
+[INFO] 2026-12-02 13:39:10,860 Selecting Police Station: SHRIRAMPUR TALUKA (value=19372018)
+[INFO] 2026-12-02 13:39:11,878 Police Station selected: SHRIRAMPUR TALUKA
+[INFO] 2026-12-02 13:39:11,879 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:39:12,192 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:39:12,513 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:39:12,513 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:39:12,513 Setting View Record to: 50
+[INFO] 2026-12-02 13:39:13,535 Executing FIR search
+[INFO] 2026-12-02 13:39:25,003 Search executed successfully
+[INFO] 2026-12-02 13:39:25,006 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:39:25,010 Total tbody rows (including header row): 50
+[INFO] 2026-12-02 13:39:31,472 Records extracted from page: 49
+[INFO] 2026-12-02 13:39:31,497 [INFO] FIR 12: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_37)
+[INFO] 2026-12-02 13:39:31,498 [INFO] FIR 12: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:39:36,839 [UNAVAILABLE] FIR 12: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 5341ms
+[INFO] 2026-12-02 13:39:36,863 [73/399] FIR 0012/2024 | OK: 10 | Unavailable: 63 | Failed: 0 | Avg: 5.3s
+[INFO] 2026-12-02 13:39:38,958 [INFO] FIR 9: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_40)
+[INFO] 2026-12-02 13:39:38,959 [INFO] FIR 9: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:39:41,187 [UNAVAILABLE] FIR 9: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2228ms
+[INFO] 2026-12-02 13:39:41,245 [74/399] FIR 0009/2024 | OK: 10 | Unavailable: 64 | Failed: 0 | Avg: 5.2s
+[INFO] 2026-12-02 13:39:43,257 Loading batch: AHILYANAGAR / SONAI | 01/01/2024–31/01/2024 | Page 1 (10 MATCH FIRs)
+[INFO] 2026-12-02 13:39:43,257 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:39:47,019 Form reset complete
+[INFO] 2026-12-02 13:39:48,533 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:39:57,622 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:39:57,623 Loading Police Station options
+[INFO] 2026-12-02 13:39:57,877 Police Stations available: 33
+[INFO] 2026-12-02 13:39:57,877 Selecting Police Station: SONAI (value=19372023)
+[INFO] 2026-12-02 13:39:58,899 Police Station selected: SONAI
+[INFO] 2026-12-02 13:39:58,900 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:39:59,214 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:39:59,531 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:39:59,531 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:39:59,532 Setting View Record to: 50
+[INFO] 2026-12-02 13:40:00,554 Executing FIR search
+[INFO] 2026-12-02 13:40:14,123 Search executed successfully
+[INFO] 2026-12-02 13:40:14,133 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:40:14,139 Total tbody rows (including header row): 39
+[INFO] 2026-12-02 13:40:17,884 Records extracted from page: 38
+[INFO] 2026-12-02 13:40:17,893 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:40:17,894 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:40:22,027 Form reset complete
+[INFO] 2026-12-02 13:40:23,579 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:40:32,785 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:40:32,785 Loading Police Station options
+[INFO] 2026-12-02 13:40:33,299 Police Stations available: 33
+[INFO] 2026-12-02 13:40:33,299 Selecting Police Station: SONAI (value=19372023)
+[INFO] 2026-12-02 13:40:34,321 Police Station selected: SONAI
+[INFO] 2026-12-02 13:40:34,323 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:40:34,636 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:40:34,951 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:40:34,951 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:40:34,951 Setting View Record to: 50
+[INFO] 2026-12-02 13:40:35,973 Executing FIR search
+[INFO] 2026-12-02 13:40:49,712 Search executed successfully
+[INFO] 2026-12-02 13:40:49,715 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:40:49,723 Total tbody rows (including header row): 39
+[INFO] 2026-12-02 13:40:53,245 Records extracted from page: 38
+[INFO] 2026-12-02 13:40:53,276 [INFO] FIR 35: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_4)
+[INFO] 2026-12-02 13:40:53,277 [INFO] FIR 35: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:41:09,516 [INFO] FIR 35: Download started — filename='0035 Publish FIR.pdf', initiation=16239ms
+[INFO] 2026-12-02 13:41:09,520 [INFO] FIR 35: Saving PDF to downloads\AHILYANAGAR_SONAI_2024_35.pdf
+[INFO] 2026-12-02 13:41:09,809 [INFO] FIR 35: Download completed — total elapsed=16532ms
+[INFO] 2026-12-02 13:41:09,809 [INFO] FIR 35: Validating PDF
+[INFO] 2026-12-02 13:41:09,832 [INFO] FIR 35: PDF verified successfully (173101 bytes, elapsed=16532ms)
+[INFO] 2026-12-02 13:41:09,870 [75/399] FIR 0035/2024 | OK: 11 | Unavailable: 64 | Failed: 0 | Avg: 5.4s
+[INFO] 2026-12-02 13:41:11,943 [INFO] FIR 32: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_7)
+[INFO] 2026-12-02 13:41:11,944 [INFO] FIR 32: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:41:16,766 [UNAVAILABLE] FIR 32: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4822ms
+[INFO] 2026-12-02 13:41:16,826 [76/399] FIR 0032/2024 | OK: 11 | Unavailable: 65 | Failed: 0 | Avg: 5.4s
+[INFO] 2026-12-02 13:41:18,994 [INFO] FIR 18: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_21)
+[INFO] 2026-12-02 13:41:18,996 [INFO] FIR 18: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:41:40,656 [INFO] FIR 18: Download started — filename='0018 Publish FIR.pdf', initiation=21661ms
+[INFO] 2026-12-02 13:41:40,657 [INFO] FIR 18: Saving PDF to downloads\AHILYANAGAR_SONAI_2024_18.pdf
+[INFO] 2026-12-02 13:41:40,918 [INFO] FIR 18: Download completed — total elapsed=21923ms
+[INFO] 2026-12-02 13:41:40,919 [INFO] FIR 18: Validating PDF
+[INFO] 2026-12-02 13:41:40,938 [INFO] FIR 18: PDF verified successfully (181502 bytes, elapsed=21923ms)
+[INFO] 2026-12-02 13:41:40,962 [77/399] FIR 0018/2024 | OK: 12 | Unavailable: 65 | Failed: 0 | Avg: 5.6s
+[INFO] 2026-12-02 13:41:43,088 [INFO] FIR 15: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_24)
+[INFO] 2026-12-02 13:41:43,089 [INFO] FIR 15: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:42:05,557 [INFO] FIR 15: Download started — filename='0015 Publish FIR.pdf', initiation=22468ms
+[INFO] 2026-12-02 13:42:05,558 [INFO] FIR 15: Saving PDF to downloads\AHILYANAGAR_SONAI_2024_15.pdf
+[INFO] 2026-12-02 13:42:05,806 [INFO] FIR 15: Download completed — total elapsed=22717ms
+[INFO] 2026-12-02 13:42:05,807 [INFO] FIR 15: Validating PDF
+[INFO] 2026-12-02 13:42:05,820 [INFO] FIR 15: PDF verified successfully (192939 bytes, elapsed=22717ms)
+[INFO] 2026-12-02 13:42:05,842 [78/399] FIR 0015/2024 | OK: 13 | Unavailable: 65 | Failed: 0 | Avg: 5.8s
+[INFO] 2026-12-02 13:42:07,890 [INFO] FIR 14: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_25)
+[INFO] 2026-12-02 13:42:07,890 [INFO] FIR 14: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:42:30,858 [INFO] FIR 14: Download started — filename='0014 Publish FIR.pdf', initiation=22967ms
+[INFO] 2026-12-02 13:42:30,859 [INFO] FIR 14: Saving PDF to downloads\AHILYANAGAR_SONAI_2024_14.pdf
+[INFO] 2026-12-02 13:42:31,073 [INFO] FIR 14: Download completed — total elapsed=23183ms
+[INFO] 2026-12-02 13:42:31,074 [INFO] FIR 14: Validating PDF
+[INFO] 2026-12-02 13:42:31,093 [INFO] FIR 14: PDF verified successfully (179595 bytes, elapsed=23183ms)
+[INFO] 2026-12-02 13:42:31,113 [79/399] FIR 0014/2024 | OK: 14 | Unavailable: 65 | Failed: 0 | Avg: 6.0s
+[INFO] 2026-12-02 13:42:33,186 [INFO] FIR 11: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_28)
+[INFO] 2026-12-02 13:42:33,189 [INFO] FIR 11: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:42:51,645 [INFO] FIR 11: Download started — filename='0011 Publish FIR.pdf', initiation=18456ms
+[INFO] 2026-12-02 13:42:51,648 [INFO] FIR 11: Saving PDF to downloads\AHILYANAGAR_SONAI_2024_11.pdf
+[INFO] 2026-12-02 13:42:51,884 [INFO] FIR 11: Download completed — total elapsed=18695ms
+[INFO] 2026-12-02 13:42:51,884 [INFO] FIR 11: Validating PDF
+[INFO] 2026-12-02 13:42:51,908 [INFO] FIR 11: PDF verified successfully (176327 bytes, elapsed=18695ms)
+[INFO] 2026-12-02 13:42:51,930 [80/399] FIR 0011/2024 | OK: 15 | Unavailable: 65 | Failed: 0 | Avg: 6.2s
+[INFO] 2026-12-02 13:42:53,975 [INFO] FIR 7: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_31)
+[INFO] 2026-12-02 13:42:53,976 [INFO] FIR 7: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:43:09,671 [INFO] FIR 7: Download started — filename='0007 Publish FIR.pdf', initiation=15694ms
+[INFO] 2026-12-02 13:43:09,672 [INFO] FIR 7: Saving PDF to downloads\AHILYANAGAR_SONAI_2024_7.pdf
+[INFO] 2026-12-02 13:43:09,892 [INFO] FIR 7: Download completed — total elapsed=15915ms
+[INFO] 2026-12-02 13:43:09,896 [INFO] FIR 7: Validating PDF
+[INFO] 2026-12-02 13:43:09,909 [INFO] FIR 7: PDF verified successfully (170979 bytes, elapsed=15915ms)
+[INFO] 2026-12-02 13:43:09,928 [81/399] FIR 0007/2024 | OK: 16 | Unavailable: 65 | Failed: 0 | Avg: 6.3s
+[INFO] 2026-12-02 13:43:11,981 [INFO] FIR 6: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_32)
+[INFO] 2026-12-02 13:43:11,981 [INFO] FIR 6: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:43:43,086 [INFO] FIR 6: Download started — filename='0006 Publish FIR.pdf', initiation=31105ms
+[INFO] 2026-12-02 13:43:43,099 [INFO] FIR 6: Saving PDF to downloads\AHILYANAGAR_SONAI_2024_6.pdf
+[INFO] 2026-12-02 13:43:43,600 [INFO] FIR 6: Download completed — total elapsed=31618ms
+[INFO] 2026-12-02 13:43:43,603 [INFO] FIR 6: Validating PDF
+[INFO] 2026-12-02 13:43:43,631 [INFO] FIR 6: PDF verified successfully (174979 bytes, elapsed=31618ms)
+[INFO] 2026-12-02 13:43:43,650 [82/399] FIR 0006/2024 | OK: 17 | Unavailable: 65 | Failed: 0 | Avg: 6.6s
+[INFO] 2026-12-02 13:43:45,711 [INFO] FIR 3: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_35)
+[INFO] 2026-12-02 13:43:45,713 [INFO] FIR 3: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:43:48,976 [UNAVAILABLE] FIR 3: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3263ms
+[INFO] 2026-12-02 13:43:49,021 [83/399] FIR 0003/2024 | OK: 17 | Unavailable: 66 | Failed: 0 | Avg: 6.6s
+[INFO] 2026-12-02 13:43:51,154 [INFO] FIR 2: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_36)
+[INFO] 2026-12-02 13:43:51,155 [INFO] FIR 2: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:43:54,901 [UNAVAILABLE] FIR 2: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3746ms
+[INFO] 2026-12-02 13:43:54,925 [84/399] FIR 0002/2024 | OK: 17 | Unavailable: 67 | Failed: 0 | Avg: 6.5s
+[INFO] 2026-12-02 13:43:56,929 Loading batch: AHILYANAGAR / SUPA | 01/01/2024–31/01/2024 | Page 1 (3 MATCH FIRs)
+[INFO] 2026-12-02 13:43:56,931 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:44:00,982 Form reset complete
+[INFO] 2026-12-02 13:44:02,495 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:44:11,596 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:44:11,596 Loading Police Station options
+[INFO] 2026-12-02 13:44:11,948 Police Stations available: 33
+[INFO] 2026-12-02 13:44:11,948 Selecting Police Station: SUPA (value=19372025)
+[INFO] 2026-12-02 13:44:12,973 Police Station selected: SUPA
+[INFO] 2026-12-02 13:44:12,974 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:44:13,304 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:44:13,625 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:44:13,625 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:44:13,625 Setting View Record to: 50
+[INFO] 2026-12-02 13:44:14,637 Executing FIR search
+[INFO] 2026-12-02 13:44:31,571 Search executed successfully
+[INFO] 2026-12-02 13:44:31,574 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:44:31,578 Total tbody rows (including header row): 47
+[INFO] 2026-12-02 13:44:34,984 Records extracted from page: 46
+[INFO] 2026-12-02 13:44:34,994 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=10, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:44:34,994 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:44:39,188 Form reset complete
+[INFO] 2026-12-02 13:44:40,693 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 13:44:49,807 District selected: AHILYANAGAR
+[INFO] 2026-12-02 13:44:49,808 Loading Police Station options
+[INFO] 2026-12-02 13:44:50,052 Police Stations available: 33
+[INFO] 2026-12-02 13:44:50,052 Selecting Police Station: SUPA (value=19372025)
+[INFO] 2026-12-02 13:44:51,062 Police Station selected: SUPA
+[INFO] 2026-12-02 13:44:51,062 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:44:51,373 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:44:51,711 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:44:51,712 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:44:51,714 Setting View Record to: 50
+[INFO] 2026-12-02 13:44:52,791 Executing FIR search
+[INFO] 2026-12-02 13:45:03,814 Search executed successfully
+[INFO] 2026-12-02 13:45:03,816 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:45:03,820 Total tbody rows (including header row): 47
+[INFO] 2026-12-02 13:45:07,074 Records extracted from page: 46
+[INFO] 2026-12-02 13:45:07,097 [INFO] FIR 24: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_22)
+[INFO] 2026-12-02 13:45:07,097 [INFO] FIR 24: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:45:20,903 [INFO] FIR 24: Download started — filename='0024 Publish FIR.pdf', initiation=13805ms
+[INFO] 2026-12-02 13:45:20,904 [INFO] FIR 24: Saving PDF to downloads\AHILYANAGAR_SUPA_2024_24.pdf
+[INFO] 2026-12-02 13:45:21,116 [INFO] FIR 24: Download completed — total elapsed=14018ms
+[INFO] 2026-12-02 13:45:21,117 [INFO] FIR 24: Validating PDF
+[INFO] 2026-12-02 13:45:21,139 [INFO] FIR 24: PDF verified successfully (170891 bytes, elapsed=14018ms)
+[INFO] 2026-12-02 13:45:21,169 [85/399] FIR 0024/2024 | OK: 18 | Unavailable: 67 | Failed: 0 | Avg: 6.6s
+[INFO] 2026-12-02 13:45:23,242 [INFO] FIR 7: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_39)
+[INFO] 2026-12-02 13:45:23,244 [INFO] FIR 7: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:45:41,471 [INFO] FIR 7: Download started — filename='0007 Publish FIR.pdf', initiation=18228ms
+[INFO] 2026-12-02 13:45:41,474 [INFO] FIR 7: Saving PDF to downloads\AHILYANAGAR_SUPA_2024_7.pdf
+[INFO] 2026-12-02 13:45:41,688 [INFO] FIR 7: Download completed — total elapsed=18444ms
+[INFO] 2026-12-02 13:45:41,688 [INFO] FIR 7: Validating PDF
+[INFO] 2026-12-02 13:45:41,708 [INFO] FIR 7: PDF verified successfully (219934 bytes, elapsed=18444ms)
+[INFO] 2026-12-02 13:45:41,734 [86/399] FIR 0007/2024 | OK: 19 | Unavailable: 67 | Failed: 0 | Avg: 6.8s
+[INFO] 2026-12-02 13:45:43,781 [INFO] FIR 1: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_45)
+[INFO] 2026-12-02 13:45:43,782 [INFO] FIR 1: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:45:47,083 [UNAVAILABLE] FIR 1: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3300ms
+[INFO] 2026-12-02 13:45:47,121 [87/399] FIR 0001/2024 | OK: 19 | Unavailable: 68 | Failed: 0 | Avg: 6.7s
+[INFO] 2026-12-02 13:45:49,131 Loading batch: AKOLA / AKOT RURAL POLICE STATION | 01/01/2024–31/01/2024 | Page 1 (2 MATCH FIRs)
+[INFO] 2026-12-02 13:45:49,136 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:45:52,847 Form reset complete
+[INFO] 2026-12-02 13:45:54,358 Selecting district: AKOLA (value=19373)
+[INFO] 2026-12-02 13:46:03,442 District selected: AKOLA
+[INFO] 2026-12-02 13:46:03,442 Loading Police Station options
+[INFO] 2026-12-02 13:46:03,655 Police Stations available: 24
+[INFO] 2026-12-02 13:46:03,655 Selecting Police Station: AKOT RURAL POLICE STATION (value=19373032)
+[INFO] 2026-12-02 13:46:04,665 Police Station selected: AKOT RURAL POLICE STATION
+[INFO] 2026-12-02 13:46:04,666 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:46:04,994 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:46:05,321 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:46:05,321 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:46:05,322 Setting View Record to: 50
+[INFO] 2026-12-02 13:46:06,346 Executing FIR search
+[INFO] 2026-12-02 13:46:18,483 Search executed successfully
+[INFO] 2026-12-02 13:46:18,486 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:46:18,489 Total tbody rows (including header row): 32
+[INFO] 2026-12-02 13:46:20,619 Records extracted from page: 31
+[INFO] 2026-12-02 13:46:20,651 [INFO] FIR 21: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_10)
+[INFO] 2026-12-02 13:46:20,652 [INFO] FIR 21: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:46:24,059 [UNAVAILABLE] FIR 21: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3406ms
+[INFO] 2026-12-02 13:46:24,095 [88/399] FIR 0021/2024 | OK: 19 | Unavailable: 69 | Failed: 0 | Avg: 6.7s
+[INFO] 2026-12-02 13:46:26,118 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=4, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:46:26,120 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:46:29,822 Form reset complete
+[INFO] 2026-12-02 13:46:31,338 Selecting district: AKOLA (value=19373)
+[INFO] 2026-12-02 13:46:40,440 District selected: AKOLA
+[INFO] 2026-12-02 13:46:40,441 Loading Police Station options
+[INFO] 2026-12-02 13:46:40,660 Police Stations available: 24
+[INFO] 2026-12-02 13:46:40,660 Selecting Police Station: AKOT RURAL POLICE STATION (value=19373032)
+[INFO] 2026-12-02 13:46:41,679 Police Station selected: AKOT RURAL POLICE STATION
+[INFO] 2026-12-02 13:46:41,680 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:46:41,991 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:46:42,317 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:46:42,317 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:46:42,319 Setting View Record to: 50
+[INFO] 2026-12-02 13:46:43,347 Executing FIR search
+[INFO] 2026-12-02 13:46:54,630 Search executed successfully
+[INFO] 2026-12-02 13:46:54,633 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:46:54,636 Total tbody rows (including header row): 32
+[INFO] 2026-12-02 13:46:56,965 Records extracted from page: 31
+[INFO] 2026-12-02 13:46:56,993 [INFO] FIR 20: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_11)
+[INFO] 2026-12-02 13:46:56,994 [INFO] FIR 20: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:47:16,609 [INFO] FIR 20: Download started — filename='0020 Publish FIR.pdf', initiation=19615ms
+[INFO] 2026-12-02 13:47:16,611 [INFO] FIR 20: Saving PDF to downloads\AKOLA_AKOT_RURAL_POLICE_STATION_2024_20.pdf
+[INFO] 2026-12-02 13:47:16,842 [INFO] FIR 20: Download completed — total elapsed=19848ms
+[INFO] 2026-12-02 13:47:16,844 [INFO] FIR 20: Validating PDF
+[INFO] 2026-12-02 13:47:16,860 [INFO] FIR 20: PDF verified successfully (161760 bytes, elapsed=19848ms)
+[INFO] 2026-12-02 13:47:16,884 [89/399] FIR 0020/2024 | OK: 20 | Unavailable: 69 | Failed: 0 | Avg: 6.8s
+[INFO] 2026-12-02 13:47:18,895 Loading batch: AKOLA / TELHARA | 01/01/2024–31/01/2024 | Page 1 (4 MATCH FIRs)
+[INFO] 2026-12-02 13:47:18,896 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:47:23,172 Form reset complete
+[INFO] 2026-12-02 13:47:24,680 Selecting district: AKOLA (value=19373)
+[INFO] 2026-12-02 13:47:33,763 District selected: AKOLA
+[INFO] 2026-12-02 13:47:33,763 Loading Police Station options
+[INFO] 2026-12-02 13:47:33,953 Police Stations available: 24
+[INFO] 2026-12-02 13:47:33,953 Selecting Police Station: TELHARA (value=19373023)
+[INFO] 2026-12-02 13:47:34,968 Police Station selected: TELHARA
+[INFO] 2026-12-02 13:47:34,969 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:47:35,280 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:47:35,612 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:47:35,613 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:47:35,613 Setting View Record to: 50
+[INFO] 2026-12-02 13:47:36,638 Executing FIR search
+[INFO] 2026-12-02 13:47:50,840 Search executed successfully
+[INFO] 2026-12-02 13:47:50,843 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:47:50,846 Total tbody rows (including header row): 27
+[INFO] 2026-12-02 13:47:52,814 Records extracted from page: 26
+[INFO] 2026-12-02 13:47:52,858 [INFO] FIR 28: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_0)
+[INFO] 2026-12-02 13:47:52,859 [INFO] FIR 28: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:47:55,189 [UNAVAILABLE] FIR 28: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2330ms
+[INFO] 2026-12-02 13:47:55,216 [90/399] FIR 0028/2024 | OK: 20 | Unavailable: 70 | Failed: 0 | Avg: 6.8s
+[INFO] 2026-12-02 13:47:57,416 [INFO] FIR 26: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_1)
+[INFO] 2026-12-02 13:47:57,424 [INFO] FIR 26: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:48:01,299 [UNAVAILABLE] FIR 26: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3874ms
+[INFO] 2026-12-02 13:48:01,366 [91/399] FIR 0026/2024 | OK: 20 | Unavailable: 71 | Failed: 0 | Avg: 6.8s
+[INFO] 2026-12-02 13:48:03,390 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=3, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:48:03,391 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:48:07,085 Form reset complete
+[INFO] 2026-12-02 13:48:08,600 Selecting district: AKOLA (value=19373)
+[INFO] 2026-12-02 13:48:17,722 District selected: AKOLA
+[INFO] 2026-12-02 13:48:17,723 Loading Police Station options
+[INFO] 2026-12-02 13:48:17,910 Police Stations available: 24
+[INFO] 2026-12-02 13:48:17,910 Selecting Police Station: TELHARA (value=19373023)
+[INFO] 2026-12-02 13:48:18,925 Police Station selected: TELHARA
+[INFO] 2026-12-02 13:48:18,926 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:48:19,239 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:48:19,564 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:48:19,565 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:48:19,566 Setting View Record to: 50
+[INFO] 2026-12-02 13:48:20,580 Executing FIR search
+[INFO] 2026-12-02 13:48:31,721 Search executed successfully
+[INFO] 2026-12-02 13:48:31,726 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:48:31,753 Total tbody rows (including header row): 27
+[INFO] 2026-12-02 13:48:35,417 Records extracted from page: 26
+[INFO] 2026-12-02 13:48:35,455 [INFO] FIR 25: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_2)
+[INFO] 2026-12-02 13:48:35,456 [INFO] FIR 25: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:48:37,915 [UNAVAILABLE] FIR 25: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2459ms
+[INFO] 2026-12-02 13:48:38,058 [92/399] FIR 0025/2024 | OK: 20 | Unavailable: 72 | Failed: 0 | Avg: 6.7s
+[INFO] 2026-12-02 13:48:40,249 [INFO] FIR 21: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_6)
+[INFO] 2026-12-02 13:48:40,250 [INFO] FIR 21: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:48:44,538 [UNAVAILABLE] FIR 21: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4288ms
+[INFO] 2026-12-02 13:48:44,632 [93/399] FIR 0021/2024 | OK: 20 | Unavailable: 73 | Failed: 0 | Avg: 6.7s
+[INFO] 2026-12-02 13:48:46,634 Loading batch: AMRAVATI CITY / BADNERA | 01/01/2024–31/01/2024 | Page 1 (2 MATCH FIRs)
+[INFO] 2026-12-02 13:48:46,634 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:48:50,864 Form reset complete
+[INFO] 2026-12-02 13:48:52,377 Selecting district: AMRAVATI CITY (value=19842)
+[INFO] 2026-12-02 13:49:01,502 District selected: AMRAVATI CITY
+[INFO] 2026-12-02 13:49:01,502 Loading Police Station options
+[INFO] 2026-12-02 13:49:01,675 Police Stations available: 11
+[INFO] 2026-12-02 13:49:01,675 Selecting Police Station: BADNERA (value=19842004)
+[INFO] 2026-12-02 13:49:02,700 Police Station selected: BADNERA
+[INFO] 2026-12-02 13:49:02,700 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:49:03,025 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:49:03,345 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:49:03,346 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:49:03,346 Setting View Record to: 50
+[INFO] 2026-12-02 13:49:04,364 Executing FIR search
+[INFO] 2026-12-02 13:49:17,334 Search executed successfully
+[INFO] 2026-12-02 13:49:17,351 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:49:17,395 Total tbody rows (including header row): 39
+[INFO] 2026-12-02 13:49:22,289 Records extracted from page: 38
+[INFO] 2026-12-02 13:49:22,299 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:49:22,300 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:49:26,030 Form reset complete
+[INFO] 2026-12-02 13:49:27,539 Selecting district: AMRAVATI CITY (value=19842)
+[INFO] 2026-12-02 13:49:36,605 District selected: AMRAVATI CITY
+[INFO] 2026-12-02 13:49:36,605 Loading Police Station options
+[INFO] 2026-12-02 13:49:36,764 Police Stations available: 11
+[INFO] 2026-12-02 13:49:36,764 Selecting Police Station: BADNERA (value=19842004)
+[INFO] 2026-12-02 13:49:37,802 Police Station selected: BADNERA
+[INFO] 2026-12-02 13:49:37,803 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:49:38,111 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:49:38,428 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:49:38,428 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:49:38,428 Setting View Record to: 50
+[INFO] 2026-12-02 13:49:39,438 Executing FIR search
+[INFO] 2026-12-02 13:49:50,903 Search executed successfully
+[INFO] 2026-12-02 13:49:50,906 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:49:50,910 Total tbody rows (including header row): 39
+[INFO] 2026-12-02 13:49:54,968 Records extracted from page: 38
+[INFO] 2026-12-02 13:49:54,986 [INFO] FIR 33: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_7)
+[INFO] 2026-12-02 13:49:54,989 [INFO] FIR 33: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:49:59,248 [UNAVAILABLE] FIR 33: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4258ms
+[INFO] 2026-12-02 13:49:59,275 [94/399] FIR 0033/2024 | OK: 20 | Unavailable: 74 | Failed: 0 | Avg: 6.7s
+[INFO] 2026-12-02 13:50:01,356 [INFO] FIR 31: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_9)
+[INFO] 2026-12-02 13:50:01,374 [INFO] FIR 31: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:50:05,647 [UNAVAILABLE] FIR 31: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4273ms
+[INFO] 2026-12-02 13:50:05,689 [95/399] FIR 0031/2024 | OK: 20 | Unavailable: 75 | Failed: 0 | Avg: 6.6s
+[INFO] 2026-12-02 13:50:07,695 Loading batch: AMRAVATI CITY / KHOLAPURI GATE | 01/01/2024–31/01/2024 | Page 1 (2 MATCH FIRs)
+[INFO] 2026-12-02 13:50:07,696 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:50:11,448 Form reset complete
+[INFO] 2026-12-02 13:50:12,953 Selecting district: AMRAVATI CITY (value=19842)
+[INFO] 2026-12-02 13:50:22,098 District selected: AMRAVATI CITY
+[INFO] 2026-12-02 13:50:22,099 Loading Police Station options
+[INFO] 2026-12-02 13:50:22,284 Police Stations available: 11
+[INFO] 2026-12-02 13:50:22,285 Selecting Police Station: KHOLAPURI GATE (value=19842043)
+[INFO] 2026-12-02 13:50:23,303 Police Station selected: KHOLAPURI GATE
+[INFO] 2026-12-02 13:50:23,304 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:50:23,613 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:50:23,933 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:50:23,933 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:50:23,933 Setting View Record to: 50
+[INFO] 2026-12-02 13:50:24,967 Executing FIR search
+[INFO] 2026-12-02 13:50:37,852 Search executed successfully
+[INFO] 2026-12-02 13:50:37,912 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:50:37,962 Total tbody rows (including header row): 24
+[INFO] 2026-12-02 13:50:42,175 Records extracted from page: 23
+[INFO] 2026-12-02 13:50:42,196 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:50:42,197 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:50:45,926 Form reset complete
+[INFO] 2026-12-02 13:50:47,440 Selecting district: AMRAVATI CITY (value=19842)
+[INFO] 2026-12-02 13:50:56,537 District selected: AMRAVATI CITY
+[INFO] 2026-12-02 13:50:56,539 Loading Police Station options
+[INFO] 2026-12-02 13:50:56,666 Police Stations available: 11
+[INFO] 2026-12-02 13:50:56,667 Selecting Police Station: KHOLAPURI GATE (value=19842043)
+[INFO] 2026-12-02 13:50:57,686 Police Station selected: KHOLAPURI GATE
+[INFO] 2026-12-02 13:50:57,686 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:50:58,000 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:50:58,319 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:50:58,320 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:50:58,321 Setting View Record to: 50
+[INFO] 2026-12-02 13:50:59,338 Executing FIR search
+[INFO] 2026-12-02 13:51:10,561 Search executed successfully
+[INFO] 2026-12-02 13:51:10,571 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:51:10,576 Total tbody rows (including header row): 24
+[INFO] 2026-12-02 13:51:13,267 Records extracted from page: 23
+[INFO] 2026-12-02 13:51:13,307 [INFO] FIR 19: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_8)
+[INFO] 2026-12-02 13:51:13,307 [INFO] FIR 19: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:51:16,620 [UNAVAILABLE] FIR 19: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3313ms
+[INFO] 2026-12-02 13:51:16,690 [96/399] FIR 0019/2024 | OK: 20 | Unavailable: 76 | Failed: 0 | Avg: 6.6s
+[INFO] 2026-12-02 13:51:18,811 [INFO] FIR 2: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_21)
+[INFO] 2026-12-02 13:51:18,819 [INFO] FIR 2: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:51:23,120 [UNAVAILABLE] FIR 2: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4300ms
+[INFO] 2026-12-02 13:51:23,329 [97/399] FIR 0002/2024 | OK: 20 | Unavailable: 77 | Failed: 0 | Avg: 6.6s
+[INFO] 2026-12-02 13:51:25,337 Loading batch: AMRAVATI CITY / KOTWALI | 01/01/2024–31/01/2024 | Page 1 (4 MATCH FIRs)
+[INFO] 2026-12-02 13:51:25,338 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:51:29,073 Form reset complete
+[INFO] 2026-12-02 13:51:30,603 Selecting district: AMRAVATI CITY (value=19842)
+[INFO] 2026-12-02 13:51:39,758 District selected: AMRAVATI CITY
+[INFO] 2026-12-02 13:51:39,819 Loading Police Station options
+[INFO] 2026-12-02 13:51:40,109 Police Stations available: 11
+[INFO] 2026-12-02 13:51:40,111 Selecting Police Station: KOTWALI (value=19842044)
+[INFO] 2026-12-02 13:51:41,132 Police Station selected: KOTWALI
+[INFO] 2026-12-02 13:51:41,133 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:51:41,444 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:51:41,765 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:51:41,765 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:51:41,765 Setting View Record to: 50
+[INFO] 2026-12-02 13:51:42,799 Executing FIR search
+[INFO] 2026-12-02 13:51:56,457 Search executed successfully
+[INFO] 2026-12-02 13:51:56,503 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:51:56,511 Total tbody rows (including header row): 39
+[INFO] 2026-12-02 13:52:01,247 Records extracted from page: 38
+[INFO] 2026-12-02 13:52:01,255 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:52:01,260 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:52:05,006 Form reset complete
+[INFO] 2026-12-02 13:52:06,609 Selecting district: AMRAVATI CITY (value=19842)
+[INFO] 2026-12-02 13:52:15,800 District selected: AMRAVATI CITY
+[INFO] 2026-12-02 13:52:15,801 Loading Police Station options
+[INFO] 2026-12-02 13:52:15,961 Police Stations available: 11
+[INFO] 2026-12-02 13:52:15,961 Selecting Police Station: KOTWALI (value=19842044)
+[INFO] 2026-12-02 13:52:16,987 Police Station selected: KOTWALI
+[INFO] 2026-12-02 13:52:16,994 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:52:17,313 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:52:17,631 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:52:17,631 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:52:17,631 Setting View Record to: 50
+[INFO] 2026-12-02 13:52:18,654 Executing FIR search
+[INFO] 2026-12-02 13:52:29,646 Search executed successfully
+[INFO] 2026-12-02 13:52:29,649 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:52:29,654 Total tbody rows (including header row): 39
+[INFO] 2026-12-02 13:52:33,044 Records extracted from page: 38
+[INFO] 2026-12-02 13:52:33,066 [INFO] FIR 29: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_11)
+[INFO] 2026-12-02 13:52:33,068 [INFO] FIR 29: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:52:36,300 [UNAVAILABLE] FIR 29: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 3232ms
+[INFO] 2026-12-02 13:52:36,326 [98/399] FIR 0029/2024 | OK: 20 | Unavailable: 78 | Failed: 0 | Avg: 6.5s
+[INFO] 2026-12-02 13:52:38,422 [INFO] FIR 22: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_17)
+[INFO] 2026-12-02 13:52:38,424 [INFO] FIR 22: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:52:44,039 [UNAVAILABLE] FIR 22: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 5615ms
+[INFO] 2026-12-02 13:52:44,055 [99/399] FIR 0022/2024 | OK: 20 | Unavailable: 79 | Failed: 0 | Avg: 6.5s
+[INFO] 2026-12-02 13:52:46,088 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:52:46,090 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:52:50,180 Form reset complete
+[INFO] 2026-12-02 13:52:51,681 Selecting district: AMRAVATI CITY (value=19842)
+[INFO] 2026-12-02 13:53:00,797 District selected: AMRAVATI CITY
+[INFO] 2026-12-02 13:53:00,797 Loading Police Station options
+[INFO] 2026-12-02 13:53:00,952 Police Stations available: 11
+[INFO] 2026-12-02 13:53:00,952 Selecting Police Station: KOTWALI (value=19842044)
+[INFO] 2026-12-02 13:53:01,980 Police Station selected: KOTWALI
+[INFO] 2026-12-02 13:53:01,980 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:53:02,290 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:53:02,605 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:53:02,605 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:53:02,606 Setting View Record to: 50
+[INFO] 2026-12-02 13:53:03,623 Executing FIR search
+[INFO] 2026-12-02 13:53:14,560 Search executed successfully
+[INFO] 2026-12-02 13:53:14,564 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:53:14,569 Total tbody rows (including header row): 39
+[INFO] 2026-12-02 13:53:18,797 Records extracted from page: 38
+[INFO] 2026-12-02 13:53:18,821 [INFO] FIR 13: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_25)
+[INFO] 2026-12-02 13:53:18,822 [INFO] FIR 13: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:53:23,136 [UNAVAILABLE] FIR 13: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 4314ms
+[INFO] 2026-12-02 13:53:23,158 [100/399] FIR 0013/2024 | OK: 20 | Unavailable: 80 | Failed: 0 | Avg: 6.5s
+[INFO] 2026-12-02 13:53:25,316 [INFO] FIR 5: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_33)
+[INFO] 2026-12-02 13:53:25,319 [INFO] FIR 5: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:53:37,998 [INFO] FIR 5: Download started — filename='0005 Publish FIR.pdf', initiation=12679ms
+[INFO] 2026-12-02 13:53:37,999 [INFO] FIR 5: Saving PDF to downloads\AMRAVATI_CITY_KOTWALI_2024_5.pdf
+[INFO] 2026-12-02 13:53:39,173 [INFO] FIR 5: Download completed — total elapsed=13854ms
+[INFO] 2026-12-02 13:53:39,176 [INFO] FIR 5: Validating PDF
+[INFO] 2026-12-02 13:53:39,219 [INFO] FIR 5: PDF verified successfully (206027 bytes, elapsed=13854ms)
+[INFO] 2026-12-02 13:53:39,267 [101/399] FIR 0005/2024 | OK: 21 | Unavailable: 80 | Failed: 0 | Avg: 6.6s
+[INFO] 2026-12-02 13:53:41,275 Loading batch: AMRAVATI CITY / NAGPURI GATE | 01/01/2024–31/01/2024 | Page 1 (3 MATCH FIRs)
+[INFO] 2026-12-02 13:53:41,276 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:53:45,665 Form reset complete
+[INFO] 2026-12-02 13:53:47,176 Selecting district: AMRAVATI CITY (value=19842)
+[INFO] 2026-12-02 13:53:56,263 District selected: AMRAVATI CITY
+[INFO] 2026-12-02 13:53:56,263 Loading Police Station options
+[INFO] 2026-12-02 13:53:56,418 Police Stations available: 11
+[INFO] 2026-12-02 13:53:56,420 Selecting Police Station: NAGPURI GATE (value=19842052)
+[INFO] 2026-12-02 13:53:57,432 Police Station selected: NAGPURI GATE
+[INFO] 2026-12-02 13:53:57,434 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:53:57,745 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:53:58,063 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:53:58,063 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:53:58,064 Setting View Record to: 50
+[INFO] 2026-12-02 13:53:59,073 Executing FIR search
+[INFO] 2026-12-02 13:54:11,059 Search executed successfully
+[INFO] 2026-12-02 13:54:11,064 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:54:11,069 Total tbody rows (including header row): 35
+[INFO] 2026-12-02 13:54:14,672 Records extracted from page: 34
+[INFO] 2026-12-02 13:54:14,708 [INFO] FIR 23: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_11)
+[INFO] 2026-12-02 13:54:14,710 [INFO] FIR 23: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:54:16,945 [UNAVAILABLE] FIR 23: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2235ms
+[INFO] 2026-12-02 13:54:16,991 [102/399] FIR 0023/2024 | OK: 21 | Unavailable: 81 | Failed: 0 | Avg: 6.5s
+[INFO] 2026-12-02 13:54:19,087 [INFO] FIR 10: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_24)
+[INFO] 2026-12-02 13:54:19,088 [INFO] FIR 10: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:54:21,333 [UNAVAILABLE] FIR 10: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2245ms
+[INFO] 2026-12-02 13:54:21,370 [103/399] FIR 0010/2024 | OK: 21 | Unavailable: 82 | Failed: 0 | Avg: 6.5s
+[INFO] 2026-12-02 13:54:23,386 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=4, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:54:23,386 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:54:27,169 Form reset complete
+[INFO] 2026-12-02 13:54:28,676 Selecting district: AMRAVATI CITY (value=19842)
+[INFO] 2026-12-02 13:54:37,818 District selected: AMRAVATI CITY
+[INFO] 2026-12-02 13:54:37,853 Loading Police Station options
+[INFO] 2026-12-02 13:54:38,542 Police Stations available: 11
+[INFO] 2026-12-02 13:54:38,550 Selecting Police Station: NAGPURI GATE (value=19842052)
+[INFO] 2026-12-02 13:54:39,676 Police Station selected: NAGPURI GATE
+[INFO] 2026-12-02 13:54:39,751 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:54:40,128 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:54:40,623 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:54:40,649 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:54:40,649 Setting View Record to: 50
+[INFO] 2026-12-02 13:54:41,800 Executing FIR search
+[INFO] 2026-12-02 13:54:52,948 Search executed successfully
+[INFO] 2026-12-02 13:54:52,951 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:54:52,956 Total tbody rows (including header row): 35
+[INFO] 2026-12-02 13:54:56,541 Records extracted from page: 34
+[INFO] 2026-12-02 13:54:56,579 [INFO] FIR 9: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_25)
+[INFO] 2026-12-02 13:54:56,580 [INFO] FIR 9: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:55:42,320 [INFO] FIR 9: Download started — filename='0009 Publish FIR.pdf', initiation=45740ms
+[INFO] 2026-12-02 13:55:42,326 [INFO] FIR 9: Saving PDF to downloads\AMRAVATI_CITY_NAGPURI_GATE_2024_9.pdf
+[INFO] 2026-12-02 13:55:42,996 [INFO] FIR 9: Download completed — total elapsed=46416ms
+[INFO] 2026-12-02 13:55:43,082 [INFO] FIR 9: Validating PDF
+[INFO] 2026-12-02 13:55:43,467 [INFO] FIR 9: PDF verified successfully (171396 bytes, elapsed=46416ms)
+[INFO] 2026-12-02 13:55:43,598 [104/399] FIR 0009/2024 | OK: 22 | Unavailable: 82 | Failed: 0 | Avg: 6.9s
+[INFO] 2026-12-02 13:55:45,614 Loading batch: AMRAVATI CITY / NANDGAON PETH | 01/01/2024–31/01/2024 | Page 1 (4 MATCH FIRs)
+[INFO] 2026-12-02 13:55:45,615 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:55:49,375 Form reset complete
+[INFO] 2026-12-02 13:55:50,880 Selecting district: AMRAVATI CITY (value=19842)
+[INFO] 2026-12-02 13:55:59,984 District selected: AMRAVATI CITY
+[INFO] 2026-12-02 13:55:59,994 Loading Police Station options
+[INFO] 2026-12-02 13:56:00,184 Police Stations available: 11
+[INFO] 2026-12-02 13:56:00,184 Selecting Police Station: NANDGAON PETH (value=19842053)
+[INFO] 2026-12-02 13:56:01,207 Police Station selected: NANDGAON PETH
+[INFO] 2026-12-02 13:56:01,208 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:56:01,519 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:56:01,838 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:56:01,838 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:56:01,839 Setting View Record to: 50
+[INFO] 2026-12-02 13:56:02,857 Executing FIR search
+[INFO] 2026-12-02 13:56:14,382 Search executed successfully
+[INFO] 2026-12-02 13:56:14,385 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:56:14,392 Total tbody rows (including header row): 34
+[INFO] 2026-12-02 13:56:19,199 Records extracted from page: 33
+[INFO] 2026-12-02 13:56:19,275 [INFO] FIR 30: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_4)
+[INFO] 2026-12-02 13:56:19,276 [INFO] FIR 30: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:56:20,516 [UNAVAILABLE] FIR 30: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 1240ms
+[INFO] 2026-12-02 13:56:20,577 [105/399] FIR 0030/2024 | OK: 22 | Unavailable: 83 | Failed: 0 | Avg: 6.8s
+[INFO] 2026-12-02 13:56:22,985 [INFO] FIR 16: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_18)
+[INFO] 2026-12-02 13:56:22,991 [INFO] FIR 16: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:57:24,435 [INFO] FIR 16: Download started — filename='0016 Publish FIR.pdf', initiation=61443ms
+[INFO] 2026-12-02 13:57:24,435 [INFO] FIR 16: Saving PDF to downloads\AMRAVATI_CITY_NANDGAON_PETH_2024_16.pdf
+[INFO] 2026-12-02 13:57:24,797 [INFO] FIR 16: Download completed — total elapsed=61806ms
+[INFO] 2026-12-02 13:57:24,800 [INFO] FIR 16: Validating PDF
+[INFO] 2026-12-02 13:57:24,838 [INFO] FIR 16: PDF verified successfully (181350 bytes, elapsed=61806ms)
+[INFO] 2026-12-02 13:57:24,894 [106/399] FIR 0016/2024 | OK: 23 | Unavailable: 83 | Failed: 0 | Avg: 7.3s
+[INFO] 2026-12-02 13:57:26,936 [INFO] FIR 10: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_24)
+[INFO] 2026-12-02 13:57:26,936 [INFO] FIR 10: Waiting for server response (timeout 180s)
+[INFO] 2026-12-02 13:58:28,069 [INFO] FIR 10: Download started — filename='0010 Publish FIR.pdf', initiation=61133ms
+[INFO] 2026-12-02 13:58:28,070 [INFO] FIR 10: Saving PDF to downloads\AMRAVATI_CITY_NANDGAON_PETH_2024_10.pdf
+[INFO] 2026-12-02 13:58:28,358 [INFO] FIR 10: Download completed — total elapsed=61421ms
+[INFO] 2026-12-02 13:58:28,365 [INFO] FIR 10: Validating PDF
+[INFO] 2026-12-02 13:58:28,377 [INFO] FIR 10: PDF verified successfully (161149 bytes, elapsed=61421ms)
+[INFO] 2026-12-02 13:58:28,407 [107/399] FIR 0010/2024 | OK: 24 | Unavailable: 83 | Failed: 0 | Avg: 7.9s
+[INFO] 2026-12-02 13:58:30,454 [INFO] FIR 4: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_30)
+[INFO] 2026-12-02 13:58:30,463 [INFO] FIR 4: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:58:32,365 [UNAVAILABLE] FIR 4: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 1902ms
+[INFO] 2026-12-02 13:58:32,400 [108/399] FIR 0004/2024 | OK: 24 | Unavailable: 84 | Failed: 0 | Avg: 7.8s
+[INFO] 2026-12-02 13:58:34,411 Loading batch: AMRAVATI CITY / WALGAON | 01/01/2024–31/01/2024 | Page 1 (8 MATCH FIRs)
+[INFO] 2026-12-02 13:58:34,412 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:58:38,104 Form reset complete
+[INFO] 2026-12-02 13:58:39,619 Selecting district: AMRAVATI CITY (value=19842)
+[INFO] 2026-12-02 13:58:48,693 District selected: AMRAVATI CITY
+[INFO] 2026-12-02 13:58:48,693 Loading Police Station options
+[INFO] 2026-12-02 13:58:48,878 Police Stations available: 11
+[INFO] 2026-12-02 13:58:48,878 Selecting Police Station: WALGAON (value=19842081)
+[INFO] 2026-12-02 13:58:49,898 Police Station selected: WALGAON
+[INFO] 2026-12-02 13:58:49,898 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:58:50,214 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:58:50,532 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:58:50,532 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:58:50,533 Setting View Record to: 50
+[INFO] 2026-12-02 13:58:51,553 Executing FIR search
+[INFO] 2026-12-02 13:59:03,213 Search executed successfully
+[INFO] 2026-12-02 13:59:03,217 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:59:03,222 Total tbody rows (including header row): 30
+[INFO] 2026-12-02 13:59:05,934 Records extracted from page: 29
+[INFO] 2026-12-02 13:59:05,967 [INFO] FIR 33: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_0)
+[INFO] 2026-12-02 13:59:05,967 [INFO] FIR 33: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:59:08,189 [UNAVAILABLE] FIR 33: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 2221ms
+[INFO] 2026-12-02 13:59:08,229 [109/399] FIR 0033/2024 | OK: 24 | Unavailable: 85 | Failed: 0 | Avg: 7.7s
+[INFO] 2026-12-02 13:59:10,241 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=6, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:59:10,241 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:59:14,238 Form reset complete
+[INFO] 2026-12-02 13:59:15,754 Selecting district: AMRAVATI CITY (value=19842)
+[INFO] 2026-12-02 13:59:24,817 District selected: AMRAVATI CITY
+[INFO] 2026-12-02 13:59:24,818 Loading Police Station options
+[INFO] 2026-12-02 13:59:25,093 Police Stations available: 11
+[INFO] 2026-12-02 13:59:25,093 Selecting Police Station: WALGAON (value=19842081)
+[INFO] 2026-12-02 13:59:26,107 Police Station selected: WALGAON
+[INFO] 2026-12-02 13:59:26,108 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 13:59:26,423 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 13:59:26,744 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 13:59:26,744 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 13:59:26,744 Setting View Record to: 50
+[INFO] 2026-12-02 13:59:27,760 Executing FIR search
+[INFO] 2026-12-02 13:59:38,938 Search executed successfully
+[INFO] 2026-12-02 13:59:38,941 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:59:38,944 Total tbody rows (including header row): 30
+[INFO] 2026-12-02 13:59:41,614 Records extracted from page: 29
+[INFO] 2026-12-02 13:59:41,639 [INFO] FIR 32: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_1)
+[INFO] 2026-12-02 13:59:41,640 [INFO] FIR 32: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:59:42,875 [UNAVAILABLE] FIR 32: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 1235ms
+[INFO] 2026-12-02 13:59:42,928 [110/399] FIR 0032/2024 | OK: 24 | Unavailable: 86 | Failed: 0 | Avg: 7.7s
+[INFO] 2026-12-02 13:59:45,023 [INFO] FIR 28: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_5)
+[INFO] 2026-12-02 13:59:45,023 [INFO] FIR 28: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 13:59:46,717 [UNAVAILABLE] FIR 28: Server returned HTML form reset instead of PDF attachment (status=200, ct='text/html; charset=utf-8') in 1693ms
+[INFO] 2026-12-02 13:59:46,735 [111/399] FIR 0028/2024 | OK: 24 | Unavailable: 87 | Failed: 0 | Avg: 7.6s
+[INFO] 2026-12-02 13:59:48,755 [SESSION REFRESH] Reloading PublishedFIRs.aspx (downloads_since_refresh=2, consecutive_html_resets=2)
+[INFO] 2026-12-02 13:59:48,755 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 13:59:52,542 Form reset complete
+[INFO] 2026-12-02 13:59:54,053 Selecting district: AMRAVATI CITY (value=19842)
+[INFO] 2026-12-02 14:00:03,152 District selected: AMRAVATI CITY
+[INFO] 2026-12-02 14:00:03,153 Loading Police Station options
+[INFO] 2026-12-02 14:00:03,285 Police Stations available: 11
+[INFO] 2026-12-02 14:00:03,285 Selecting Police Station: WALGAON (value=19842081)
+[INFO] 2026-12-02 14:00:04,304 Police Station selected: WALGAON
+[INFO] 2026-12-02 14:00:04,305 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 14:00:04,622 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 14:00:04,941 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 14:00:04,941 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 14:00:04,941 Setting View Record to: 50
+[INFO] 2026-12-02 14:00:05,959 Executing FIR search
+[INFO] 2026-12-02 14:00:16,882 Search executed successfully
+[INFO] 2026-12-02 14:00:16,884 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 14:00:16,888 Total tbody rows (including header row): 30
+[INFO] 2026-12-02 14:00:19,446 Records extracted from page: 29
+[INFO] 2026-12-02 14:00:19,469 [INFO] FIR 27: Download requested (button: ContentPlaceHolder1_gdvDeadBody_btnDownload_6)
+[INFO] 2026-12-02 14:00:19,470 [INFO] FIR 27: Waiting for server response (timeout 180s)
+[WARNING] 2026-12-02 14:01:57,169 [UNAVAILABLE] FIR 27: Server returned HTML form reset instead of PDF attachment (status=302, ct='text/html; charset=utf-8') in 97698ms
+[INFO] 2026-12-02 14:01:57,196 [112/399] FIR 0027/2024 | OK: 24 | Unavailable: 88 | Failed: 0 | Avg: 8.4s
+[ERROR] 2026-12-02 14:01:59,305 [ERROR] FIR 19: Download button not found: #ContentPlaceHolder1_gdvDeadBody_btnDownload_13
+[WARNING] 2026-12-02 14:01:59,314 [RETRY] FIR 0019/2024: Attempt 2/3 after 5s backoff...
+[INFO] 2026-12-02 14:02:04,335 Resetting search form (reloading FIR page)
+[ERROR] 2026-12-02 14:03:04,621 Download batch failed: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx", waiting until "networkidle"
+Traceback (most recent call last):
+  File "C:\Users\Dell\Documents\GitHub\MH-Automation\main.py", line 769, in run_download_matches
+    res = await download_fir_pdf_with_retry(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\Dell\Documents\GitHub\MH-Automation\scraper\pdf_downloader.py", line 392, in download_fir_pdf_with_retry
+    new_idx = await refresh_search_fn(fir_uid)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Dell\Documents\GitHub\MH-Automation\main.py", line 733, in _refresh_for_uid
+    uid_map = await _load_search_and_page(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        dist_obj, ps_name, date_from, date_to, page_num, force_reset=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Dell\Documents\GitHub\MH-Automation\main.py", line 679, in _load_search_and_page
+    await reset_form(fir_page, settings)
+  File "C:\Users\Dell\Documents\GitHub\MH-Automation\scraper\navigation.py", line 41, in reset_form
+    await page.goto(fir_url, wait_until="networkidle", timeout=timeout)
+  File "C:\Users\Dell\Documents\GitHub\MH-Automation\.venv\Lib\site-packages\playwright\async_api\_generated.py", line 18392, in goto
+    await self._impl_obj.goto(
+    ...<4 lines>...
+    )
+  File "C:\Users\Dell\Documents\GitHub\MH-Automation\.venv\Lib\site-packages\playwright\_impl\page.py", line 600, in goto
+    return await self._main_frame.goto(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        url=url, timeout=timeout, wait_until=wait_until, referer=referer
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Dell\Documents\GitHub\MH-Automation\.venv\Lib\site-packages\playwright\_impl\frame.py", line 217, in goto
+    await self._channel.goto(
+    ...<4 lines>...
+    )
+  File "C:\Users\Dell\Documents\GitHub\MH-Automation\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\Dell\Documents\GitHub\MH-Automation\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "C:\Users\Dell\Documents\GitHub\MH-Automation\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Dell\Documents\GitHub\MH-Automation\.venv\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx", waiting until "networkidle"
+
+[INFO] 2026-12-02 14:03:35,458 Shutting down browser
+[INFO] 2026-12-02 14:03:37,052 Browser closed
+[INFO] 2026-12-02 14:03:37,052 Download stage complete: completed=24 | unavailable=88 | failed=0

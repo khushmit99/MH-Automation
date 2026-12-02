@@ -93,9 +93,13 @@ echo ====================================================
 echo   Run full pipeline:  run.bat
 echo   Or individual commands inside .venv:
 echo     python main.py --test
-echo     python main.py --download [--limit 1]
+echo     python main.py --download
 echo     python main.py --validate-pdfs
 echo     python main.py --extract
+
+
+
+
 echo     python main.py --pipeline
 echo ====================================================
 endlocal

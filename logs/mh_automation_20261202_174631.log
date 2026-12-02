@@ -1,0 +1,447 @@
+[INFO] 2026-12-02 17:46:31,363 Starting MH Automation
+[INFO] 2026-12-02 17:47:48,327 Mode: FULL PIPELINE
+[INFO] 2026-12-02 17:47:48,345 ============================================================
+[INFO] 2026-12-02 17:47:48,346 MH-Automation  -  FULL PIPELINE MODE
+[INFO] 2026-12-02 17:47:48,346 ============================================================
+[INFO] 2026-12-02 17:47:48,347 ============================================================
+[INFO] 2026-12-02 17:47:48,347 MH-Automation  –  FULL MODE
+[INFO] 2026-12-02 17:47:48,348 ============================================================
+[INFO] 2026-12-02 17:47:48,355 Date range: 07/10/2026 – 07/11/2026 (2 chunk(s), max 30d/chunk)
+[INFO] 2026-12-02 17:47:48,356 District filter: 'THANE CITY'
+[INFO] 2026-12-02 17:47:48,372 Database ready: data/mh_firs.db
+[INFO] 2026-12-02 17:47:48,375 Existing progress loaded: data/scraper_progress.json (159 completed searches)
+[INFO] 2026-12-02 17:47:48,382 Starting Playwright Chromium browser
+[INFO] 2026-12-02 17:47:57,105 Browser launched successfully
+[INFO] 2026-12-02 17:47:57,117 Opening Maharashtra Police homepage: https://citizen.mahapolice.gov.in/Citizen/MH/index.aspx
+[INFO] 2026-12-02 17:48:01,176 Homepage loaded: 'Government of Maharashtra'
+[INFO] 2026-12-02 17:48:01,177 Locating Published FIR tile on homepage
+[INFO] 2026-12-02 17:48:01,241 Clicking Published FIR tile (opens in new tab)
+[INFO] 2026-12-02 17:48:05,959 Published FIR page opened: https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx
+[INFO] 2026-12-02 17:48:05,961 Published FIR search page verified ✓
+[INFO] 2026-12-02 17:48:05,961 Loading district (Unit) options
+[INFO] 2026-12-02 17:48:06,332 Districts available: 50
+[INFO] 2026-12-02 17:48:06,332 Total districts available: 50
+[INFO] 2026-12-02 17:48:06,333 Districts matching 'THANE CITY': 1
+[INFO] 2026-12-02 17:48:06,333 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:48:08,630 Form reset complete
+[INFO] 2026-12-02 17:48:10,636 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:48:19,687 District selected: THANE CITY
+[INFO] 2026-12-02 17:48:19,688 Loading Police Station options
+[INFO] 2026-12-02 17:48:19,967 Police Stations available: 37
+[INFO] 2026-12-02 17:48:19,967 THANE CITY: 37 police stations selected
+[INFO] 2026-12-02 17:48:20,000 Search: THANE CITY / AMBERNATH  07/10/2026 – 05/11/2026
+[INFO] 2026-12-02 17:48:20,000 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:48:22,326 Form reset complete
+[INFO] 2026-12-02 17:48:24,343 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:48:33,383 District selected: THANE CITY
+[INFO] 2026-12-02 17:48:33,383 Selecting Police Station: AMBERNATH (value=19399001)
+[INFO] 2026-12-02 17:48:34,437 Police Station selected: AMBERNATH
+[INFO] 2026-12-02 17:48:34,438 Setting Date From: 07/10/2026
+[INFO] 2026-12-02 17:48:34,766 Setting Date To: 05/11/2026
+[INFO] 2026-12-02 17:48:35,097 Date From confirmed: '07/10/2026'
+[INFO] 2026-12-02 17:48:35,097 Date To   confirmed: '05/11/2026'
+[INFO] 2026-12-02 17:48:35,098 Setting View Record to: 50
+[INFO] 2026-12-02 17:48:36,127 Executing FIR search
+[INFO] 2026-12-02 17:48:47,592 Search executed successfully
+[INFO] 2026-12-02 17:48:47,597 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:48:47,602 Total tbody rows (including header row): 53
+[INFO] 2026-12-02 17:48:52,299 Records extracted from page: 50
+[INFO] 2026-12-02 17:48:52,299 Records on page 1: 50
+[INFO] 2026-12-02 17:48:53,804 Page 1 saved – MATCH: 3 | NO_MATCH: 39 | REVIEW_REQUIRED: 8 | New: 50 | Dup: 0
+[INFO] 2026-12-02 17:48:53,804 Navigating to page 2
+[INFO] 2026-12-02 17:48:57,546 Navigated to page 2 (active pager='2')
+[INFO] 2026-12-02 17:48:57,549 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:48:57,553 Total tbody rows (including header row): 50
+[INFO] 2026-12-02 17:49:01,991 Records extracted from page: 47
+[INFO] 2026-12-02 17:49:01,992 Records on page 2: 47
+[INFO] 2026-12-02 17:49:03,383 Page 2 saved – MATCH: 1 | NO_MATCH: 43 | REVIEW_REQUIRED: 3 | New: 47 | Dup: 0
+[INFO] 2026-12-02 17:49:03,384 Section classification total – MATCH: 4 | NO_MATCH: 82 | REVIEW_REQUIRED: 11
+[INFO] 2026-12-02 17:49:03,384 Records discovered: 97 | New: 97 | Duplicates skipped: 0
+[INFO] 2026-12-02 17:49:03,427 Progress: completed THANE CITY/AMBERNATH 07/10/2026–05/11/2026  new=97
+[INFO] 2026-12-02 17:49:03,428 [THANE CITY / AMBERNATH | 07/10/2026–05/11/2026] -> completed new=97 match=4
+[INFO] 2026-12-02 17:49:03,459 Search: THANE CITY / AMBERNATH  06/11/2026 – 07/11/2026
+[INFO] 2026-12-02 17:49:03,460 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:49:05,754 Form reset complete
+[INFO] 2026-12-02 17:49:07,769 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:49:16,821 District selected: THANE CITY
+[INFO] 2026-12-02 17:49:16,821 Selecting Police Station: AMBERNATH (value=19399001)
+[INFO] 2026-12-02 17:49:17,875 Police Station selected: AMBERNATH
+[INFO] 2026-12-02 17:49:17,875 Setting Date From: 06/11/2026
+[INFO] 2026-12-02 17:49:18,188 Setting Date To: 07/11/2026
+[INFO] 2026-12-02 17:49:18,514 Date From confirmed: '06/11/2026'
+[INFO] 2026-12-02 17:49:18,515 Date To   confirmed: '07/11/2026'
+[INFO] 2026-12-02 17:49:18,515 Setting View Record to: 50
+[INFO] 2026-12-02 17:49:19,529 Executing FIR search
+[INFO] 2026-12-02 17:49:30,439 Search executed successfully
+[INFO] 2026-12-02 17:49:30,442 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:49:30,445 Total tbody rows (including header row): 5
+[INFO] 2026-12-02 17:49:30,750 Records extracted from page: 4
+[INFO] 2026-12-02 17:49:30,750 Records on page 1: 4
+[INFO] 2026-12-02 17:49:30,868 Page 1 saved – MATCH: 0 | NO_MATCH: 4 | REVIEW_REQUIRED: 0 | New: 4 | Dup: 0
+[INFO] 2026-12-02 17:49:30,869 Section classification total – MATCH: 0 | NO_MATCH: 4 | REVIEW_REQUIRED: 0
+[INFO] 2026-12-02 17:49:30,869 Records discovered: 4 | New: 4 | Duplicates skipped: 0
+[INFO] 2026-12-02 17:49:30,899 Progress: completed THANE CITY/AMBERNATH 06/11/2026–07/11/2026  new=4
+[INFO] 2026-12-02 17:49:30,900 [THANE CITY / AMBERNATH | 06/11/2026–07/11/2026] -> completed new=4 match=0
+[INFO] 2026-12-02 17:49:30,922 Search: THANE CITY / BADLAPUR  07/10/2026 – 05/11/2026
+[INFO] 2026-12-02 17:49:30,922 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:49:33,222 Form reset complete
+[INFO] 2026-12-02 17:49:35,223 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:49:44,277 District selected: THANE CITY
+[INFO] 2026-12-02 17:49:44,278 Selecting Police Station: BADLAPUR (value=19399002)
+[INFO] 2026-12-02 17:49:45,369 Police Station selected: BADLAPUR
+[INFO] 2026-12-02 17:49:45,370 Setting Date From: 07/10/2026
+[INFO] 2026-12-02 17:49:45,683 Setting Date To: 05/11/2026
+[INFO] 2026-12-02 17:49:46,014 Date From confirmed: '07/10/2026'
+[INFO] 2026-12-02 17:49:46,015 Date To   confirmed: '05/11/2026'
+[INFO] 2026-12-02 17:49:46,016 Setting View Record to: 50
+[INFO] 2026-12-02 17:49:47,043 Executing FIR search
+[INFO] 2026-12-02 17:49:58,149 Search executed successfully
+[INFO] 2026-12-02 17:49:58,152 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:49:58,156 Total tbody rows (including header row): 44
+[INFO] 2026-12-02 17:50:01,815 Records extracted from page: 43
+[INFO] 2026-12-02 17:50:01,815 Records on page 1: 43
+[INFO] 2026-12-02 17:50:03,065 Page 1 saved – MATCH: 1 | NO_MATCH: 42 | REVIEW_REQUIRED: 0 | New: 43 | Dup: 0
+[INFO] 2026-12-02 17:50:03,065 Section classification total – MATCH: 1 | NO_MATCH: 42 | REVIEW_REQUIRED: 0
+[INFO] 2026-12-02 17:50:03,066 Records discovered: 43 | New: 43 | Duplicates skipped: 0
+[INFO] 2026-12-02 17:50:03,098 Progress: completed THANE CITY/BADLAPUR 07/10/2026–05/11/2026  new=43
+[INFO] 2026-12-02 17:50:03,099 [THANE CITY / BADLAPUR | 07/10/2026–05/11/2026] -> completed new=43 match=1
+[INFO] 2026-12-02 17:50:03,128 Search: THANE CITY / BADLAPUR  06/11/2026 – 07/11/2026
+[INFO] 2026-12-02 17:50:03,128 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:50:05,398 Form reset complete
+[INFO] 2026-12-02 17:50:07,405 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:50:16,453 District selected: THANE CITY
+[INFO] 2026-12-02 17:50:16,454 Selecting Police Station: BADLAPUR (value=19399002)
+[INFO] 2026-12-02 17:50:17,530 Police Station selected: BADLAPUR
+[INFO] 2026-12-02 17:50:17,531 Setting Date From: 06/11/2026
+[INFO] 2026-12-02 17:50:17,844 Setting Date To: 07/11/2026
+[INFO] 2026-12-02 17:50:18,173 Date From confirmed: '06/11/2026'
+[INFO] 2026-12-02 17:50:18,174 Date To   confirmed: '07/11/2026'
+[INFO] 2026-12-02 17:50:18,175 Setting View Record to: 50
+[INFO] 2026-12-02 17:50:19,196 Executing FIR search
+[INFO] 2026-12-02 17:50:30,186 Search executed successfully
+[INFO] 2026-12-02 17:50:30,189 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:50:30,192 Total tbody rows (including header row): 4
+[INFO] 2026-12-02 17:50:30,431 Records extracted from page: 3
+[INFO] 2026-12-02 17:50:30,432 Records on page 1: 3
+[INFO] 2026-12-02 17:50:30,497 Page 1 saved – MATCH: 1 | NO_MATCH: 2 | REVIEW_REQUIRED: 0 | New: 3 | Dup: 0
+[INFO] 2026-12-02 17:50:30,498 Section classification total – MATCH: 1 | NO_MATCH: 2 | REVIEW_REQUIRED: 0
+[INFO] 2026-12-02 17:50:30,498 Records discovered: 3 | New: 3 | Duplicates skipped: 0
+[INFO] 2026-12-02 17:50:30,527 Progress: completed THANE CITY/BADLAPUR 06/11/2026–07/11/2026  new=3
+[INFO] 2026-12-02 17:50:30,528 [THANE CITY / BADLAPUR | 06/11/2026–07/11/2026] -> completed new=3 match=1
+[INFO] 2026-12-02 17:50:30,558 Search: THANE CITY / BAZARPETH  07/10/2026 – 05/11/2026
+[INFO] 2026-12-02 17:50:30,558 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:50:32,777 Form reset complete
+[INFO] 2026-12-02 17:50:34,785 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:50:43,826 District selected: THANE CITY
+[INFO] 2026-12-02 17:50:43,827 Selecting Police Station: BAZARPETH (value=19399003)
+[INFO] 2026-12-02 17:50:44,924 Police Station selected: BAZARPETH
+[INFO] 2026-12-02 17:50:44,924 Setting Date From: 07/10/2026
+[INFO] 2026-12-02 17:50:45,239 Setting Date To: 05/11/2026
+[INFO] 2026-12-02 17:50:45,570 Date From confirmed: '07/10/2026'
+[INFO] 2026-12-02 17:50:45,571 Date To   confirmed: '05/11/2026'
+[INFO] 2026-12-02 17:50:45,572 Setting View Record to: 50
+[INFO] 2026-12-02 17:50:46,591 Executing FIR search
+[INFO] 2026-12-02 17:50:57,848 Search executed successfully
+[INFO] 2026-12-02 17:50:57,851 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:50:57,856 Total tbody rows (including header row): 47
+[INFO] 2026-12-02 17:51:01,836 Records extracted from page: 46
+[INFO] 2026-12-02 17:51:01,836 Records on page 1: 46
+[INFO] 2026-12-02 17:51:03,179 Page 1 saved – MATCH: 0 | NO_MATCH: 46 | REVIEW_REQUIRED: 0 | New: 46 | Dup: 0
+[INFO] 2026-12-02 17:51:03,179 Section classification total – MATCH: 0 | NO_MATCH: 46 | REVIEW_REQUIRED: 0
+[INFO] 2026-12-02 17:51:03,180 Records discovered: 46 | New: 46 | Duplicates skipped: 0
+[INFO] 2026-12-02 17:51:03,215 Progress: completed THANE CITY/BAZARPETH 07/10/2026–05/11/2026  new=46
+[INFO] 2026-12-02 17:51:03,217 [THANE CITY / BAZARPETH | 07/10/2026–05/11/2026] -> completed new=46 match=0
+[INFO] 2026-12-02 17:51:03,244 Search: THANE CITY / BAZARPETH  06/11/2026 – 07/11/2026
+[INFO] 2026-12-02 17:51:03,245 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:51:05,510 Form reset complete
+[INFO] 2026-12-02 17:51:07,512 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:51:16,532 District selected: THANE CITY
+[INFO] 2026-12-02 17:51:16,532 Selecting Police Station: BAZARPETH (value=19399003)
+[INFO] 2026-12-02 17:51:17,595 Police Station selected: BAZARPETH
+[INFO] 2026-12-02 17:51:17,596 Setting Date From: 06/11/2026
+[INFO] 2026-12-02 17:51:17,911 Setting Date To: 07/11/2026
+[INFO] 2026-12-02 17:51:18,255 Date From confirmed: '06/11/2026'
+[INFO] 2026-12-02 17:51:18,256 Date To   confirmed: '07/11/2026'
+[INFO] 2026-12-02 17:51:18,257 Setting View Record to: 50
+[INFO] 2026-12-02 17:51:19,282 Executing FIR search
+[INFO] 2026-12-02 17:51:30,207 Search executed successfully
+[INFO] 2026-12-02 17:51:30,210 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:51:30,213 Total tbody rows (including header row): 3
+[INFO] 2026-12-02 17:51:30,371 Records extracted from page: 2
+[INFO] 2026-12-02 17:51:30,371 Records on page 1: 2
+[INFO] 2026-12-02 17:51:30,434 Page 1 saved – MATCH: 0 | NO_MATCH: 2 | REVIEW_REQUIRED: 0 | New: 2 | Dup: 0
+[INFO] 2026-12-02 17:51:30,435 Section classification total – MATCH: 0 | NO_MATCH: 2 | REVIEW_REQUIRED: 0
+[INFO] 2026-12-02 17:51:30,435 Records discovered: 2 | New: 2 | Duplicates skipped: 0
+[INFO] 2026-12-02 17:51:30,468 Progress: completed THANE CITY/BAZARPETH 06/11/2026–07/11/2026  new=2
+[INFO] 2026-12-02 17:51:30,472 [THANE CITY / BAZARPETH | 06/11/2026–07/11/2026] -> completed new=2 match=0
+[INFO] 2026-12-02 17:51:30,497 Search: THANE CITY / BADLAPUR WEST  07/10/2026 – 05/11/2026
+[INFO] 2026-12-02 17:51:30,498 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:51:33,026 Form reset complete
+[INFO] 2026-12-02 17:51:35,039 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:51:44,093 District selected: THANE CITY
+[INFO] 2026-12-02 17:51:44,093 Selecting Police Station: BADLAPUR WEST (value=19399004)
+[INFO] 2026-12-02 17:51:45,176 Police Station selected: BADLAPUR WEST
+[INFO] 2026-12-02 17:51:45,177 Setting Date From: 07/10/2026
+[INFO] 2026-12-02 17:51:45,489 Setting Date To: 05/11/2026
+[INFO] 2026-12-02 17:51:45,815 Date From confirmed: '07/10/2026'
+[INFO] 2026-12-02 17:51:45,816 Date To   confirmed: '05/11/2026'
+[INFO] 2026-12-02 17:51:45,817 Setting View Record to: 50
+[INFO] 2026-12-02 17:51:46,833 Executing FIR search
+[INFO] 2026-12-02 17:51:57,810 Search executed successfully
+[INFO] 2026-12-02 17:51:57,813 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:51:57,818 Total tbody rows (including header row): 30
+[INFO] 2026-12-02 17:52:00,247 Records extracted from page: 29
+[INFO] 2026-12-02 17:52:00,248 Records on page 1: 29
+[INFO] 2026-12-02 17:52:01,122 Page 1 saved – MATCH: 4 | NO_MATCH: 25 | REVIEW_REQUIRED: 0 | New: 29 | Dup: 0
+[INFO] 2026-12-02 17:52:01,123 Section classification total – MATCH: 4 | NO_MATCH: 25 | REVIEW_REQUIRED: 0
+[INFO] 2026-12-02 17:52:01,123 Records discovered: 29 | New: 29 | Duplicates skipped: 0
+[INFO] 2026-12-02 17:52:01,162 Progress: completed THANE CITY/BADLAPUR WEST 07/10/2026–05/11/2026  new=29
+[INFO] 2026-12-02 17:52:01,165 [THANE CITY / BADLAPUR WEST | 07/10/2026–05/11/2026] -> completed new=29 match=4
+[INFO] 2026-12-02 17:52:01,194 Search: THANE CITY / BADLAPUR WEST  06/11/2026 – 07/11/2026
+[INFO] 2026-12-02 17:52:01,196 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:52:03,454 Form reset complete
+[INFO] 2026-12-02 17:52:05,466 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:52:14,514 District selected: THANE CITY
+[INFO] 2026-12-02 17:52:14,515 Selecting Police Station: BADLAPUR WEST (value=19399004)
+[INFO] 2026-12-02 17:52:15,607 Police Station selected: BADLAPUR WEST
+[INFO] 2026-12-02 17:52:15,607 Setting Date From: 06/11/2026
+[INFO] 2026-12-02 17:52:15,921 Setting Date To: 07/11/2026
+[INFO] 2026-12-02 17:52:16,247 Date From confirmed: '06/11/2026'
+[INFO] 2026-12-02 17:52:16,252 Date To   confirmed: '07/11/2026'
+[INFO] 2026-12-02 17:52:16,253 Setting View Record to: 50
+[INFO] 2026-12-02 17:52:17,280 Executing FIR search
+[INFO] 2026-12-02 17:52:28,170 Search executed successfully
+[INFO] 2026-12-02 17:52:28,173 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:52:28,177 Total tbody rows (including header row): 2
+[INFO] 2026-12-02 17:52:28,258 Records extracted from page: 1
+[INFO] 2026-12-02 17:52:28,258 Records on page 1: 1
+[INFO] 2026-12-02 17:52:28,290 Page 1 saved – MATCH: 0 | NO_MATCH: 1 | REVIEW_REQUIRED: 0 | New: 1 | Dup: 0
+[INFO] 2026-12-02 17:52:28,292 Section classification total – MATCH: 0 | NO_MATCH: 1 | REVIEW_REQUIRED: 0
+[INFO] 2026-12-02 17:52:28,293 Records discovered: 1 | New: 1 | Duplicates skipped: 0
+[INFO] 2026-12-02 17:52:28,323 Progress: completed THANE CITY/BADLAPUR WEST 06/11/2026–07/11/2026  new=1
+[INFO] 2026-12-02 17:52:28,326 [THANE CITY / BADLAPUR WEST | 06/11/2026–07/11/2026] -> completed new=1 match=0
+[INFO] 2026-12-02 17:52:28,344 Search: THANE CITY / BHIWANDI CITY  07/10/2026 – 05/11/2026
+[INFO] 2026-12-02 17:52:28,344 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:52:30,592 Form reset complete
+[INFO] 2026-12-02 17:52:32,604 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:52:41,643 District selected: THANE CITY
+[INFO] 2026-12-02 17:52:41,644 Selecting Police Station: BHIWANDI CITY (value=19399005)
+[INFO] 2026-12-02 17:52:42,727 Police Station selected: BHIWANDI CITY
+[INFO] 2026-12-02 17:52:42,728 Setting Date From: 07/10/2026
+[INFO] 2026-12-02 17:52:43,041 Setting Date To: 05/11/2026
+[INFO] 2026-12-02 17:52:43,368 Date From confirmed: '07/10/2026'
+[INFO] 2026-12-02 17:52:43,369 Date To   confirmed: '05/11/2026'
+[INFO] 2026-12-02 17:52:43,370 Setting View Record to: 50
+[INFO] 2026-12-02 17:52:44,395 Executing FIR search
+[INFO] 2026-12-02 17:52:55,501 Search executed successfully
+[INFO] 2026-12-02 17:52:55,505 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:52:55,510 Total tbody rows (including header row): 53
+[INFO] 2026-12-02 17:52:59,941 Records extracted from page: 50
+[INFO] 2026-12-02 17:52:59,941 Records on page 1: 50
+[INFO] 2026-12-02 17:53:01,417 Page 1 saved – MATCH: 3 | NO_MATCH: 47 | REVIEW_REQUIRED: 0 | New: 50 | Dup: 0
+[INFO] 2026-12-02 17:53:01,418 Navigating to page 2
+[INFO] 2026-12-02 17:53:05,277 Navigated to page 2 (active pager='2')
+[INFO] 2026-12-02 17:53:05,281 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:53:05,284 Total tbody rows (including header row): 32
+[INFO] 2026-12-02 17:53:07,687 Records extracted from page: 29
+[INFO] 2026-12-02 17:53:07,687 Records on page 2: 29
+[INFO] 2026-12-02 17:53:08,638 Page 2 saved – MATCH: 1 | NO_MATCH: 28 | REVIEW_REQUIRED: 0 | New: 29 | Dup: 0
+[INFO] 2026-12-02 17:53:08,639 Section classification total – MATCH: 4 | NO_MATCH: 75 | REVIEW_REQUIRED: 0
+[INFO] 2026-12-02 17:53:08,640 Records discovered: 79 | New: 79 | Duplicates skipped: 0
+[INFO] 2026-12-02 17:53:08,674 Progress: completed THANE CITY/BHIWANDI CITY 07/10/2026–05/11/2026  new=79
+[INFO] 2026-12-02 17:53:08,677 [THANE CITY / BHIWANDI CITY | 07/10/2026–05/11/2026] -> completed new=79 match=4
+[INFO] 2026-12-02 17:53:08,705 Search: THANE CITY / BHIWANDI CITY  06/11/2026 – 07/11/2026
+[INFO] 2026-12-02 17:53:08,706 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:53:10,989 Form reset complete
+[INFO] 2026-12-02 17:53:12,998 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:53:22,039 District selected: THANE CITY
+[INFO] 2026-12-02 17:53:22,039 Selecting Police Station: BHIWANDI CITY (value=19399005)
+[INFO] 2026-12-02 17:53:23,084 Police Station selected: BHIWANDI CITY
+[INFO] 2026-12-02 17:53:23,085 Setting Date From: 06/11/2026
+[INFO] 2026-12-02 17:53:23,394 Setting Date To: 07/11/2026
+[INFO] 2026-12-02 17:53:23,721 Date From confirmed: '06/11/2026'
+[INFO] 2026-12-02 17:53:23,722 Date To   confirmed: '07/11/2026'
+[INFO] 2026-12-02 17:53:23,723 Setting View Record to: 50
+[INFO] 2026-12-02 17:53:24,751 Executing FIR search
+[INFO] 2026-12-02 17:53:35,726 Search executed successfully
+[INFO] 2026-12-02 17:53:35,730 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:53:35,733 Total tbody rows (including header row): 5
+[INFO] 2026-12-02 17:53:36,032 Records extracted from page: 4
+[INFO] 2026-12-02 17:53:36,032 Records on page 1: 4
+[INFO] 2026-12-02 17:53:36,149 Page 1 saved – MATCH: 0 | NO_MATCH: 4 | REVIEW_REQUIRED: 0 | New: 4 | Dup: 0
+[INFO] 2026-12-02 17:53:36,150 Section classification total – MATCH: 0 | NO_MATCH: 4 | REVIEW_REQUIRED: 0
+[INFO] 2026-12-02 17:53:36,150 Records discovered: 4 | New: 4 | Duplicates skipped: 0
+[INFO] 2026-12-02 17:53:36,178 Progress: completed THANE CITY/BHIWANDI CITY 06/11/2026–07/11/2026  new=4
+[INFO] 2026-12-02 17:53:36,180 [THANE CITY / BHIWANDI CITY | 06/11/2026–07/11/2026] -> completed new=4 match=0
+[INFO] 2026-12-02 17:53:36,211 Search: THANE CITY / KON  07/10/2026 – 05/11/2026
+[INFO] 2026-12-02 17:53:36,213 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:53:38,462 Form reset complete
+[INFO] 2026-12-02 17:53:40,471 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:53:49,526 District selected: THANE CITY
+[INFO] 2026-12-02 17:53:49,543 Selecting Police Station: KON (value=19399006)
+[INFO] 2026-12-02 17:53:50,610 Police Station selected: KON
+[INFO] 2026-12-02 17:53:50,611 Setting Date From: 07/10/2026
+[INFO] 2026-12-02 17:53:50,925 Setting Date To: 05/11/2026
+[INFO] 2026-12-02 17:53:51,246 Date From confirmed: '07/10/2026'
+[INFO] 2026-12-02 17:53:51,248 Date To   confirmed: '05/11/2026'
+[INFO] 2026-12-02 17:53:51,249 Setting View Record to: 50
+[INFO] 2026-12-02 17:53:52,271 Executing FIR search
+[INFO] 2026-12-02 17:54:03,459 Search executed successfully
+[INFO] 2026-12-02 17:54:03,463 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:54:03,467 Total tbody rows (including header row): 53
+[INFO] 2026-12-02 17:54:07,963 Records extracted from page: 50
+[INFO] 2026-12-02 17:54:07,963 Records on page 1: 50
+[INFO] 2026-12-02 17:54:09,424 Page 1 saved – MATCH: 4 | NO_MATCH: 46 | REVIEW_REQUIRED: 0 | New: 50 | Dup: 0
+[INFO] 2026-12-02 17:54:09,425 Navigating to page 2
+[INFO] 2026-12-02 17:54:13,182 Navigated to page 2 (active pager='2')
+[INFO] 2026-12-02 17:54:13,186 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:54:13,194 Total tbody rows (including header row): 42
+[INFO] 2026-12-02 17:54:16,582 Records extracted from page: 39
+[INFO] 2026-12-02 17:54:16,583 Records on page 2: 39
+[INFO] 2026-12-02 17:54:17,500 Page 2 saved – MATCH: 4 | NO_MATCH: 35 | REVIEW_REQUIRED: 0 | New: 39 | Dup: 0
+[INFO] 2026-12-02 17:54:17,501 Section classification total – MATCH: 8 | NO_MATCH: 81 | REVIEW_REQUIRED: 0
+[INFO] 2026-12-02 17:54:17,502 Records discovered: 89 | New: 89 | Duplicates skipped: 0
+[INFO] 2026-12-02 17:54:17,530 Progress: completed THANE CITY/KON 07/10/2026–05/11/2026  new=89
+[INFO] 2026-12-02 17:54:17,531 [THANE CITY / KON | 07/10/2026–05/11/2026] -> completed new=89 match=8
+[INFO] 2026-12-02 17:54:17,555 Search: THANE CITY / KON  06/11/2026 – 07/11/2026
+[INFO] 2026-12-02 17:54:17,556 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:54:19,833 Form reset complete
+[INFO] 2026-12-02 17:54:21,849 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:54:30,894 District selected: THANE CITY
+[INFO] 2026-12-02 17:54:30,895 Selecting Police Station: KON (value=19399006)
+[INFO] 2026-12-02 17:54:31,972 Police Station selected: KON
+[INFO] 2026-12-02 17:54:31,973 Setting Date From: 06/11/2026
+[INFO] 2026-12-02 17:54:32,284 Setting Date To: 07/11/2026
+[INFO] 2026-12-02 17:54:32,616 Date From confirmed: '06/11/2026'
+[INFO] 2026-12-02 17:54:32,617 Date To   confirmed: '07/11/2026'
+[INFO] 2026-12-02 17:54:32,618 Setting View Record to: 50
+[INFO] 2026-12-02 17:54:33,630 Executing FIR search
+[INFO] 2026-12-02 17:54:44,532 Search executed successfully
+[INFO] 2026-12-02 17:54:44,535 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:54:44,539 Total tbody rows (including header row): 4
+[INFO] 2026-12-02 17:54:44,772 Records extracted from page: 3
+[INFO] 2026-12-02 17:54:44,772 Records on page 1: 3
+[INFO] 2026-12-02 17:54:44,860 Page 1 saved – MATCH: 2 | NO_MATCH: 1 | REVIEW_REQUIRED: 0 | New: 3 | Dup: 0
+[INFO] 2026-12-02 17:54:44,860 Section classification total – MATCH: 2 | NO_MATCH: 1 | REVIEW_REQUIRED: 0
+[INFO] 2026-12-02 17:54:44,861 Records discovered: 3 | New: 3 | Duplicates skipped: 0
+[INFO] 2026-12-02 17:54:44,890 Progress: completed THANE CITY/KON 06/11/2026–07/11/2026  new=3
+[INFO] 2026-12-02 17:54:44,891 [THANE CITY / KON | 06/11/2026–07/11/2026] -> completed new=3 match=2
+[INFO] 2026-12-02 17:54:44,909 Search: THANE CITY / BHOIWADA  07/10/2026 – 05/11/2026
+[INFO] 2026-12-02 17:54:44,910 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:54:47,176 Form reset complete
+[INFO] 2026-12-02 17:54:49,187 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:54:58,222 District selected: THANE CITY
+[INFO] 2026-12-02 17:54:58,223 Selecting Police Station: BHOIWADA (value=19399007)
+[INFO] 2026-12-02 17:54:59,315 Police Station selected: BHOIWADA
+[INFO] 2026-12-02 17:54:59,317 Setting Date From: 07/10/2026
+[INFO] 2026-12-02 17:54:59,642 Setting Date To: 05/11/2026
+[INFO] 2026-12-02 17:54:59,974 Date From confirmed: '07/10/2026'
+[INFO] 2026-12-02 17:54:59,975 Date To   confirmed: '05/11/2026'
+[INFO] 2026-12-02 17:54:59,976 Setting View Record to: 50
+[INFO] 2026-12-02 17:55:01,002 Executing FIR search
+[INFO] 2026-12-02 17:55:12,066 Search executed successfully
+[INFO] 2026-12-02 17:55:12,069 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:55:12,072 Total tbody rows (including header row): 46
+[INFO] 2026-12-02 17:55:15,936 Records extracted from page: 45
+[INFO] 2026-12-02 17:55:15,936 Records on page 1: 45
+[INFO] 2026-12-02 17:55:17,275 Page 1 saved – MATCH: 1 | NO_MATCH: 44 | REVIEW_REQUIRED: 0 | New: 45 | Dup: 0
+[INFO] 2026-12-02 17:55:17,276 Section classification total – MATCH: 1 | NO_MATCH: 44 | REVIEW_REQUIRED: 0
+[INFO] 2026-12-02 17:55:17,276 Records discovered: 45 | New: 45 | Duplicates skipped: 0
+[INFO] 2026-12-02 17:55:17,312 Progress: completed THANE CITY/BHOIWADA 07/10/2026–05/11/2026  new=45
+[INFO] 2026-12-02 17:55:17,315 [THANE CITY / BHOIWADA | 07/10/2026–05/11/2026] -> completed new=45 match=1
+[INFO] 2026-12-02 17:55:17,345 Search: THANE CITY / BHOIWADA  06/11/2026 – 07/11/2026
+[INFO] 2026-12-02 17:55:17,345 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:55:19,683 Form reset complete
+[INFO] 2026-12-02 17:55:21,694 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:55:30,738 District selected: THANE CITY
+[INFO] 2026-12-02 17:55:30,739 Selecting Police Station: BHOIWADA (value=19399007)
+[INFO] 2026-12-02 17:55:31,816 Police Station selected: BHOIWADA
+[INFO] 2026-12-02 17:55:31,817 Setting Date From: 06/11/2026
+[INFO] 2026-12-02 17:55:32,127 Setting Date To: 07/11/2026
+[INFO] 2026-12-02 17:55:32,454 Date From confirmed: '06/11/2026'
+[INFO] 2026-12-02 17:55:32,454 Date To   confirmed: '07/11/2026'
+[INFO] 2026-12-02 17:55:32,456 Setting View Record to: 50
+[INFO] 2026-12-02 17:55:33,489 Executing FIR search
+[INFO] 2026-12-02 17:55:44,651 Search executed successfully
+[INFO] 2026-12-02 17:55:44,655 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:55:44,658 Total tbody rows (including header row): 9
+[INFO] 2026-12-02 17:55:45,254 Records extracted from page: 8
+[INFO] 2026-12-02 17:55:45,255 Records on page 1: 8
+[INFO] 2026-12-02 17:55:45,496 Page 1 saved – MATCH: 0 | NO_MATCH: 8 | REVIEW_REQUIRED: 0 | New: 8 | Dup: 0
+[INFO] 2026-12-02 17:55:45,498 Section classification total – MATCH: 0 | NO_MATCH: 8 | REVIEW_REQUIRED: 0
+[INFO] 2026-12-02 17:55:45,499 Records discovered: 8 | New: 8 | Duplicates skipped: 0
+[INFO] 2026-12-02 17:55:45,532 Progress: completed THANE CITY/BHOIWADA 06/11/2026–07/11/2026  new=8
+[INFO] 2026-12-02 17:55:45,533 [THANE CITY / BHOIWADA | 06/11/2026–07/11/2026] -> completed new=8 match=0
+[INFO] 2026-12-02 17:55:45,565 Search: THANE CITY / DAIGHAR  07/10/2026 – 05/11/2026
+[INFO] 2026-12-02 17:55:45,565 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:55:47,823 Form reset complete
+[INFO] 2026-12-02 17:55:49,833 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:55:58,864 District selected: THANE CITY
+[INFO] 2026-12-02 17:55:58,866 Selecting Police Station: DAIGHAR (value=19399008)
+[INFO] 2026-12-02 17:55:59,942 Police Station selected: DAIGHAR
+[INFO] 2026-12-02 17:55:59,943 Setting Date From: 07/10/2026
+[INFO] 2026-12-02 17:56:00,269 Setting Date To: 05/11/2026
+[INFO] 2026-12-02 17:56:00,597 Date From confirmed: '07/10/2026'
+[INFO] 2026-12-02 17:56:00,598 Date To   confirmed: '05/11/2026'
+[INFO] 2026-12-02 17:56:00,599 Setting View Record to: 50
+[INFO] 2026-12-02 17:56:01,628 Executing FIR search
+[INFO] 2026-12-02 17:56:12,762 Search executed successfully
+[INFO] 2026-12-02 17:56:12,765 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:56:12,770 Total tbody rows (including header row): 53
+[INFO] 2026-12-02 17:56:17,156 Records extracted from page: 50
+[INFO] 2026-12-02 17:56:17,156 Records on page 1: 50
+[INFO] 2026-12-02 17:56:18,471 Page 1 saved – MATCH: 2 | NO_MATCH: 45 | REVIEW_REQUIRED: 3 | New: 50 | Dup: 0
+[INFO] 2026-12-02 17:56:18,471 Navigating to page 2
+[INFO] 2026-12-02 17:56:22,151 Navigated to page 2 (active pager='2')
+[INFO] 2026-12-02 17:56:22,154 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:56:22,157 Total tbody rows (including header row): 23
+[INFO] 2026-12-02 17:56:23,753 Records extracted from page: 20
+[INFO] 2026-12-02 17:56:23,753 Records on page 2: 20
+[INFO] 2026-12-02 17:56:24,379 Page 2 saved – MATCH: 2 | NO_MATCH: 17 | REVIEW_REQUIRED: 1 | New: 20 | Dup: 0
+[INFO] 2026-12-02 17:56:24,380 Section classification total – MATCH: 4 | NO_MATCH: 62 | REVIEW_REQUIRED: 4
+[INFO] 2026-12-02 17:56:24,380 Records discovered: 70 | New: 70 | Duplicates skipped: 0
+[INFO] 2026-12-02 17:56:24,416 Progress: completed THANE CITY/DAIGHAR 07/10/2026–05/11/2026  new=70
+[INFO] 2026-12-02 17:56:24,417 [THANE CITY / DAIGHAR | 07/10/2026–05/11/2026] -> completed new=70 match=4
+[INFO] 2026-12-02 17:56:24,445 Search: THANE CITY / DAIGHAR  06/11/2026 – 07/11/2026
+[INFO] 2026-12-02 17:56:24,447 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:56:26,728 Form reset complete
+[INFO] 2026-12-02 17:56:28,740 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:56:37,797 District selected: THANE CITY
+[INFO] 2026-12-02 17:56:37,798 Selecting Police Station: DAIGHAR (value=19399008)
+[INFO] 2026-12-02 17:56:38,876 Police Station selected: DAIGHAR
+[INFO] 2026-12-02 17:56:38,877 Setting Date From: 06/11/2026
+[INFO] 2026-12-02 17:56:39,190 Setting Date To: 07/11/2026
+[INFO] 2026-12-02 17:56:39,515 Date From confirmed: '06/11/2026'
+[INFO] 2026-12-02 17:56:39,516 Date To   confirmed: '07/11/2026'
+[INFO] 2026-12-02 17:56:39,523 Setting View Record to: 50
+[INFO] 2026-12-02 17:56:40,558 Executing FIR search
+[INFO] 2026-12-02 17:56:51,500 Search executed successfully
+[INFO] 2026-12-02 17:56:51,503 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 17:56:51,507 Total tbody rows (including header row): 5
+[INFO] 2026-12-02 17:56:51,878 Records extracted from page: 4
+[INFO] 2026-12-02 17:56:51,880 Records on page 1: 4
+[INFO] 2026-12-02 17:56:51,966 Page 1 saved – MATCH: 1 | NO_MATCH: 3 | REVIEW_REQUIRED: 0 | New: 4 | Dup: 0
+[INFO] 2026-12-02 17:56:51,969 Section classification total – MATCH: 1 | NO_MATCH: 3 | REVIEW_REQUIRED: 0
+[INFO] 2026-12-02 17:56:51,970 Records discovered: 4 | New: 4 | Duplicates skipped: 0
+[INFO] 2026-12-02 17:56:52,000 Progress: completed THANE CITY/DAIGHAR 06/11/2026–07/11/2026  new=4
+[INFO] 2026-12-02 17:56:52,003 [THANE CITY / DAIGHAR | 06/11/2026–07/11/2026] -> completed new=4 match=1
+[INFO] 2026-12-02 17:56:52,023 Search: THANE CITY / TILAK NAGAR (DOMBIVALI)  07/10/2026 – 05/11/2026
+[INFO] 2026-12-02 17:56:52,025 Resetting search form (reloading FIR page)
+[INFO] 2026-12-02 17:56:54,310 Form reset complete
+[INFO] 2026-12-02 17:56:56,317 Selecting district: THANE CITY (value=19399)
+[INFO] 2026-12-02 17:57:05,354 District selected: THANE CITY
+[INFO] 2026-12-02 17:57:05,354 Selecting Police Station: TILAK NAGAR (DOMBIVALI) (value=19399009)
+[INFO] 2026-12-02 17:57:06,415 Police Station selected: TILAK NAGAR (DOMBIVALI)
+[INFO] 2026-12-02 17:57:06,416 Setting Date From: 07/10/2026
+[INFO] 2026-12-02 17:57:06,727 Setting Date To: 05/11/2026
+[INFO] 2026-12-02 17:57:07,055 Date From confirmed: '07/10/2026'
+[INFO] 2026-12-02 17:57:07,056 Date To   confirmed: '05/11/2026'
+[INFO] 2026-12-02 17:57:07,057 Setting View Record to: 50
+[INFO] 2026-12-02 17:57:08,103 Executing FIR search
+[INFO] 2026-12-02 17:57:19,157 Search executed successfully
+[ERROR] 2026-12-02 17:57:19,159 Search failed: THANE CITY/TILAK NAGAR (DOMBIVALI) 07/10/2026–05/11/2026: Locator.count: Target page, context or browser has been closed
+[WARNING] 2026-12-02 17:57:19,206 Progress: failed THANE CITY/TILAK NAGAR (DOMBIVALI) 07/10/2026–05/11/2026: Locator.count: Target page, context or browser has been closed
+[INFO] 2026-12-02 17:57:19,207 [THANE CITY / TILAK NAGAR (DOMBIVALI) | 07/10/2026–05/11/2026] -> failed new=0 match=0
+[INFO] 2026-12-02 17:57:19,225 Search: THANE CITY / TILAK NAGAR (DOMBIVALI)  06/11/2026 – 07/11/2026
+[INFO] 2026-12-02 17:57:19,226 Resetting search form (reloading FIR page)
+[WARNING] 2026-12-02 17:57:19,227 Form reset attempt 1/3 failed: Page.goto: Target page, context or browser has been closed

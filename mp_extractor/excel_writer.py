@@ -236,6 +236,8 @@ class LiveExcelWriter:
         self._ws = None
         self._all_columns: List[str] = []   # header order actually on disk
         self._row_count: int = 0            # data rows written this session
+        self._existing_keys: set[tuple[str, str, str]] = set()
+        self._existing_auto_names: set[str] = set()
 
     # ------------------------------------------------------------------
     # Public API
@@ -261,6 +263,24 @@ class LiveExcelWriter:
         try:
             next_row_no = self._ws.max_row  # header is row 1, so max_row = data rows + 1
             row_dict = _build_row_dict(fir_data, source_link, next_row_no)
+            auto_name_val = str(row_dict.get("PDF Name (auto)") or "").strip()
+            fir_data["auto_name"] = auto_name_val
+
+            dedup_key = (
+                str(row_dict.get("Court Name", "")).strip().upper(),
+                str(row_dict.get("Police Station Name", "")).strip().upper(),
+                str(row_dict.get("FIR No.", "")).strip().upper(),
+            )
+            auto_key = auto_name_val.upper()
+            if (dedup_key[2] and dedup_key in self._existing_keys) or (
+                auto_key and auto_key in self._existing_auto_names
+            ):
+                logger.warning(
+                    "[LIVE EXCEL] Duplicate FIR skipped (already in workbook): %s | %s",
+                    row_dict.get("FIR No.", "?"),
+                    auto_name_val,
+                )
+                return True
 
             # Build the values tuple in the exact column order stored in _all_columns
             values = []
@@ -281,10 +301,14 @@ class LiveExcelWriter:
 
             # ── Atomic-style save ────────────────────────────────────────────
             self._save_workbook()
+            if dedup_key[2]:
+                self._existing_keys.add(dedup_key)
+            if auto_key:
+                self._existing_auto_names.add(auto_key)
 
             elapsed = time.monotonic() - t0
-            fir_no = fir_data.get("fir_no", "?")
-            auto_name = fir_data.get("auto_name", "?")
+            fir_no = row_dict.get("FIR No.") or fir_data.get("fir_no", "?")
+            auto_name = auto_name_val or "?"
             total_rows = new_row_idx - 1  # subtract header row
 
             print(
@@ -310,6 +334,11 @@ class LiveExcelWriter:
             logger.error("[LIVE EXCEL] SAVE FAILED:\n%s", full_tb)
             print(f"\n[LIVE EXCEL ERROR] Save failed — full traceback:\n{full_tb}")
             return False
+
+    def save(self) -> None:
+        """Public save/flush wrapper around atomic _save_workbook()."""
+        if self._wb is not None:
+            self._save_workbook()
 
     def close(self) -> None:
         """Finalise and release the workbook (optional – safe to skip on crash)."""
@@ -365,6 +394,24 @@ class LiveExcelWriter:
         self._all_columns = header
         self._wb = wb
         self._ws = ws
+
+        self._existing_keys.clear()
+        self._existing_auto_names.clear()
+        col_idx = {str(name): idx for idx, name in enumerate(header) if name is not None}
+        c_court = col_idx.get("Court Name")
+        c_ps = col_idx.get("Police Station Name")
+        c_fir = col_idx.get("FIR No.")
+        c_auto = col_idx.get("PDF Name (auto)")
+        for row_vals in ws.iter_rows(min_row=2, values_only=True):
+            court = str(row_vals[c_court]).strip().upper() if c_court is not None and row_vals[c_court] else ""
+            ps = str(row_vals[c_ps]).strip().upper() if c_ps is not None and row_vals[c_ps] else ""
+            fir_no = str(row_vals[c_fir]).strip().upper() if c_fir is not None and row_vals[c_fir] else ""
+            auto_nm = str(row_vals[c_auto]).strip().upper() if c_auto is not None and row_vals[c_auto] else ""
+            if fir_no:
+                self._existing_keys.add((court, ps, fir_no))
+            if auto_nm:
+                self._existing_auto_names.add(auto_nm)
+
         existing_rows = max(ws.max_row - 1, 0)
         logger.info(
             "[LIVE EXCEL] Opened existing workbook: %s | %d existing rows | cols: %s",

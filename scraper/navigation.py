@@ -34,10 +34,24 @@ async def reset_form(page: Page, settings: dict) -> None:
     """
     Reset the search form to its default state by reloading the FIR page.
     Used between searches to avoid stale form state.
+    Uses domcontentloaded + explicit visibility check with retry/backoff.
     """
     fir_url = settings["fir_page_url"]
-    timeout = settings["browser"]["page_load_timeout_ms"]
+    nav_timeout = max(int(settings["browser"].get("page_load_timeout_ms", 60000)), 90000)
+    district_sel = settings["selectors"]["district_dropdown"]
+    backoff = [5, 15, 30]
     logger.info("Resetting search form (reloading FIR page)")
-    await page.goto(fir_url, wait_until="networkidle", timeout=timeout)
-    await asyncio.sleep(3)
-    logger.info("Form reset complete")
+
+    for attempt in range(1, 4):
+        try:
+            await page.goto(fir_url, wait_until="domcontentloaded", timeout=nav_timeout)
+            await page.wait_for_selector(district_sel, state="visible", timeout=60000)
+            await asyncio.sleep(2)
+            logger.info("Form reset complete")
+            return
+        except Exception as exc:
+            logger.warning(f"Form reset attempt {attempt}/3 failed: {exc}")
+            if attempt < 3:
+                await asyncio.sleep(backoff[attempt - 1])
+            else:
+                raise

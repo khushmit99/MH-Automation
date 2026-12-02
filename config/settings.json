@@ -45,7 +45,7 @@
     "max_retries": 2,
     "retry_backoff_seconds": 5,
     "session_refresh_interval": 15,
-    "consecutive_html_reset_refresh": 2,
+    "max_consecutive_html_resets": 10,
     "delay_between_downloads_sec": 2
   },
 

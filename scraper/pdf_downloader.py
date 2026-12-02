@@ -201,8 +201,10 @@ async def download_fir_pdf(
                 return
             ct = (resp.headers.get("content-type") or "").lower()
             cd = (resp.headers.get("content-disposition") or "").lower()
-            # If server returned text/html without attachment, PDF is unavailable / form reset
-            if "text/html" in ct and "attachment" not in cd:
+            # Capture 3xx session redirects AND 200 text/html form resets without attachment
+            is_redirect = 300 <= resp.status < 400 and "attachment" not in cd
+            is_html_reset = "text/html" in ct and "attachment" not in cd
+            if is_redirect or is_html_reset:
                 if not html_postback_future.done():
                     html_postback_future.set_result({
                         "status": resp.status,
@@ -243,6 +245,25 @@ async def download_fir_pdf(
         elif html_postback_future.done():
             elapsed_ms = int((time.monotonic() - t_start) * 1000)
             info = html_postback_future.result()
+            status_code = int(info.get("status") or 0)
+            if 300 <= status_code < 400:
+                msg = (
+                    f"Session expired/redirected (HTTP {status_code}, "
+                    f"ct={info['content_type']!r}) in {elapsed_ms}ms"
+                )
+                logger.warning(
+                    f"[SESSION_REDIRECT] FIR {fir_num}: HTTP {status_code} redirect "
+                    f"instead of PDF in {elapsed_ms}ms — will reload session & retry"
+                )
+                return {
+                    "status":           DOWNLOAD_STATUS_FAILED,
+                    "session_redirect": True,
+                    "file_path":        None,
+                    "file_size":        None,
+                    "elapsed_ms":       elapsed_ms,
+                    "fir_uid":          fir_uid,
+                    "notes":            msg,
+                }
             msg = (
                 f"Server returned HTML form reset instead of PDF attachment "
                 f"(status={info['status']}, ct={info['content_type']!r}) in {elapsed_ms}ms"
@@ -383,9 +404,14 @@ async def download_fir_pdf_with_retry(
     for attempt in range(1, max_retries + 2):
         if attempt > 1:
             wait_s = backoff_sec * (attempt - 1)
+            redirect_note = (
+                " (session 302 redirect recovery)"
+                if last_result and last_result.get("session_redirect")
+                else ""
+            )
             logger.warning(
-                f"[RETRY] FIR {fir_num}: Attempt {attempt}/{max_retries + 1} "
-                f"after {wait_s:.0f}s backoff..."
+                f"[RETRY] FIR {fir_num}: Attempt {attempt}/{max_retries + 1}"
+                f"{redirect_note} after {wait_s:.0f}s backoff..."
             )
             await asyncio.sleep(wait_s)
             if refresh_search_fn is not None:

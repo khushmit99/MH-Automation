@@ -1,0 +1,31 @@
+[INFO] 2026-12-02 17:03:25,145 Starting MH Automation
+[INFO] 2026-12-02 17:03:25,146 Mode: BNS PDF VALIDATION
+[INFO] 2026-12-02 17:03:25,169 Database ready: data/mh_firs.db
+[INFO] 2026-12-02 17:03:25,197 ============================================================
+[INFO] 2026-12-02 17:03:25,197 MH-Automation  -  BNS PDF VALIDATION
+[INFO] 2026-12-02 17:03:25,197 Eligible downloaded MATCH records to check: 7 | workers=4
+[INFO] 2026-12-02 17:03:25,198 ============================================================
+[WARNING] 2026-12-02 17:03:26,179 [INVALID] FIR 0013/2024: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[WARNING] 2026-12-02 17:03:26,228 [INVALID] FIR 0018/2024: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[WARNING] 2026-12-02 17:03:26,249 [INVALID] FIR 0019/2024: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[WARNING] 2026-12-02 17:03:26,273 [INVALID] FIR 0008/2024: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[WARNING] 2026-12-02 17:03:26,294 [INVALID] FIR 0016/2024: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[WARNING] 2026-12-02 17:03:26,316 [INVALID] FIR 0015/2024: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[WARNING] 2026-12-02 17:03:26,348 [INVALID] FIR 0018/2024: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[INFO] 2026-12-02 17:03:26,620 ============================================================
+[INFO] 2026-12-02 17:03:26,620 BNS PDF VALIDATION SUMMARY
+[INFO] 2026-12-02 17:03:26,620   PDFs checked    : 7
+[INFO] 2026-12-02 17:03:26,620   VALID           : 0
+[INFO] 2026-12-02 17:03:26,620   INVALID         : 7
+[INFO] 2026-12-02 17:03:26,620   REVIEW_REQUIRED : 0
+[INFO] 2026-12-02 17:03:26,621   FAILED          : 0
+[INFO] 2026-12-02 17:03:26,621   Non-VALID details:
+[INFO] 2026-12-02 17:03:26,621     - 0013/2024 [INVALID]: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[INFO] 2026-12-02 17:03:26,621     - 0018/2024 [INVALID]: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[INFO] 2026-12-02 17:03:26,621     - 0019/2024 [INVALID]: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[INFO] 2026-12-02 17:03:26,621     - 0008/2024 [INVALID]: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[INFO] 2026-12-02 17:03:26,621     - 0016/2024 [INVALID]: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[INFO] 2026-12-02 17:03:26,621     - 0015/2024 [INVALID]: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[INFO] 2026-12-02 17:03:26,621     - 0018/2024 [INVALID]: No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC
+[INFO] 2026-12-02 17:03:26,621   Summary CSV     : output/validation_summary.csv
+[INFO] 2026-12-02 17:03:26,622 ============================================================

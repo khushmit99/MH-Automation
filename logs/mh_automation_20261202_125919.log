@@ -1,0 +1,69 @@
+[INFO] 2026-12-02 12:59:19,965 Starting MH Automation
+[INFO] 2026-12-02 12:59:19,971 Mode: CONTROLLED TEST (Section 15)
+[INFO] 2026-12-02 12:59:19,978 ============================================================
+[INFO] 2026-12-02 12:59:19,978 MH-Automation  –  CONTROLLED TEST MODE
+[INFO] 2026-12-02 12:59:19,979 ============================================================
+[INFO] 2026-12-02 12:59:20,018 Database ready: data/mh_firs.db
+[INFO] 2026-12-02 12:59:20,053 Existing progress loaded: data/scraper_progress.json (159 completed searches)
+[INFO] 2026-12-02 12:59:20,073 Starting Playwright Chromium browser
+[INFO] 2026-12-02 12:59:29,797 Browser launched successfully
+[INFO] 2026-12-02 12:59:29,804 Opening Maharashtra Police homepage: https://citizen.mahapolice.gov.in/Citizen/MH/index.aspx
+[INFO] 2026-12-02 12:59:33,979 Homepage loaded: 'Government of Maharashtra'
+[INFO] 2026-12-02 12:59:33,981 Locating Published FIR tile on homepage
+[INFO] 2026-12-02 12:59:34,018 Clicking Published FIR tile (opens in new tab)
+[INFO] 2026-12-02 12:59:38,924 Published FIR page opened: https://citizen.mahapolice.gov.in/Citizen/MH/PublishedFIRs.aspx
+[INFO] 2026-12-02 12:59:38,925 Published FIR search page verified ✓
+[INFO] 2026-12-02 12:59:38,968 FIR page verified: URL and District dropdown present ✓
+[INFO] 2026-12-02 12:59:38,969 Loading district (Unit) options
+[INFO] 2026-12-02 12:59:39,431 Districts available: 50
+[INFO] 2026-12-02 12:59:39,431 Districts loaded: 50
+[INFO] 2026-12-02 12:59:39,432 Selecting district: AHILYANAGAR (value=19372)
+[INFO] 2026-12-02 12:59:48,483 District selected: AHILYANAGAR
+[INFO] 2026-12-02 12:59:48,484 Loading Police Station options
+[INFO] 2026-12-02 12:59:48,816 Police Stations available: 33
+[INFO] 2026-12-02 12:59:48,816 Police Stations loaded: 33
+[INFO] 2026-12-02 12:59:48,816 Selecting Police Station: AHILYANAGAR CAMP POLICE STATION (value=19372002)
+[INFO] 2026-12-02 12:59:49,842 Police Station selected: AHILYANAGAR CAMP POLICE STATION
+[INFO] 2026-12-02 12:59:49,862 Setting Date From: 01/01/2024
+[INFO] 2026-12-02 12:59:50,203 Setting Date To: 31/01/2024
+[INFO] 2026-12-02 12:59:50,523 Date From confirmed: '01/01/2024'
+[INFO] 2026-12-02 12:59:50,524 Date To   confirmed: '31/01/2024'
+[INFO] 2026-12-02 12:59:50,524 Setting View Record to: 50
+[INFO] 2026-12-02 12:59:51,547 Executing FIR search
+[INFO] 2026-12-02 13:00:21,072 Search executed successfully
+[INFO] 2026-12-02 13:00:21,076 Extracting from table: #ContentPlaceHolder1_gdvDeadBody
+[INFO] 2026-12-02 13:00:21,081 Total tbody rows (including header row): 53
+[INFO] 2026-12-02 13:00:27,971 Records extracted from page: 50
+[INFO] 2026-12-02 13:00:27,971 Records extracted: 50
+[INFO] 2026-12-02 13:00:27,991 Section classification – MATCH: 0 | NO_MATCH: 50 | REVIEW_REQUIRED: 0
+[INFO] 2026-12-02 13:00:27,992   FIR 0086/2024: status=NO_MATCH eligible=False act=IPC matched=[] | reason=No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC | raw='भारतीय दंड संहिता १८६० - ३२३,३४१,४५२,५०४,५०६ ;'
+[INFO] 2026-12-02 13:00:28,021   FIR 0085/2024: status=NO_MATCH eligible=False act=IPC matched=[] | reason=No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC | raw='भारतीय दंड संहिता १८६० - ४०६,४२० ;'
+[INFO] 2026-12-02 13:00:28,022   FIR 0084/2024: status=NO_MATCH eligible=False act=IPC matched=[] | reason=No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC | raw='भारतीय दंड संहिता १८६० - २८३ ;'
+[INFO] 2026-12-02 13:00:28,038   FIR 0083/2024: status=NO_MATCH eligible=False act=IPC matched=[] | reason=No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC | raw='भारतीय दंड संहिता १८६० - २८३ ;'
+[INFO] 2026-12-02 13:00:28,060   FIR 0082/2024: status=NO_MATCH eligible=False act=IPC matched=[] | reason=No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=IPC | raw='भारतीय दंड संहिता १८६० - ३२३,३४,498-A,५०४,५०६ ;'
+[INFO] 2026-12-02 13:00:28,066   FIR 0081/2024: status=NO_MATCH eligible=False act=OTHER matched=[] | reason=No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=OTHER | raw='गुंगीकारक औषधीदव्\u200dय आणि मनोव्\u200dयापारावर परिणाम करणारे प्रदार्थ अधिनियम, १९८५ - 27,8(c) ;'
+[INFO] 2026-12-02 13:00:28,068   FIR 0080/2024: status=NO_MATCH eligible=False act=OTHER matched=[] | reason=No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=OTHER | raw='गुंगीकारक औषधीदव्\u200dय आणि मनोव्\u200dयापारावर परिणाम करणारे प्रदार्थ अधिनियम, १९८५ - 27,8(c) ;'
+[INFO] 2026-12-02 13:00:28,078   FIR 0079/2024: status=NO_MATCH eligible=False act=OTHER matched=[] | reason=No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=OTHER | raw='गुंगीकारक औषधीदव्\u200dय आणि मनोव्\u200dयापारावर परिणाम करणारे प्रदार्थ अधिनियम, १९८५ - 27,8(c) ;'
+[INFO] 2026-12-02 13:00:28,120   FIR 0078/2024: status=NO_MATCH eligible=False act=OTHER matched=[] | reason=No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=OTHER | raw='गुंगीकारक औषधीदव्\u200dय आणि मनोव्\u200dयापारावर परिणाम करणारे प्रदार्थ अधिनियम, १९८५ - 27,8(c) ;'
+[INFO] 2026-12-02 13:00:28,124   FIR 0077/2024: status=NO_MATCH eligible=False act=MIXED (IPC, OTHER) matched=[] | reason=No target BNS sections (281, 125(a), 106(1), 324) found; identified Act=MIXED (IPC, OTHER) | raw='भारतीय दंड संहिता १८६० - २७९,४२७ ; मोटरवाहन अधिनियम, १९८८ - 134(A),134(b),177,184 ;'
+[INFO] 2026-12-02 13:00:28,126 No MATCH (BNS target) records in this batch — skipping download probe
+[INFO] 2026-12-02 13:00:28,456 Saved to DB – New: 0, Duplicates: 50
+[INFO] 2026-12-02 13:00:28,538 Progress: completed AHILYANAGAR/AHILYANAGAR CAMP POLICE STATION 01/01/2024–31/01/2024  new=0
+[INFO] 2026-12-02 13:00:28,625 DB stats: {'total_firs': 4154, 'match_eligible': 409, 'no_match': 3742, 'review_required': 3, 'searches_done': 161, 'searches_failed': 103, 'districts_done': 8, 'pdf_valid': 4, 'pdf_invalid': 3, 'pdf_review': 0, 'pdf_failed': 0, 'extracted_done': 4}
+[INFO] 2026-12-02 13:00:28,626 --- Testing duplicate protection ---
+[INFO] 2026-12-02 13:00:28,884 Re-insert: New=0 (expected 0), Duplicates=50 (expected 50)
+[INFO] 2026-12-02 13:00:28,897 Duplicate protection: PASSED
+[INFO] 2026-12-02 13:00:28,925 Existing progress loaded: data/scraper_progress.json (159 completed searches)
+[INFO] 2026-12-02 13:00:28,926 Progress resume after reload: completed=True (expected True)
+[INFO] 2026-12-02 13:00:28,929 Progress/resume: PASSED
+[INFO] 2026-12-02 13:00:29,054 ============================================================
+[INFO] 2026-12-02 13:00:29,121 CONTROLLED TEST COMPLETE
+[INFO] 2026-12-02 13:00:29,138   FIRs discovered : 50
+[INFO] 2026-12-02 13:00:29,190   MATCH (eligible): 0
+[INFO] 2026-12-02 13:00:29,201   NO_MATCH        : 50
+[INFO] 2026-12-02 13:00:29,203   REVIEW_REQUIRED : 0
+[INFO] 2026-12-02 13:00:29,206   New records     : 0
+[INFO] 2026-12-02 13:00:29,213   Duplicates      : 50
+[INFO] 2026-12-02 13:00:29,218 ============================================================
+[INFO] 2026-12-02 13:00:29,224 Shutting down browser
+[INFO] 2026-12-02 13:00:30,090 Browser closed

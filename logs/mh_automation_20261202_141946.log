@@ -1,0 +1,125 @@
+[INFO] 2026-12-02 14:19:46,681 Starting MH Automation
+[INFO] 2026-12-02 14:19:46,681 Mode: MP PDF EXTRACTOR & EXCEL
+[INFO] 2026-12-02 14:19:46,685 Database ready: data/mh_firs.db
+[INFO] 2026-12-02 14:19:51,254 ============================================================
+[INFO] 2026-12-02 14:19:51,254 MH-Automation  -  MP PDF EXTRACTOR & EXCEL REPORT
+[INFO] 2026-12-02 14:19:51,255 VALID PDFs queued for extraction: 5 | workers=4
+[INFO] 2026-12-02 14:19:51,255 Excel output: output\MH_FIR_Master_Report.xlsx
+[INFO] 2026-12-02 14:19:51,255 ============================================================
+[INFO] 2026-12-02 14:19:51,271 [BACKUP] Created Excel backup: output\backups\MH_FIR_Master_Report_20261202_141951.xlsx
+[INFO] 2026-12-02 14:19:51,324 [LIVE EXCEL] Opened existing workbook: C:\Users\Dell\Documents\GitHub\MH-Automation\output\MH_FIR_Master_Report.xlsx | 4 existing rows | cols: 19
+[INFO] 2026-12-02 14:19:53,219 Starting hybrid extraction on: downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_667.pdf
+[INFO] 2026-12-02 14:19:53,220 Starting hybrid extraction on: downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_592.pdf
+[INFO] 2026-12-02 14:19:53,220 Starting hybrid extraction on: downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_680.pdf
+[INFO] 2026-12-02 14:19:53,220 Starting hybrid extraction on: downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_643.pdf
+[INFO] 2026-12-02 14:19:53,263 PROBE_SOURCE: pymupdf
+[INFO] 2026-12-02 14:19:53,264 PROBE_SOURCE: pymupdf
+[INFO] 2026-12-02 14:19:53,274 PROBE_SOURCE: pymupdf
+[INFO] 2026-12-02 14:19:53,274 PROBE_SOURCE: pymupdf
+[INFO] 2026-12-02 14:19:53,275 CID_COUNT: 0
+[INFO] 2026-12-02 14:19:53,278 CID_COUNT: 0
+[INFO] 2026-12-02 14:19:53,278 CID_COUNT: 0
+[INFO] 2026-12-02 14:19:53,279 CID_COUNT: 0
+[INFO] 2026-12-02 14:19:53,282 PDF_TYPE: NORMAL
+[INFO] 2026-12-02 14:19:53,284 PDF_TYPE: NORMAL
+[INFO] 2026-12-02 14:19:53,284 PDF_TYPE: NORMAL
+[INFO] 2026-12-02 14:19:53,288 PDF_TYPE: NORMAL
+[INFO] 2026-12-02 14:19:57,577 Year from filename (AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_667.pdf): '2024'
+[INFO] 2026-12-02 14:19:57,946 Year from filename (AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_643.pdf): '2024'
+[INFO] 2026-12-02 14:19:57,949 Year from filename (AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_680.pdf): '2024'
+[INFO] 2026-12-02 14:19:57,951 Year from filename (AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_592.pdf): '2024'
+[INFO] 2026-12-02 14:19:57,969 IPC candidates: ['106(1)']
+[INFO] 2026-12-02 14:19:57,972 IPC final: 106(1)
+[INFO] 2026-12-02 14:19:57,980 IPC candidates: ['106(1)', '281', '125(a)', '324']
+[INFO] 2026-12-02 14:19:57,994 IPC candidates: ['324', '125(a)', '106(1)']
+[INFO] 2026-12-02 14:19:57,995 IPC final: 106(1), 281, 125(a), 324
+[INFO] 2026-12-02 14:19:58,012 IPC final: 324, 125(a), 106(1)
+[INFO] 2026-12-02 14:19:58,037 IPC candidates: ['324', '125(a)', '281']
+[INFO] 2026-12-02 14:19:58,166 Accident Time From: 10:30 | Accident Time To: 18:51
+[INFO] 2026-12-02 14:19:58,182 IPC final: 324, 125(a), 281
+[INFO] 2026-12-02 14:19:58,193 Accident Time From: 18:00 | Accident Time To: 16:35
+[INFO] 2026-12-02 14:19:58,222 Accident Time From: 16:30 | Accident Time To: 16:30
+[INFO] 2026-12-02 14:19:58,229 All vehicle numbers found: []
+[INFO] 2026-12-02 14:19:58,238 All vehicle numbers found: ['MH12QC1248']
+[INFO] 2026-12-02 14:19:58,258 All vehicle numbers found: ['MH20CG6450']
+[INFO] 2026-12-02 14:19:58,261 Accident Time From: 21:00 | Accident Time To: 21:00
+[INFO] 2026-12-02 14:19:58,330 Found vehicle numbers: ['MH12QC1248']
+[INFO] 2026-12-02 14:19:58,382 Vehicle number set from Strategy 2 (all_vehicle_numbers): MH20CG6450
+[INFO] 2026-12-02 14:19:58,388 [VEHICLE CHECK] FIR=0667/2024 | S1='' | S2='' | After_S1_S2=''
+[INFO] 2026-12-02 14:19:58,392 All vehicle numbers found: ['MH16CK2357']
+[INFO] 2026-12-02 14:19:58,393 [VEHICLE CHECK] FIR=0643/2024 | S1='' | S2='MH20CG6450' | After_S1_S2='MH20CG6450'
+[INFO] 2026-12-02 14:19:58,394 [VEHICLE CHECK] FIR=0680/2024 | S1='MH12QC1248' | S2='MH12QC1248' | After_S1_S2='MH12QC1248'
+[INFO] 2026-12-02 14:19:58,431 Found vehicle numbers: ['MH16CK2357']
+[INFO] 2026-12-02 14:19:58,550 Dynamically generating full-page OCR for page 5...
+[INFO] 2026-12-02 14:19:58,550 Dynamically generating full-page OCR for page 6...
+[INFO] 2026-12-02 14:19:58,551 [VEHICLE CHECK] FIR=0592/2024 | S1='MH16CK2357' | S2='MH16CK2357' | After_S1_S2='MH16CK2357'
+[INFO] 2026-12-02 14:19:58,552 Dynamically generating full-page OCR for page 5...
+[INFO] 2026-12-02 14:19:59,729 Dynamically generating full-page OCR for page 4...
+[INFO] 2026-12-02 14:20:08,953 Dynamically generating full-page OCR for page 1...
+[INFO] 2026-12-02 14:20:09,396 Dynamically generating full-page OCR for page 1...
+[INFO] 2026-12-02 14:20:11,215 Dynamically generating full-page OCR for page 1...
+[INFO] 2026-12-02 14:20:11,690 Dynamically generating full-page OCR for page 1...
+[INFO] 2026-12-02 14:20:16,493 Dynamically generating full-page OCR for page 2...
+[INFO] 2026-12-02 14:20:16,949 Dynamically generating full-page OCR for page 2...
+[INFO] 2026-12-02 14:20:18,533 Dynamically generating full-page OCR for page 2...
+[INFO] 2026-12-02 14:20:18,945 Dynamically generating full-page OCR for page 2...
+[INFO] 2026-12-02 14:20:23,571 Dynamically generating full-page OCR for page 3...
+[INFO] 2026-12-02 14:20:23,985 Dynamically generating full-page OCR for page 3...
+[INFO] 2026-12-02 14:20:25,637 Dynamically generating full-page OCR for page 3...
+[INFO] 2026-12-02 14:20:26,042 Dynamically generating full-page OCR for page 3...
+[INFO] 2026-12-02 14:20:29,949 Dynamically generating full-page OCR for page 4...
+[INFO] 2026-12-02 14:20:30,402 Dynamically generating full-page OCR for page 4...
+[INFO] 2026-12-02 14:20:32,831 Dynamically generating full-page OCR for page 5...
+[INFO] 2026-12-02 14:20:33,300 Dynamically generating full-page OCR for page 4...
+[INFO] 2026-12-02 14:20:39,588 Dynamically generating full-page OCR for page 6...
+[INFO] 2026-12-02 14:20:41,821 Dynamically generating full-page OCR for page 6...
+[INFO] 2026-12-02 14:20:43,301 Dynamically generating full-page OCR for page 5...
+[INFO] 2026-12-02 14:20:46,485 Dynamically generating full-page OCR for page 6...
+[INFO] 2026-12-02 14:20:48,835 Hybrid extraction complete for downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_592.pdf
+[INFO] 2026-12-02 14:20:48,838 Generated PDF Auto Name: MH_Ahilyanagar_Ahilyanagar_Camp_0592_2024
+[INFO] 2026-12-02 14:20:48,845 Starting hybrid extraction on: downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_677.pdf
+[INFO] 2026-12-02 14:20:48,877 PROBE_SOURCE: pymupdf
+[INFO] 2026-12-02 14:20:48,878 CID_COUNT: 0
+[INFO] 2026-12-02 14:20:48,878 PDF_TYPE: NORMAL
+[INFO] 2026-12-02 14:20:49,299 [LIVE EXCEL] Saved FIR 0592/2024 | Auto Name: ? | Rows: 5 | 0.34s
+[INFO] 2026-12-02 14:20:49,535 [EXTRACTED] FIR 0592/2024 -> added to MH_FIR_Master_Report.xlsx
+[INFO] 2026-12-02 14:20:51,145 Year from filename (AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_677.pdf): '2024'
+[INFO] 2026-12-02 14:20:51,392 IPC candidates: ['106(1)', '125(a)', '324']
+[INFO] 2026-12-02 14:20:51,394 IPC final: 106(1), 125(a), 324
+[INFO] 2026-12-02 14:20:51,452 Accident Time From: 06:15 | Accident Time To: 19:42
+[INFO] 2026-12-02 14:20:51,519 All vehicle numbers found: []
+[INFO] 2026-12-02 14:20:51,689 [VEHICLE CHECK] FIR=0677/2024 | S1='' | S2='' | After_S1_S2=''
+[INFO] 2026-12-02 14:20:51,855 Dynamically generating full-page OCR for page 5...
+[INFO] 2026-12-02 14:20:52,580 Dynamically generating full-page OCR for page 7...
+[INFO] 2026-12-02 14:20:53,376 Hybrid extraction complete for downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_667.pdf
+[INFO] 2026-12-02 14:20:53,378 Generated PDF Auto Name: MH_Ahilyanagar_Ahilyanagar_Camp_0667_2024
+[INFO] 2026-12-02 14:20:53,478 [LIVE EXCEL] Saved FIR 0667/2024 | Auto Name: ? | Rows: 6 | 0.05s
+[INFO] 2026-12-02 14:20:53,510 [EXTRACTED] FIR 0667/2024 -> added to MH_FIR_Master_Report.xlsx
+[INFO] 2026-12-02 14:20:55,779 Dynamically generating full-page OCR for page 7...
+[INFO] 2026-12-02 14:21:01,561 Dynamically generating full-page OCR for page 1...
+[INFO] 2026-12-02 14:21:03,025 Hybrid extraction complete for downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_680.pdf
+[INFO] 2026-12-02 14:21:03,028 Generated PDF Auto Name: MH_Ahilyanagar_Ahilyanagar_Camp_0680_2024
+[INFO] 2026-12-02 14:21:03,151 [LIVE EXCEL] Saved FIR 0680/2024 | Auto Name: ? | Rows: 7 | 0.05s
+[INFO] 2026-12-02 14:21:03,176 [EXTRACTED] FIR 0680/2024 -> added to MH_FIR_Master_Report.xlsx
+[INFO] 2026-12-02 14:21:05,576 Hybrid extraction complete for downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_643.pdf
+[INFO] 2026-12-02 14:21:05,577 Generated PDF Auto Name: MH_Ahilyanagar_Ahilyanagar_Camp_0643_2024
+[INFO] 2026-12-02 14:21:05,708 [LIVE EXCEL] Saved FIR 0643/2024 | Auto Name: ? | Rows: 8 | 0.06s
+[INFO] 2026-12-02 14:21:05,738 [EXTRACTED] FIR 0643/2024 -> added to MH_FIR_Master_Report.xlsx
+[INFO] 2026-12-02 14:21:06,987 Dynamically generating full-page OCR for page 2...
+[INFO] 2026-12-02 14:21:11,213 Dynamically generating full-page OCR for page 3...
+[INFO] 2026-12-02 14:21:15,105 Dynamically generating full-page OCR for page 4...
+[INFO] 2026-12-02 14:21:22,035 Dynamically generating full-page OCR for page 6...
+[INFO] 2026-12-02 14:21:23,632 Dynamically generating full-page OCR for page 7...
+[INFO] 2026-12-02 14:21:28,821 Hybrid extraction complete for downloads\AHILYANAGAR_AHILYANAGAR_CAMP_POLICE_STATION_2024_677.pdf
+[INFO] 2026-12-02 14:21:28,822 Generated PDF Auto Name: MH_Ahilyanagar_Ahilyanagar_Camp_0677_2024
+[INFO] 2026-12-02 14:21:28,889 [LIVE EXCEL] Saved FIR 0677/2024 | Auto Name: ? | Rows: 9 | 0.04s
+[INFO] 2026-12-02 14:21:28,916 [EXTRACTED] FIR 0677/2024 -> added to MH_FIR_Master_Report.xlsx
+[ERROR] 2026-12-02 14:21:28,916 [EXTRACT FAILED] FIR 0677/2024: 'LiveExcelWriter' object has no attribute 'save'
+Traceback (most recent call last):
+  File "C:\Users\Dell\Documents\GitHub\MH-Automation\scraper\pipeline.py", line 288, in run_mp_extraction
+    writer.save()
+    ^^^^^^^^^^^
+AttributeError: 'LiveExcelWriter' object has no attribute 'save'
+[INFO] 2026-12-02 14:21:28,987 ============================================================
+[INFO] 2026-12-02 14:21:28,987 EXTRACTION COMPLETE: ok=5 | failed=1
+[INFO] 2026-12-02 14:21:28,987 ============================================================

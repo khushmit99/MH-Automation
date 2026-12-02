@@ -13,6 +13,7 @@ import asyncio
 import json
 import logging
 import os
+import sqlite3
 import sys
 from datetime import datetime
 
@@ -598,8 +599,11 @@ async def run_download_matches(
     dl_cfg = settings.get("download", {})
     save_dir = dl_cfg.get("save_dir", "downloads")
     refresh_interval = int(dl_cfg.get("session_refresh_interval", 15))
-    consec_reset_limit = int(dl_cfg.get("consecutive_html_reset_refresh", 2))
+    consec_reset_limit = int(
+        dl_cfg.get("max_consecutive_html_resets", dl_cfg.get("consecutive_html_reset_refresh", 10))
+    )
     pacing_sec = float(dl_cfg.get("delay_between_downloads_sec", 2))
+    table_sel = settings["scraping"]["results_table"]
 
     all_matches = db.get_match_records()
     pending = [
@@ -713,100 +717,133 @@ async def run_download_matches(
             return {build_fir_id(lr): lr["website_row_index"] for lr in live_recs}
 
         for (dist_name, ps_name, date_from, date_to, page_num), batch in sorted(groups.items()):
-            dist_obj = dist_map.get(dist_name.strip().upper())
-            if not dist_obj:
-                logger.error(f"District not found in dropdown: {dist_name}")
-                failed_cnt += len(batch)
-                processed_cnt += len(batch)
-                continue
-
-            logger.info(
-                f"Loading batch: {dist_name} / {ps_name} | {date_from}–{date_to} | "
-                f"Page {page_num} ({len(batch)} MATCH FIRs)"
-            )
-            uid_map = await _load_search_and_page(
-                dist_obj, ps_name, date_from, date_to, page_num, force_reset=False
-            )
-
-            async def _refresh_for_uid(target_uid: str) -> int | None:
-                nonlocal uid_map, downloads_since_refresh
-                uid_map = await _load_search_and_page(
-                    dist_obj, ps_name, date_from, date_to, page_num, force_reset=True
-                )
-                downloads_since_refresh = 0
-                return uid_map.get(target_uid)
-
-            for rec in batch:
-                fir_uid = rec["fir_uid"]
-                fir_num = rec.get("fir_formatted") or rec.get("fir_number") or fir_uid
-                if db.get_download_status(fir_uid) == "COMPLETED":
-                    logger.info(f"FIR {fir_num}: Already COMPLETED — skipping")
-                    processed_cnt += 1
+            batch_processed = 0
+            try:
+                dist_obj = dist_map.get(dist_name.strip().upper())
+                if not dist_obj:
+                    logger.error(f"District not found in dropdown: {dist_name}")
+                    failed_cnt += len(batch)
+                    processed_cnt += len(batch)
                     continue
 
-                # Periodic ASP.NET session refresh
-                if downloads_since_refresh >= refresh_interval or consecutive_html_resets >= consec_reset_limit:
-                    logger.info(
-                        f"[SESSION REFRESH] Reloading PublishedFIRs.aspx "
-                        f"(downloads_since_refresh={downloads_since_refresh}, "
-                        f"consecutive_html_resets={consecutive_html_resets})"
-                    )
+                logger.info(
+                    f"Loading batch: {dist_name} / {ps_name} | {date_from}–{date_to} | "
+                    f"Page {page_num} ({len(batch)} MATCH FIRs)"
+                )
+                uid_map = await _load_search_and_page(
+                    dist_obj, ps_name, date_from, date_to, page_num, force_reset=False
+                )
+
+                async def _refresh_for_uid(target_uid: str) -> int | None:
+                    nonlocal uid_map, downloads_since_refresh
                     uid_map = await _load_search_and_page(
                         dist_obj, ps_name, date_from, date_to, page_num, force_reset=True
                     )
                     downloads_since_refresh = 0
-                    consecutive_html_resets = 0
+                    return uid_map.get(target_uid)
 
-                live_idx = uid_map.get(fir_uid)
-                if live_idx is None:
-                    logger.error(f"FIR {fir_num} ({fir_uid}) not found on page {page_num}")
-                    db.update_download_status(fir_uid, DOWNLOAD_STATUS_FAILED)
-                    failed_cnt += 1
+                for rec in batch:
+                    fir_uid = rec["fir_uid"]
+                    fir_num = rec.get("fir_formatted") or rec.get("fir_number") or fir_uid
+                    if db.get_download_status(fir_uid) == "COMPLETED":
+                        logger.info(f"FIR {fir_num}: Already COMPLETED — skipping")
+                        processed_cnt += 1
+                        batch_processed += 1
+                        continue
+
+                    # Periodic ASP.NET session refresh
+                    if downloads_since_refresh >= refresh_interval or consecutive_html_resets >= consec_reset_limit:
+                        logger.info(
+                            f"[SESSION REFRESH] Reloading PublishedFIRs.aspx "
+                            f"(downloads_since_refresh={downloads_since_refresh}, "
+                            f"consecutive_html_resets={consecutive_html_resets})"
+                        )
+                        uid_map = await _load_search_and_page(
+                            dist_obj, ps_name, date_from, date_to, page_num, force_reset=True
+                        )
+                        downloads_since_refresh = 0
+                        consecutive_html_resets = 0
+
+                    # Verify results table is still visible before clicking (guards against silent 302 clears)
+                    if not await fir_page.locator(table_sel).is_visible():
+                        logger.warning(
+                            f"[TABLE_MISSING] Results table {table_sel} not visible before FIR {fir_num}; "
+                            f"reloading search & page {page_num}..."
+                        )
+                        uid_map = await _load_search_and_page(
+                            dist_obj, ps_name, date_from, date_to, page_num, force_reset=True
+                        )
+                        downloads_since_refresh = 0
+
+                    live_idx = uid_map.get(fir_uid)
+                    if live_idx is None:
+                        logger.error(f"FIR {fir_num} ({fir_uid}) not found on page {page_num}")
+                        db.update_download_status(fir_uid, DOWNLOAD_STATUS_FAILED)
+                        failed_cnt += 1
+                        processed_cnt += 1
+                        batch_processed += 1
+                        continue
+
+                    db.update_download_status(fir_uid, "REQUEST_INITIATED")
+                    res = await download_fir_pdf_with_retry(
+                        page=fir_page,
+                        context=browser.context,
+                        settings=settings,
+                        fir_record=rec,
+                        data_idx=live_idx,
+                        save_dir=save_dir,
+                        refresh_search_fn=_refresh_for_uid,
+                    )
+                    db.update_download_status(
+                        fir_uid=fir_uid,
+                        status=res["status"],
+                        path=res.get("file_path"),
+                        size=res.get("file_size"),
+                        elapsed=res.get("elapsed_ms"),
+                    )
+
                     processed_cnt += 1
-                    continue
+                    batch_processed += 1
+                    downloads_since_refresh += 1
+                    if res.get("elapsed_ms"):
+                        elapsed_samples.append(res["elapsed_ms"] / 1000.0)
 
-                db.update_download_status(fir_uid, "REQUEST_INITIATED")
-                res = await download_fir_pdf_with_retry(
-                    page=fir_page,
-                    context=browser.context,
-                    settings=settings,
-                    fir_record=rec,
-                    data_idx=live_idx,
-                    save_dir=save_dir,
-                    refresh_search_fn=_refresh_for_uid,
+                    if res["status"] == DOWNLOAD_STATUS_COMPLETED:
+                        completed_cnt += 1
+                        consecutive_html_resets = 0
+                    elif res["status"] == DOWNLOAD_STATUS_UNAVAILABLE:
+                        unavailable_cnt += 1
+                        consecutive_html_resets += 1
+                    else:
+                        failed_cnt += 1
+                        consecutive_html_resets = 0
+
+                    avg_s = (sum(elapsed_samples) / len(elapsed_samples)) if elapsed_samples else 0.0
+                    logger.info(
+                        f"[{processed_cnt}/{total_pending}] FIR {fir_num} | "
+                        f"OK: {completed_cnt} | Unavailable: {unavailable_cnt} | "
+                        f"Failed: {failed_cnt} | Avg: {avg_s:.1f}s"
+                    )
+
+                    if pacing_sec > 0 and processed_cnt < total_pending:
+                        await asyncio.sleep(pacing_sec)
+
+            except Exception as batch_ex:
+                logger.error(
+                    f"Batch failed ({dist_name} / {ps_name} | {date_from}–{date_to} | Page {page_num}): {batch_ex}",
+                    exc_info=True,
                 )
-                db.update_download_status(
-                    fir_uid=fir_uid,
-                    status=res["status"],
-                    path=res.get("file_path"),
-                    size=res.get("file_size"),
-                    elapsed=res.get("elapsed_ms"),
-                )
-
-                processed_cnt += 1
-                downloads_since_refresh += 1
-                if res.get("elapsed_ms"):
-                    elapsed_samples.append(res["elapsed_ms"] / 1000.0)
-
-                if res["status"] == DOWNLOAD_STATUS_COMPLETED:
-                    completed_cnt += 1
-                    consecutive_html_resets = 0
-                elif res["status"] == DOWNLOAD_STATUS_UNAVAILABLE:
-                    unavailable_cnt += 1
-                    consecutive_html_resets += 1
-                else:
-                    failed_cnt += 1
-                    consecutive_html_resets = 0
-
-                avg_s = (sum(elapsed_samples) / len(elapsed_samples)) if elapsed_samples else 0.0
-                logger.info(
-                    f"[{processed_cnt}/{total_pending}] FIR {fir_num} | "
-                    f"OK: {completed_cnt} | Unavailable: {unavailable_cnt} | "
-                    f"Failed: {failed_cnt} | Avg: {avg_s:.1f}s"
-                )
-
-                if pacing_sec > 0 and processed_cnt < total_pending:
-                    await asyncio.sleep(pacing_sec)
+                try:
+                    await browser.screenshot("download_batch_item_error")
+                except Exception:
+                    pass
+                active_search_key = None
+                rem = max(0, len(batch) - batch_processed)
+                failed_cnt += rem
+                processed_cnt += rem
+                logger.info("Backing off 15s before continuing to next batch...")
+                await asyncio.sleep(15)
+                continue
 
     except Exception as ex:
         logger.error(f"Download batch failed: {ex}", exc_info=True)
@@ -897,6 +934,237 @@ async def run_pipeline(
     db = Database(settings["paths"]["database"])
     run_pdf_validation(db, settings, revalidate=revalidate, workers=workers)
     run_mp_extraction(db, settings, workers=workers)
+    print_status_dashboard(settings)
+
+
+DEFAULT_MH_DISTRICTS: list[str] = [
+    "AHILYANAGAR",
+    "AKOLA",
+    "AMRAVATI CITY",
+    "AMRAVATI RURAL",
+    "BEED",
+    "BHANDARA",
+    "BRIHAN MUMBAI CITY",
+    "BULDHANA",
+    "CHANDRAPUR",
+    "CHHATRAPATI SAMBHAJINAGAR CITY",
+    "CHHATRAPATI SAMBHAJINAGAR RURAL",
+    "DHARASHIV",
+    "DHULE",
+    "GADCHIROLI",
+    "GONDIA",
+    "HINGOLI",
+    "JALGAON",
+    "JALNA",
+    "KOLHAPUR",
+    "LATUR",
+    "MIRA-BHAYANDAR VASAI-VIRAR",
+    "NAGPUR CITY",
+    "NAGPUR RURAL",
+    "NANDED",
+    "NANDURBAR",
+    "NASHIK CITY",
+    "NASHIK RURAL",
+    "NAVI MUMBAI",
+    "PALGHAR",
+    "PARBHANI",
+    "PIMPRI CHINCHWAD",
+    "PUNE CITY",
+    "PUNE RURAL",
+    "RAIGAD",
+    "RAILWAY CHHATRAPATI SAMBHAJINAGAR",
+    "RAILWAY MUMBAI",
+    "RAILWAY NAGPUR",
+    "RAILWAY PUNE",
+    "RATNAGIRI",
+    "SANGLI",
+    "SATARA",
+    "SINDHUDURG",
+    "SOLAPUR CITY",
+    "SOLAPUR RURAL",
+    "THANE CITY",
+    "THANE RURAL",
+    "WARDHA",
+    "WASHIM",
+    "YAVATMAL",
+]
+
+
+def _load_known_locations(db_path: str, district: str | None = None) -> tuple[list[str], list[str]]:
+    """Return sorted known MH districts and (if district given) known police stations."""
+    districts_set = {d.strip().upper() for d in DEFAULT_MH_DISTRICTS if d.strip()}
+    stations_set: set[str] = set()
+
+    if os.path.exists(db_path):
+        try:
+            conn = sqlite3.connect(db_path)
+            cur = conn.cursor()
+            for (d,) in cur.execute("SELECT DISTINCT district_name FROM search_log WHERE district_name IS NOT NULL"):
+                if d and d.strip():
+                    districts_set.add(d.strip().upper())
+            for (d,) in cur.execute("SELECT DISTINCT district FROM fir_records WHERE district IS NOT NULL"):
+                if d and d.strip():
+                    districts_set.add(d.strip().upper())
+            if district:
+                for (ps,) in cur.execute(
+                    "SELECT DISTINCT ps_name FROM search_log WHERE UPPER(district_name) = UPPER(?) AND ps_name IS NOT NULL",
+                    (district,),
+                ):
+                    if ps and ps.strip():
+                        stations_set.add(ps.strip().upper())
+                for (ps,) in cur.execute(
+                    "SELECT DISTINCT police_station FROM fir_records WHERE UPPER(district) = UPPER(?) AND police_station IS NOT NULL",
+                    (district,),
+                ):
+                    if ps and ps.strip():
+                        stations_set.add(ps.strip().upper())
+            conn.close()
+        except Exception:
+            pass
+
+    return sorted(districts_set), sorted(stations_set)
+
+
+def prompt_interactive_pipeline(settings: dict, default_chunk_days: int = 30) -> dict | None:
+    """
+    Prompt user in terminal for District, Police Station, Date Range, and confirmation
+    BEFORE launching Chromium. Returns selection dict or None if cancelled.
+    """
+    db_path = settings["paths"]["database"]
+    fmt = "%d/%m/%Y"
+    min_date_str = settings["form_constraints"]["date_min"]
+    min_dt = datetime.strptime(min_date_str, fmt)
+    default_from = settings["scraping"]["search_date_from"]
+    default_to = settings["scraping"]["search_date_to"]
+
+    districts, _ = _load_known_locations(db_path)
+
+    print("\n" + "=" * 60)
+    print("  MH-Automation  –  INTERACTIVE PIPELINE SETUP")
+    print("=" * 60)
+    print("  [0] ALL DISTRICTS")
+    for idx, dist_name in enumerate(districts, start=1):
+        print(f"  [{idx:2d}] {dist_name}")
+
+    try:
+        raw_dist = input("\nSelect District [0 = ALL, number, or name]: ").strip()
+    except (EOFError, KeyboardInterrupt):
+        print()
+        return None
+
+    selected_district: str | None = None
+    if raw_dist and raw_dist != "0":
+        if raw_dist.isdigit():
+            choice = int(raw_dist)
+            if 1 <= choice <= len(districts):
+                selected_district = districts[choice - 1]
+            else:
+                print(f"[ERROR] Invalid district number: {raw_dist}")
+                return None
+        else:
+            upper_in = raw_dist.upper()
+            exact = [d for d in districts if d == upper_in]
+            partial = [d for d in districts if upper_in in d]
+            if exact:
+                selected_district = exact[0]
+            elif len(partial) == 1:
+                selected_district = partial[0]
+            else:
+                # Allow typing an unlisted MH Unit name directly
+                selected_district = upper_in
+
+    selected_station: str | None = None
+    if selected_district:
+        _, stations = _load_known_locations(db_path, district=selected_district)
+        print("\n" + "-" * 60)
+        print(f"Police Stations for {selected_district}:")
+        print("  [0] ALL STATIONS")
+        for idx, ps_name in enumerate(stations, start=1):
+            print(f"  [{idx:2d}] {ps_name}")
+        if not stations:
+            print("  (No cached stations in local DB yet; choose 0 for ALL or type station name)")
+
+        try:
+            raw_ps = input("\nSelect Police Station [0 = ALL, number, or name]: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return None
+
+        if raw_ps and raw_ps != "0":
+            if raw_ps.isdigit():
+                choice = int(raw_ps)
+                if 1 <= choice <= len(stations):
+                    selected_station = stations[choice - 1]
+                else:
+                    print(f"[ERROR] Invalid police station number: {raw_ps}")
+                    return None
+            else:
+                upper_ps = raw_ps.upper()
+                exact = [s for s in stations if s == upper_ps]
+                partial = [s for s in stations if upper_ps in s]
+                if exact:
+                    selected_station = exact[0]
+                elif len(partial) == 1:
+                    selected_station = partial[0]
+                else:
+                    selected_station = upper_ps
+
+    # Date From & Date To validation loop
+    while True:
+        try:
+            raw_from = input(f"\nDate From (DD/MM/YYYY) [{default_from}]: ").strip() or default_from
+            raw_to = input(f"Date To   (DD/MM/YYYY) [{default_to}]: ").strip() or default_to
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return None
+
+        try:
+            dt_from = datetime.strptime(raw_from, fmt)
+            dt_to = datetime.strptime(raw_to, fmt)
+        except ValueError:
+            print("[ERROR] Invalid date format. Please use DD/MM/YYYY (e.g. 01/08/2024).")
+            continue
+
+        if dt_from < min_dt:
+            print(f"[ERROR] Date From must be on or after {min_date_str}.")
+            continue
+        if dt_to < dt_from:
+            print("[ERROR] Date To cannot be earlier than Date From.")
+            continue
+        break
+
+    span_days = (dt_to - dt_from).days
+    eff_chunk_days = default_chunk_days
+    if span_days > 85:
+        eff_chunk_days = 30
+        print(f"[INFO] Date span is {span_days} days (> 85 days); auto-enabling --chunk-days 30.")
+
+    print("\n" + "=" * 60)
+    print("  PIPELINE RUN SUMMARY")
+    print("=" * 60)
+    print(f"  District       : {selected_district or 'ALL DISTRICTS'}")
+    print(f"  Police Station : {selected_station or 'ALL STATIONS'}")
+    print(f"  Date Range     : {raw_from} -> {raw_to} ({span_days} days)")
+    print(f"  Chunk Size     : {eff_chunk_days} days")
+    print("  Stages         : 1. Search/Classify -> 2. Download MATCH -> 3. Validate PDFs -> 4. Extract Excel -> 5. Summary")
+    print("=" * 60)
+
+    try:
+        confirm = input("Start full pipeline? [Y/n]: ").strip().lower()
+    except (EOFError, KeyboardInterrupt):
+        print()
+        return None
+
+    if confirm not in ("", "y", "yes"):
+        return None
+
+    return {
+        "district": selected_district,
+        "station": selected_station,
+        "date_from": raw_from,
+        "date_to": raw_to,
+        "chunk_days": eff_chunk_days,
+    }
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
@@ -921,6 +1189,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--limit", type=int, default=None, help="Limit number of MATCH PDFs to download")
     parser.add_argument("--fir", type=str, default=None, help="Filter download to a specific FIR number or UID")
     parser.add_argument("--revalidate", action="store_true", help="Force revalidation of already-validated PDFs")
+    parser.add_argument("--non-interactive", action="store_true", help="Skip interactive prompts in --pipeline mode and use CLI/config defaults")
     return parser
 
 
@@ -981,17 +1250,34 @@ if __name__ == "__main__":
         db = Database(settings["paths"]["database"])
         run_mp_extraction(db, settings, workers=args.workers)
     elif args.pipeline:
+        eff_district = args.district
+        eff_station = args.station
+        eff_date_from = args.date_from
+        eff_date_to = args.date_to
+        eff_chunk_days = args.chunk_days
+
+        if not args.non_interactive and not any([args.district, args.station, args.date_from, args.date_to]):
+            sel = prompt_interactive_pipeline(settings, default_chunk_days=args.chunk_days)
+            if sel is None:
+                print("Pipeline cancelled.")
+                sys.exit(0)
+            eff_district = sel["district"]
+            eff_station = sel["station"]
+            eff_date_from = sel["date_from"]
+            eff_date_to = sel["date_to"]
+            eff_chunk_days = sel["chunk_days"]
+
         logger.info("Mode: FULL PIPELINE")
         asyncio.run(
             run_pipeline(
                 settings,
                 revalidate=args.revalidate,
                 limit=args.limit,
-                district_filter=args.district,
-                station_filter=args.station,
-                date_from=args.date_from,
-                date_to=args.date_to,
-                chunk_days=args.chunk_days,
+                district_filter=eff_district,
+                station_filter=eff_station,
+                date_from=eff_date_from,
+                date_to=eff_date_to,
+                chunk_days=eff_chunk_days,
                 workers=args.workers,
             )
         )

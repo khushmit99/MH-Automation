@@ -195,6 +195,7 @@ def _extract_one_pdf(rec: dict) -> tuple[dict, dict | None, str | None]:
     """
     from mp_extractor.extractor import FIRDataExtractor
     from mp_extractor.location_mappings import translate_mh_location
+    from mp_extractor.pdf_namer import generate_pdf_name
 
     pdf_path = rec.get("download_path") or ""
     if not pdf_path or not os.path.exists(pdf_path):
@@ -220,6 +221,7 @@ def _extract_one_pdf(rec: dict) -> tuple[dict, dict | None, str | None]:
             fir_data.get("police_station_name") or "", kind="station", db_fallback=db_ps
         )
         fir_data.setdefault("fir_no", rec.get("fir_formatted") or rec.get("fir_number", ""))
+        fir_data["auto_name"] = generate_pdf_name(fir_data)
         return rec, fir_data, None
     except Exception as exc:
         return rec, None, str(exc)
@@ -285,7 +287,8 @@ def run_mp_extraction(db: Database, settings: dict, workers: int = 4) -> dict:
                     logger.info(f"[EXTRACTED] FIR {fir_num} -> added to {excel_path.name}")
 
                     if len(pending_db_uids) >= flush_interval:
-                        writer.save()
+                        if hasattr(writer, "save"):
+                            writer.save()
                         logger.info(
                             f"[FLUSH] Flushed Excel & committed {len(pending_db_uids)} "
                             f"records (total ok={extracted_ok})"
@@ -298,7 +301,8 @@ def run_mp_extraction(db: Database, settings: dict, workers: int = 4) -> dict:
     finally:
         if pending_db_uids:
             try:
-                writer.save()
+                if hasattr(writer, "save"):
+                    writer.save()
                 logger.info(f"[FLUSH] Final Excel flush ({len(pending_db_uids)} records)")
             except Exception:
                 pass

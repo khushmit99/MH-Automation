@@ -1,6 +1,6 @@
 {
   "started_at": "2026-11-26T20:31:58.936605",
-  "last_updated": "2026-11-28T15:40:29.306713",
+  "last_updated": "2026-12-02T17:57:19.193983",
   "completed_searches": [
     "19372|19372002|01/01/2024|31/01/2024",
     "19372|19372005|01/01/2024|31/01/2024",
@@ -160,7 +160,23 @@
     "19372|19372002|01/07/2024|30/07/2024",
     "19372|19372002|31/07/2024|29/08/2024",
     "19372|19372002|30/08/2024|28/09/2024",
-    "19372|19372002|29/09/2024|30/09/2024"
+    "19372|19372002|29/09/2024|30/09/2024",
+    "19399|19399001|07/10/2026|05/11/2026",
+    "19399|19399001|06/11/2026|07/11/2026",
+    "19399|19399002|07/10/2026|05/11/2026",
+    "19399|19399002|06/11/2026|07/11/2026",
+    "19399|19399003|07/10/2026|05/11/2026",
+    "19399|19399003|06/11/2026|07/11/2026",
+    "19399|19399004|07/10/2026|05/11/2026",
+    "19399|19399004|06/11/2026|07/11/2026",
+    "19399|19399005|07/10/2026|05/11/2026",
+    "19399|19399005|06/11/2026|07/11/2026",
+    "19399|19399006|07/10/2026|05/11/2026",
+    "19399|19399006|06/11/2026|07/11/2026",
+    "19399|19399007|07/10/2026|05/11/2026",
+    "19399|19399007|06/11/2026|07/11/2026",
+    "19399|19399008|07/10/2026|05/11/2026",
+    "19399|19399008|06/11/2026|07/11/2026"
   ],
   "failed_searches": [
     {
@@ -1284,8 +1300,19 @@
       "date_to": "31/01/2024",
       "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#ContentPlaceHolder1_ucGridRecordView_txtPageNumber\")\n    - locator resolved to <input type=\"text\" id=\"ContentPlaceHolder1_ucGridRecordView_txtPageNumber\" name=\"ctl00$ContentPlaceHolder1$ucGridRecordView$txtPageNumber\"/>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    57 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n",
       "failed_at": "2026-11-27T00:10:09.576998"
+    },
+    {
+      "key": "19399|19399009|07/10/2026|05/11/2026",
+      "district_id": "19399",
+      "district_name": "THANE CITY",
+      "ps_id": "19399009",
+      "ps_name": "TILAK NAGAR (DOMBIVALI)",
+      "date_from": "07/10/2026",
+      "date_to": "05/11/2026",
+      "error": "Locator.count: Target page, context or browser has been closed",
+      "failed_at": "2026-12-02T17:57:19.193902"
     }
   ],
-  "total_firs_found": 4108,
+  "total_firs_found": 4635,
   "districts_config": {}
 }
